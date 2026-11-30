@@ -13,7 +13,7 @@ using AdventOfCode.Shared;
 public partial class Day13Solution : IProblemSolver
 {
     public object? PartOne(string input)
-        => GetOptimalHappiness([..ParseInput(input)]);
+        => GetOptimalHappiness([.. ParseInput(input)]);
 
     public object? PartTwo(string input)
     {
@@ -30,27 +30,29 @@ public partial class Day13Solution : IProblemSolver
 
     private static int GetOptimalHappiness(List<GuestArrangement> guestArrangements)
     {
-        var permutations = guestArrangements
-            .Select(x => x.Guest)
-            .Distinct()
-            .EnumeratePermutations();
+        var guests = guestArrangements.Select(static x => x.Guest).Distinct().ToArray();
+        var happiness = guestArrangements.ToDictionary(static x => (x.Guest, x.Neighbor), static x => x.Happiness);
+        var pairHappiness = happiness.ToDictionary(
+            static x => x.Key,
+            x => x.Value + happiness[(x.Key.Neighbor, x.Key.Guest)]);
+
+        // Rotating the table does not change its score, so keep one guest's seat fixed.
+        var permutations = guests.EnumeratePermutations(start: guests.First());
         var totalHappiness = permutations
-            .Select(x => GetTotalHappiness(x, guestArrangements));
+            .Select(x => GetTotalHappiness(x, pairHappiness));
 
         return totalHappiness.Max();
     }
 
-    private static int GetTotalHappiness(IEnumerable<string> guests, IEnumerable<GuestArrangement> guestArrangements)
+    private static int GetTotalHappiness(List<string> guests, Dictionary<(string Guest, string Neighbor), int> pairHappiness)
     {
         var totalHappiness = 0;
-        var totalGuests = guests.Count();
+        var totalGuests = guests.Count;
         for (var i = 0; i < totalGuests; i++)
         {
-            var guest = guests.ElementAt(i);
-            var neighbor = guests.ElementAt(i + 1 == totalGuests ? 0 : i + 1);
-            var guestArrangement = guestArrangements.Single(x => x.Guest == guest && x.Neighbor == neighbor).Happiness;
-            var neighborArrangement = guestArrangements.Single(x => x.Guest == neighbor && x.Neighbor == guest).Happiness;
-            totalHappiness += guestArrangement + neighborArrangement;
+            var guest = guests[i];
+            var neighbor = guests[i + 1 == totalGuests ? 0 : i + 1];
+            totalHappiness += pairHappiness[(guest, neighbor)];
         }
 
         return totalHappiness;

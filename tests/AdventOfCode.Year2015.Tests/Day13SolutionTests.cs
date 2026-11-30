@@ -9,6 +9,8 @@ using AdventOfCode.Shared.Tests;
 public class Day13SolutionTests : SolverBaseTests<Day13Solution>
 {
     [TestMethod]
+    [DataRow(@"Alice would lose 5 happiness units by sitting next to Bob.
+Bob would lose 7 happiness units by sitting next to Alice.", "-24")]
     [DataRow(@"Alice would gain 54 happiness units by sitting next to Bob.
 Alice would lose 79 happiness units by sitting next to Carol.
 Alice would lose 2 happiness units by sitting next to David.
@@ -28,6 +30,8 @@ David would gain 41 happiness units by sitting next to Carol.", "330")]
     }
 
     [TestMethod]
+    [DataRow(@"Alice would lose 5 happiness units by sitting next to Bob.
+Bob would lose 7 happiness units by sitting next to Alice.", "-12")]
     [DataRow(@"Alice would gain 54 happiness units by sitting next to Bob.
 Alice would lose 79 happiness units by sitting next to Carol.
 Alice would lose 2 happiness units by sitting next to David.
