@@ -6,7 +6,6 @@ namespace AdventOfCode.Shared;
 using System;
 using System.Collections.Generic;
 using System.Diagnostics.CodeAnalysis;
-using System.Linq;
 using System.Numerics;
 
 [SuppressMessage("StyleCop.CSharp.ReadabilityRules", "SA1101:Prefix local calls with this")]
@@ -27,12 +26,27 @@ public static class RangeExtensions
 
     public static Range ToRange(this IEnumerable<int> values)
     {
-        if (values.Count() != 2)
+        ArgumentNullException.ThrowIfNull(values, nameof(values));
+
+        using var enumerator = values.GetEnumerator();
+        if (!enumerator.MoveNext())
         {
-            throw new ArgumentException("The input must contain exactly two values.");
+            throw new ArgumentException("The input must contain exactly two values.", nameof(values));
         }
 
-        return new Range(values.First(), values.Last());
+        var start = enumerator.Current;
+        if (!enumerator.MoveNext())
+        {
+            throw new ArgumentException("The input must contain exactly two values.", nameof(values));
+        }
+
+        var end = enumerator.Current;
+        if (enumerator.MoveNext())
+        {
+            throw new ArgumentException("The input must contain exactly two values.", nameof(values));
+        }
+
+        return new Range(start, end);
     }
 
     public static RangeEnumerator<TNumber> GetEnumerator<TNumber>(this (TNumber Start, TNumber End) range)

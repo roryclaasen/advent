@@ -15,11 +15,12 @@ public static class MatrixExtensions
     {
         ArgumentNullException.ThrowIfNull(source, nameof(source));
 
-        var matrix = new T[source.Length, source[0].Length];
+        var width = source.Length == 0 ? 0 : source[0].Length;
+        var matrix = new T[source.Length, width];
 
         for (var y = 0; y < source.Length; y++)
         {
-            if (source[y].Length != source[0].Length)
+            if (source[y].Length != width)
             {
                 throw new ArgumentException("All rows must have the same length.", nameof(source));
             }
@@ -45,15 +46,21 @@ public static class MatrixExtensions
     public static T[,] ToMatrix<T>(this IEnumerable<string> source, Func<char, T> charTransform)
     {
         ArgumentNullException.ThrowIfNull(source, nameof(source));
+        ArgumentNullException.ThrowIfNull(charTransform, nameof(charTransform));
 
         var sourceArray = source.ToArray();
 
         var height = sourceArray.Length;
-        var width = sourceArray[0].Length;
+        var width = height == 0 ? 0 : sourceArray[0].Length;
 
         var matrix = new T[height, width];
         for (var y = 0; y < height; y++)
         {
+            if (sourceArray[y].Length != width)
+            {
+                throw new ArgumentException("All rows must have the same length.", nameof(source));
+            }
+
             for (var x = 0; x < width; x++)
             {
                 matrix[y, x] = charTransform(sourceArray[y][x]);
@@ -67,14 +74,32 @@ public static class MatrixExtensions
     {
         ArgumentNullException.ThrowIfNull(source, nameof(source));
 
-        return [.. Enumerable.Range(0, source.GetLength(1)).Select(x => source[rowIndex, x])];
+        ArgumentOutOfRangeException.ThrowIfNegative(rowIndex, nameof(rowIndex));
+        ArgumentOutOfRangeException.ThrowIfGreaterThanOrEqual(rowIndex, source.GetLength(0), nameof(rowIndex));
+
+        var row = new T[source.GetLength(1)];
+        for (var x = 0; x < row.Length; x++)
+        {
+            row[x] = source[rowIndex, x];
+        }
+
+        return row;
     }
 
     public static T[] GetColumn<T>(this T[,] source, int columnIndex)
     {
         ArgumentNullException.ThrowIfNull(source, nameof(source));
 
-        return [.. Enumerable.Range(0, source.GetLength(0)).Select(x => source[x, columnIndex])];
+        ArgumentOutOfRangeException.ThrowIfNegative(columnIndex, nameof(columnIndex));
+        ArgumentOutOfRangeException.ThrowIfGreaterThanOrEqual(columnIndex, source.GetLength(1), nameof(columnIndex));
+
+        var column = new T[source.GetLength(0)];
+        for (var y = 0; y < column.Length; y++)
+        {
+            column[y] = source[y, columnIndex];
+        }
+
+        return column;
     }
 
     public static T[,] Rotate<T>(this T[,] source, bool clockwise = true)
@@ -103,8 +128,8 @@ public static class MatrixExtensions
     {
         ArgumentNullException.ThrowIfNull(source, nameof(source));
 
-        var width = source.GetLength(0);
-        var height = source.GetLength(1);
+        var height = source.GetLength(0);
+        var width = source.GetLength(1);
 
         var result = new T[height, width];
 
@@ -147,10 +172,15 @@ public static class MatrixExtensions
     {
         ArgumentNullException.ThrowIfNull(source, nameof(source));
 
+        if (predict is null)
+        {
+            return source.Length;
+        }
+
         var count = 0;
         foreach (var item in source)
         {
-            if (predict is null || predict(item))
+            if (predict(item))
             {
                 count++;
             }

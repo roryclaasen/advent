@@ -10,43 +10,38 @@ public static class DivisorExtensions
 {
     public static IEnumerable<uint> GetFactors(this uint number)
     {
-        var factors = new HashSet<uint>();
         var max = (uint)Math.Sqrt(number);
 
         for (uint factor = 1; factor <= max; ++factor)
         {
             if (number % factor == 0)
             {
-                factors.Add(factor);
+                yield return factor;
                 var otherFactor = number / factor;
                 if (factor != otherFactor)
                 {
-                    factors.Add(otherFactor);
+                    yield return otherFactor;
                 }
             }
         }
-
-        return factors;
     }
 
     public static IEnumerable<int> GetFactors(this int number)
     {
-        var factors = new HashSet<int>();
+        ArgumentOutOfRangeException.ThrowIfNegative(number, nameof(number));
         var max = (int)Math.Sqrt(number);
 
         for (int factor = 1; factor <= max; ++factor)
         {
             if (number % factor == 0)
             {
-                factors.Add(factor);
+                yield return factor;
                 var otherFactor = number / factor;
                 if (factor != otherFactor)
                 {
-                    factors.Add(otherFactor);
+                    yield return otherFactor;
                 }
             }
         }
-
-        return factors;
     }
 }

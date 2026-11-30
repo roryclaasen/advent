@@ -33,10 +33,9 @@ public partial class Day13Solution : IProblemSolver
         var permutations = guestArrangements
             .Select(x => x.Guest)
             .Distinct()
-            .Permutations();
+            .EnumeratePermutations();
         var totalHappiness = permutations
-            .Select(x => GetTotalHappiness(x, guestArrangements))
-            .ToList();
+            .Select(x => GetTotalHappiness(x, guestArrangements));
 
         return totalHappiness.Max();
     }

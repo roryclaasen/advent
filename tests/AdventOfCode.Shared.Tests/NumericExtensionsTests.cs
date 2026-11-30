@@ -1,0 +1,57 @@
+// Copyright (c) Rory Claasen. All rights reserved.
+// Licensed under the MIT license. See LICENSE in the project root for license information.
+
+namespace AdventOfCode.Shared.Tests;
+
+using System;
+using System.Linq;
+using System.Numerics;
+
+[TestClass]
+public sealed class NumericExtensionsTests
+{
+    [TestMethod]
+    [DataRow(0L, 1)]
+    [DataRow(9L, 1)]
+    [DataRow(10L, 2)]
+    [DataRow(-123L, 3)]
+    [DataRow(999999999999999999L, 18)]
+    [DataRow(long.MinValue, 19)]
+    [DataRow(long.MaxValue, 19)]
+    public void CountDigitsCountsExactlyWithoutIncludingTheSign(long value, int expected)
+    {
+        Assert.AreEqual(expected, value.CountDigits());
+    }
+
+    [TestMethod]
+    public void DigitsSupportUnsignedAndArbitraryPrecisionIntegers()
+    {
+        Assert.AreEqual(20, ulong.MaxValue.CountDigits());
+        Assert.AreEqual(101, BigInteger.Pow(10, 100).CountDigits());
+        Assert.AreEqual(((byte)0, byte.MaxValue), byte.MaxValue.SplitDigits(3));
+        Assert.AreEqual((0UL, ulong.MaxValue), ulong.MaxValue.SplitDigits(20));
+    }
+
+    [TestMethod]
+    public void SplitDigitsPreservesPartsAndHandlesTheEntireNumber()
+    {
+        Assert.AreEqual((12, 34), 1234.SplitDigits(2));
+        Assert.AreEqual((-12, -34), (-1234).SplitDigits(2));
+        Assert.AreEqual((1234, 0), 1234.SplitDigits(0));
+        Assert.AreEqual((0L, long.MinValue), long.MinValue.SplitDigits(19));
+        Assert.AreEqual((0, 0), 0.SplitDigits(1));
+        Assert.ThrowsExactly<ArgumentOutOfRangeException>(() => 123.SplitDigits(-1));
+        Assert.ThrowsExactly<ArgumentOutOfRangeException>(() => 123.SplitDigits(4));
+    }
+
+    [TestMethod]
+    public void GetFactorsReturnsUniquePairsIncludingPerfectSquares()
+    {
+        Assert.AreSequenceEqual([1, 36, 2, 18, 3, 12, 4, 9, 6], 36.GetFactors());
+        Assert.AreSequenceEqual([1U, 36U, 2U, 18U, 3U, 12U, 4U, 9U, 6U], 36U.GetFactors());
+        Assert.AreSequenceEqual([1, 13], 13.GetFactors());
+        Assert.AreSequenceEqual([1], 1.GetFactors());
+        Assert.IsEmpty(0.GetFactors().ToArray());
+        Assert.ThrowsExactly<ArgumentOutOfRangeException>(() => (-1).GetFactors().ToArray());
+    }
+}

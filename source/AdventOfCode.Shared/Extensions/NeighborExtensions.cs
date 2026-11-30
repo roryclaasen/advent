@@ -10,15 +10,14 @@ public static class NeighborExtensions
 {
     public static IEnumerable<Vector2> EightNeighbors(this Vector2 vector)
     {
-        foreach (var neighbor in vector.FourNeighbors())
-        {
-            yield return neighbor;
-        }
-
-        foreach (var neighbor in vector.CornerNeighbors())
-        {
-            yield return neighbor;
-        }
+        yield return vector + Vector2.UnitX;
+        yield return vector - Vector2.UnitX;
+        yield return vector + Vector2.UnitY;
+        yield return vector - Vector2.UnitY;
+        yield return vector + Vector2.One;
+        yield return vector - Vector2.One;
+        yield return vector + new Vector2(1, -1);
+        yield return vector - new Vector2(1, -1);
     }
 
     public static IEnumerable<Vector2> FourNeighbors(this Vector2 vector)
@@ -40,15 +39,14 @@ public static class NeighborExtensions
     public static IEnumerable<(TNumber X, TNumber Y)> EightNeighbors<TNumber>(this (TNumber X, TNumber Y) vector)
         where TNumber : struct, INumber<TNumber>
     {
-        foreach (var neighbor in vector.FourNeighbors())
-        {
-            yield return neighbor;
-        }
-
-        foreach (var neighbor in vector.CornerNeighbors())
-        {
-            yield return neighbor;
-        }
+        yield return (vector.X + TNumber.One, vector.Y);
+        yield return (vector.X - TNumber.One, vector.Y);
+        yield return (vector.X, vector.Y + TNumber.One);
+        yield return (vector.X, vector.Y - TNumber.One);
+        yield return (vector.X + TNumber.One, vector.Y + TNumber.One);
+        yield return (vector.X - TNumber.One, vector.Y - TNumber.One);
+        yield return (vector.X + TNumber.One, vector.Y - TNumber.One);
+        yield return (vector.X - TNumber.One, vector.Y + TNumber.One);
     }
 
     public static IEnumerable<(TNumber X, TNumber Y)> FourNeighbors<TNumber>(this (TNumber X, TNumber Y) vector)

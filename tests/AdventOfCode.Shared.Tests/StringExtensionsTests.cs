@@ -4,6 +4,7 @@
 namespace AdventOfCode.Shared.Tests;
 
 using System;
+using System.Linq;
 
 [TestClass]
 public sealed class StringExtensionsTests
@@ -29,5 +30,47 @@ public sealed class StringExtensionsTests
     public void LinesSplitsBlocksAndNormalizesContainedLineEndings(string input)
     {
         Assert.AreSequenceEqual([$"first{Environment.NewLine}line", "last"], input.Lines(2));
+    }
+
+    [TestMethod]
+    public void LinesRecognizesUnicodeLineEndings()
+    {
+        Assert.AreSequenceEqual(["first", "second", "third", "fourth"], "first\u0085second\u2028third\u2029fourth".Lines());
+    }
+
+    [TestMethod]
+    public void SplitInPartsPreservesSkippingAndHandlesLargeSteps()
+    {
+        Assert.AreSequenceEqual(["abc", "def", "g"], "abc def g".SplitInParts(3, 1));
+        Assert.AreSequenceEqual(["abc"], "abc".SplitInParts(int.MaxValue, int.MaxValue));
+        Assert.ThrowsExactly<ArgumentOutOfRangeException>(() => "abc".SplitInParts(1, -1).ToArray());
+    }
+
+    [TestMethod]
+    public void AllIndexesOfReturnsNonOverlappingMatchesAndRejectsEmptySearch()
+    {
+        Assert.AreSequenceEqual([0, 2], "aaaaa".AllIndexesOf("aa"));
+        Assert.AreSequenceEqual([0, 1, 2], "aaa".AllIndexesOf('a'));
+        Assert.IsEmpty("abc".AllIndexesOf("missing").ToArray());
+        Assert.ThrowsExactly<ArgumentException>(() => "abc".AllIndexesOf(string.Empty).ToArray());
+    }
+
+    [TestMethod]
+    public void StripMarginSupportsDefaultAndLiteralCustomMargins()
+    {
+        Assert.AreEqual($"first{Environment.NewLine}second", "  |first\n|second".StripMargin());
+        Assert.AreEqual($"first{Environment.NewLine}second", "  .*first\n.*second".StripMargin(".*"));
+        Assert.AreEqual($"first{Environment.NewLine}  second", "|first\n|second".Indent(2));
+        Assert.AreEqual($"  first{Environment.NewLine}  second", "|first\n|second".Indent(2, firstLine: true));
+    }
+
+    [TestMethod]
+    public void SpacesPreservesDelimiterLengthsAndSplitOptions()
+    {
+        Assert.AreSequenceEqual(["a", "", "b"], "a  b".Spaces());
+        Assert.AreSequenceEqual(["a", "b"], " a  b ".Spaces(StringSplitOptions.RemoveEmptyEntries));
+        Assert.AreSequenceEqual(["a b", "c"], "a b  c".Spaces(2));
+        Assert.ThrowsExactly<ArgumentOutOfRangeException>(() => "a b".Spaces(0));
+        Assert.ThrowsExactly<ArgumentOutOfRangeException>(() => "a\nb".Lines(0));
     }
 }

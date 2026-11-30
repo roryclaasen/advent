@@ -47,7 +47,7 @@ public partial class Day6Solution : IProblemSolver
             var numbers = new List<long>();
             for (var col = 0; col < span.Width; col++)
             {
-                var num = new ValueStringBuilder(4);
+                using var num = new ValueStringBuilder(4);
                 for (var row = 0; row < span.Height - 1; row++)
                 {
                     var character = span[row, col];

@@ -7,7 +7,6 @@ using System;
 using System.Globalization;
 using System.Numerics;
 using CommunityToolkit.HighPerformance;
-using LinkDotNet.StringBuilder;
 
 public static class SpanExtensions
 {
@@ -32,19 +31,40 @@ public static class SpanExtensions
         return new Vector3(GetNumber<float>(span[x]), GetNumber<float>(span[y]), GetNumber<float>(span[z]));
     }
 
+    /// <summary>Copies a rectangular text grid into an owned buffer without line endings.</summary>
+    /// <exception cref="ArgumentException">The rows have different lengths.</exception>
     public static ReadOnlySpan<char> GetWidthAndHeight(this ReadOnlySpan<char> span, out int width, out int height)
     {
         height = 0;
         width = 0;
-        var sb = new ValueStringBuilder();
-        foreach (var line in span.EnumerateLines())
+        if (span.IsEmpty)
         {
-            sb.Append(line);
-            height++;
-            width = Math.Max(width, line.Length);
+            return [];
         }
 
-        return sb.AsSpan();
+        foreach (var line in span.EnumerateLines())
+        {
+            if (height == 0)
+            {
+                width = line.Length;
+            }
+            else if (line.Length != width)
+            {
+                throw new ArgumentException("All rows must have the same length.", nameof(span));
+            }
+
+            height++;
+        }
+
+        var buffer = new char[checked(width * height)];
+        var offset = 0;
+        foreach (var line in span.EnumerateLines())
+        {
+            line.CopyTo(buffer.AsSpan(offset, width));
+            offset += width;
+        }
+
+        return buffer;
     }
 
     public static ReadOnlySpan2D<char> AsSpan2D(this ReadOnlySpan<char> span)
@@ -54,7 +74,7 @@ public static class SpanExtensions
         => new(str.AsSpan2D(), separator);
 
     public static VerticalSplitEnumerator VerticalSplit(this ReadOnlySpan<char> span, char separator)
-    => new(span.AsSpan2D(), separator);
+        => new(span.AsSpan2D(), separator);
 
     public static VerticalSplitEnumerator VerticalSplit(this ReadOnlySpan2D<char> span, char separator)
         => new(span, separator);

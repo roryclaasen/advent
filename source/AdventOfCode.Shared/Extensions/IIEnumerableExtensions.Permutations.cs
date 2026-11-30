@@ -18,35 +18,70 @@ public static partial class IIEnumerableExtensions
     /// <param name="end">Optional ending value for all permutations</param>
     /// <returns>A list of all the possible permutations of the provided values.</returns>
     public static List<List<T>> Permutations<T>(this IEnumerable<T> values, T? start = null, T? end = null) where T : class
+        => [.. values.EnumeratePermutations(start, end)];
+
+    /// <summary>Enumerates permutations of distinct values, optionally fixing the first and last values.</summary>
+    /// <returns>Independent lists in input order, generated one permutation at a time.</returns>
+    /// <exception cref="ArgumentException">Values are duplicated, or a fixed endpoint is not in the input.</exception>
+    public static IEnumerable<List<T>> EnumeratePermutations<T>(this IEnumerable<T> values, T? start = null, T? end = null) where T : class
     {
-        var permutations = new List<List<T>>();
-        var visited = new HashSet<T>();
-        var permutation = new List<T>();
-        if (start is not null)
+        ArgumentNullException.ThrowIfNull(values, nameof(values));
+
+        var source = values.ToArray();
+        if (new HashSet<T>(source).Count != source.Length)
         {
-            visited.Add(start);
-            permutation.Add(start);
+            throw new ArgumentException("Values must be distinct.", nameof(values));
         }
 
-        Permute(values, visited, permutation, permutations, end);
-        return permutations;
-    }
-
-    private static void Permute<T>(IEnumerable<T> values, HashSet<T> visited, List<T> permutation, List<List<T>> permutations, T? end = null) where T : class
-    {
-        if (permutation.Count == values.Count() && (end is null || permutation.Last()!.Equals(end)))
+        var startIndex = start is null ? -1 : Array.IndexOf(source, start);
+        var endIndex = end is null ? -1 : Array.IndexOf(source, end);
+        if (start is not null && startIndex < 0)
         {
-            permutations.Add(permutation);
-            return;
+            throw new ArgumentException("The starting value must be in the input.", nameof(start));
         }
 
-        foreach (var value in values)
+        if (end is not null && endIndex < 0)
         {
-            if (visited.Add(value))
+            throw new ArgumentException("The ending value must be in the input.", nameof(end));
+        }
+
+        var visited = new bool[source.Length];
+        var permutation = new T[source.Length];
+        var firstIndex = 0;
+        if (startIndex >= 0)
+        {
+            visited[startIndex] = true;
+            permutation[firstIndex++] = source[startIndex];
+        }
+
+        foreach (var result in Permute(firstIndex))
+        {
+            yield return result;
+        }
+
+        IEnumerable<List<T>> Permute(int index)
+        {
+            if (index == source.Length)
             {
-                var newPermutation = new List<T>(permutation) { value };
-                Permute(values, visited, newPermutation, permutations, end);
-                visited.Remove(value);
+                yield return [.. permutation];
+                yield break;
+            }
+
+            for (var i = 0; i < source.Length; i++)
+            {
+                if (visited[i] || (endIndex >= 0 && (index == source.Length - 1 ? i != endIndex : i == endIndex)))
+                {
+                    continue;
+                }
+
+                visited[i] = true;
+                permutation[index] = source[i];
+                foreach (var result in Permute(index + 1))
+                {
+                    yield return result;
+                }
+
+                visited[i] = false;
             }
         }
     }

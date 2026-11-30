@@ -7,7 +7,6 @@ using System;
 using System.Collections;
 using System.Collections.Generic;
 using CommunityToolkit.HighPerformance;
-using LinkDotNet.StringBuilder;
 
 public ref struct VerticalSplitEnumerator : IEnumerator<ReadOnlySpan<char>>
 {
@@ -58,21 +57,23 @@ public ref struct VerticalSplitEnumerator : IEnumerator<ReadOnlySpan<char>>
             }
         }
 
-        var sb = new ValueStringBuilder();
+        var width = end - start;
+        var length = checked((width * this.buffer.Height) + (Environment.NewLine.Length * Math.Max(0, this.buffer.Height - 1)));
+        var result = new char[length];
+        var offset = 0;
         for (var row = 0; row < this.buffer.Height; row++)
         {
             if (row > 0)
             {
-                sb.AppendLine();
+                Environment.NewLine.AsSpan().CopyTo(result.AsSpan(offset));
+                offset += Environment.NewLine.Length;
             }
 
-            for (var col = start; col < end; col++)
-            {
-                sb.Append(this.buffer[row, col]);
-            }
+            this.buffer.GetRowSpan(row).Slice(start, width).CopyTo(result.AsSpan(offset, width));
+            offset += width;
         }
 
-        this.current = sb.AsSpan();
+        this.current = result;
         this.offset = end + 1;
         return true;
     }

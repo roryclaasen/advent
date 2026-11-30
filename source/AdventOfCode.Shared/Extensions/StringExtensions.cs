@@ -30,9 +30,12 @@ public static partial class StringExtensions
             throw new ArgumentException("Part length has to be positive.", nameof(partLength));
         }
 
-        for (var i = 0; i < str.Length; i += partLength + skip)
+        ArgumentOutOfRangeException.ThrowIfNegative(skip, nameof(skip));
+
+        var step = (long)partLength + skip;
+        for (long i = 0; i < str.Length; i += step)
         {
-            yield return str.Substring(i, Math.Min(partLength, str.Length - i));
+            yield return str.Substring((int)i, Math.Min(partLength, str.Length - (int)i));
         }
     }
 
@@ -41,9 +44,13 @@ public static partial class StringExtensions
         ArgumentNullException.ThrowIfNull(str, nameof(str));
         ArgumentNullException.ThrowIfNull(margin, nameof(margin));
 
-        return string.Join(Environment.NewLine, str
-            .Lines()
-            .Select(line => Regex.Replace(line, @"^\s*" + Regex.Escape(margin), string.Empty)));
+        if (margin == "|")
+        {
+            return string.Join(Environment.NewLine, str.Lines().Select(line => MarginRegex.Replace(line, string.Empty)));
+        }
+
+        var pattern = @"^\s*" + Regex.Escape(margin);
+        return string.Join(Environment.NewLine, str.Lines().Select(line => Regex.Replace(line, pattern, string.Empty)));
     }
 
     public static string Indent(this string str, int length, bool firstLine = false)
@@ -51,12 +58,12 @@ public static partial class StringExtensions
         ArgumentNullException.ThrowIfNull(str, nameof(str));
 
         var indent = new string(' ', length);
-        var res = string.Join(Environment.NewLine + new string(' ', length), str.Lines().Select(line => MarginRegex.Replace(line, string.Empty)));
+        var res = string.Join(Environment.NewLine + indent, str.Lines().Select(line => MarginRegex.Replace(line, string.Empty)));
         return firstLine ? indent + res : res;
     }
 
     /// <summary>
-    /// Splits a string into lines after normalizing line endings to <see cref="Environment.NewLine"/>.
+    /// Splits a string into lines, recognizing the line endings supported by <see cref="string.ReplaceLineEndings()"/>.
     /// </summary>
     /// <param name="str">The input string</param>
     /// <param name="options">A bitwise combination of the enumeration values that specifies whether to trim substrings and include empty substrings.</param>
@@ -73,12 +80,19 @@ public static partial class StringExtensions
     public static string[] Lines(this string str, int count, StringSplitOptions options = StringSplitOptions.None)
     {
         ArgumentNullException.ThrowIfNull(str, nameof(str));
+        ArgumentOutOfRangeException.ThrowIfNegativeOrZero(count, nameof(count));
+
+        if (count == 1)
+        {
+            return str.ReplaceLineEndings("\n").Split('\n', options);
+        }
+
         var separator = string.Concat(Enumerable.Repeat(Environment.NewLine, count));
         return str.ReplaceLineEndings(Environment.NewLine).Split(separator, options);
     }
 
     /// <summary>
-    /// Splits a string into substrings based on a space delimiter concatenate <see langword="count"/> times.
+    /// Splits a string into substrings using a delimiter of <paramref name="count"/> consecutive spaces.
     /// </summary>
     /// <param name="str">The input string</param>
     /// <param name="count">The number of times to concatenate a space.</param>
@@ -87,6 +101,13 @@ public static partial class StringExtensions
     public static string[] Spaces(this string str, int count, StringSplitOptions options = StringSplitOptions.None)
     {
         ArgumentNullException.ThrowIfNull(str, nameof(str));
+        ArgumentOutOfRangeException.ThrowIfNegativeOrZero(count, nameof(count));
+
+        if (count == 1)
+        {
+            return str.Split(' ', options);
+        }
+
         return str.Split(new string(' ', count), options);
     }
 
@@ -99,16 +120,15 @@ public static partial class StringExtensions
     public static string[] Spaces(this string str, StringSplitOptions options = StringSplitOptions.None) => str.Spaces(1, options);
 
     /// <summary>
-    /// Reports the zero-based indexes of all the occurrences of a specified Unicode character or string within this instance.
-    /// The method returns -1 if the character or string is not found in this instance.
+    /// Reports the zero-based indexes of non-overlapping occurrences of a specified string within this instance.
     /// </summary>
     /// <param name="str">The input string</param>
     /// <param name="value">The string to seek.</param>
-    /// <returns>An <see cref="IEnumerable{int}"/> containing all the zero-based index position of <see langword="value"/> from the start of the current instance if that string is found, or -1 if it is not.</returns>
+    /// <returns>The indexes of matching occurrences, or an empty sequence if no matches are found.</returns>
     public static IEnumerable<int> AllIndexesOf(this string str, string value)
     {
         ArgumentNullException.ThrowIfNull(str, nameof(str));
-        ArgumentNullException.ThrowIfNull(value, nameof(value));
+        ArgumentException.ThrowIfNullOrEmpty(value, nameof(value));
 
         var minIndex = str.IndexOf(value, StringComparison.Ordinal);
         while (minIndex != -1)
@@ -119,12 +139,11 @@ public static partial class StringExtensions
     }
 
     /// <summary>
-    /// Reports the zero-based indexes of all the occurrences of a specified Unicode character or string within this instance.
-    /// The method returns -1 if the character or string is not found in this instance.
+    /// Reports the zero-based indexes of all occurrences of a specified character within this instance.
     /// </summary>
     /// <param name="str">The input string</param>
     /// <param name="value">The string to seek.</param>
-    /// <returns>An <see cref="IEnumerable{int}"/> containing all the zero-based index position of <see langword="value"/> from the start of the current instance if that string is found, or -1 if it is not.</returns>
+    /// <returns>The indexes of matching occurrences, or an empty sequence if no matches are found.</returns>
     public static IEnumerable<int> AllIndexesOf(this string str, char value)
     {
         ArgumentNullException.ThrowIfNull(str, nameof(str));

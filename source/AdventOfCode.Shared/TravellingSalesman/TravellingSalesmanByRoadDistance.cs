@@ -29,7 +29,7 @@ public static class TravellingSalesmanByRoadDistance
         var longestPath = new List<T>();
         var longestDistance = float.MinValue;
 
-        foreach (var permutation in cities.Permutations(start, end))
+        foreach (var permutation in cities.EnumeratePermutations(start, end))
         {
             var distance = 0f;
             for (int i = 0; i < permutation.Count - 1; i++)
@@ -56,7 +56,7 @@ public static class TravellingSalesmanByRoadDistance
         var shortestPath = new List<T>();
         var shortestDistance = float.MaxValue;
 
-        foreach (var permutation in cities.Permutations(start, end))
+        foreach (var permutation in cities.EnumeratePermutations(start, end))
         {
             var distance = 0f;
             for (int i = 0; i < permutation.Count - 1; i++)

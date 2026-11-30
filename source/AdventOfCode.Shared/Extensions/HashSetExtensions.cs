@@ -11,7 +11,7 @@ public static class HashSetExtensions
     /// <typeparam name="T">The type of element.</typeparam>
     /// <param name="self"><see cref="HashSet{T}"/> object</param>
     /// <param name="items">The elements to add to the set.</param>
-    /// <returns><see langword="true"> if all the elements are added to the <see cref="HashSet{T}"/> object; <see langword="false"> if any element is already present.</returns>
+    /// <returns><see langword="true"/> if at least one element is added; <see langword="false"/> if the set is unchanged.</returns>
     public static bool AddRange<T>(this HashSet<T> self, params IEnumerable<T> items)
     {
         var added = false;

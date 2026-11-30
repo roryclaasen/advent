@@ -18,6 +18,7 @@ public static partial class IIEnumerableExtensions
     /// <returns>An enumerable containing all the subsequent combinations of the values provided.</returns>
     public static IEnumerable<T[]> Combinations<T>(this IEnumerable<T> values, int count)
     {
+        ArgumentNullException.ThrowIfNull(values, nameof(values));
         ArgumentOutOfRangeException.ThrowIfNegative(count, nameof(count));
 
         if (count == 0)
@@ -26,12 +27,43 @@ public static partial class IIEnumerableExtensions
             yield break;
         }
 
-        var i = 0;
-        foreach (var value in values)
+        var source = values.ToArray();
+        if (count > source.Length)
         {
-            foreach (var combination in values.Skip(++i).Combinations(count - 1))
+            yield break;
+        }
+
+        var indexes = new int[count];
+        for (var i = 0; i < count; i++)
+        {
+            indexes[i] = i;
+        }
+
+        while (true)
+        {
+            var combination = new T[count];
+            for (var i = 0; i < count; i++)
             {
-                yield return [value, .. combination];
+                combination[i] = source[indexes[i]];
+            }
+
+            yield return combination;
+
+            var position = count - 1;
+            while (position >= 0 && indexes[position] == source.Length - count + position)
+            {
+                position--;
+            }
+
+            if (position < 0)
+            {
+                yield break;
+            }
+
+            indexes[position]++;
+            for (var i = position + 1; i < count; i++)
+            {
+                indexes[i] = indexes[i - 1] + 1;
             }
         }
     }
