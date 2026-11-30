@@ -13,7 +13,7 @@ using AdventOfCode.Shared;
 public partial class Day13Solution : IProblemSolver
 {
     public object? PartOne(string input)
-        => GetOptimalHappiness(ParseInput(input));
+        => GetOptimalHappiness([..ParseInput(input)]);
 
     public object? PartTwo(string input)
     {
@@ -28,7 +28,7 @@ public partial class Day13Solution : IProblemSolver
         return GetOptimalHappiness(guestArrangements);
     }
 
-    private static int GetOptimalHappiness(IEnumerable<GuestArrangement> guestArrangements)
+    private static int GetOptimalHappiness(List<GuestArrangement> guestArrangements)
     {
         var permutations = guestArrangements
             .Select(x => x.Guest)
