@@ -9,25 +9,12 @@ using System.Collections.Generic;
 using System.Numerics;
 
 /// <summary>Enumerates an inclusive range in steps of one. Descending ranges are empty.</summary>
-public ref struct RangeEnumerator<TNumber> : IEnumerator<TNumber>
+public ref struct RangeEnumerator<TNumber>(TNumber start, TNumber end) : IEnumerator<TNumber>
     where TNumber : struct, INumber<TNumber>
 {
-    private readonly TNumber start;
-    private readonly TNumber end;
-
-    private TNumber current;
-    private bool started;
-    private bool finished;
-
-    public RangeEnumerator(TNumber start, TNumber end)
-    {
-        this.start = start;
-        this.end = end;
-
-        this.current = default;
-        this.started = false;
-        this.finished = false;
-    }
+    private TNumber current = default;
+    private bool started = false;
+    private bool finished = false;
 
     public readonly TNumber Current => this.current;
 
@@ -45,12 +32,12 @@ public ref struct RangeEnumerator<TNumber> : IEnumerator<TNumber>
         if (!this.started)
         {
             this.started = true;
-            this.current = this.start;
-            this.finished = !(this.start <= this.end);
+            this.current = start;
+            this.finished = !(start <= end);
             return !this.finished;
         }
 
-        if (this.current >= this.end)
+        if (this.current >= end)
         {
             this.finished = true;
             return false;
@@ -62,7 +49,7 @@ public ref struct RangeEnumerator<TNumber> : IEnumerator<TNumber>
             throw new InvalidOperationException("The number type cannot advance this range by one.");
         }
 
-        if (next > this.end)
+        if (next > end)
         {
             this.finished = true;
             return false;
