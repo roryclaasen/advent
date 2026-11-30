@@ -6,24 +6,23 @@ namespace AdventOfCode.Shared;
 using System;
 using System.Numerics;
 
+/// <summary>Represents an inclusive range with fixed endpoints.</summary>
 public readonly record struct SimpleRange<TNumber>
     where TNumber : struct, INumber<TNumber>
 {
     public SimpleRange(TNumber start, TNumber end)
     {
         ArgumentOutOfRangeException.ThrowIfGreaterThan(start, end, nameof(start));
-        ArgumentOutOfRangeException.ThrowIfLessThan(end, start, nameof(end));
-
         this.Start = start;
         this.End = end;
-        this.Length = end - start + TNumber.One;
     }
 
-    public TNumber Start { get; init; }
+    public TNumber Start { get; }
 
-    public TNumber End { get; init; }
+    public TNumber End { get; }
 
-    public TNumber Length { get; init; }
+    /// <summary>Gets the inclusive length, or throws if it does not fit in the number type.</summary>
+    public TNumber Length => checked(this.End - this.Start + TNumber.One);
 
     public bool Contains(TNumber value)
         => value >= this.Start && value <= this.End;
@@ -46,18 +45,9 @@ public readonly record struct SimpleRange<TNumber>
         return new SimpleRange<TNumber>(newStart, newEnd);
     }
 
+    /// <summary>Returns the smallest range containing both ranges, including any gap between them.</summary>
     public SimpleRange<TNumber> Combine(SimpleRange<TNumber> other)
     {
-        if (this.Equals(other) || this.Contains(other))
-        {
-            return this;
-        }
-
-        if (other.Contains(this))
-        {
-            return other;
-        }
-
         var newStart = TNumber.Min(this.Start, other.Start);
         var newEnd = TNumber.Max(this.End, other.End);
         return new SimpleRange<TNumber>(newStart, newEnd);

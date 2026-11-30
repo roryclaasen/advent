@@ -15,9 +15,13 @@ public static class RangeExtensions
     {
         public IEnumerable<int> ToEnumerable()
         {
-            for (int i = range.Start.Value; i <= range.End.Value; i++)
+            for (var value = range.Start.Value; value <= range.End.Value; value++)
             {
-                yield return i;
+                yield return value;
+                if (value == range.End.Value)
+                {
+                    yield break;
+                }
             }
         }
 

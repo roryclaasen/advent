@@ -16,15 +16,31 @@ public static class MathUtils
     /// <typeparam name="TNumber">The number type to use.</typeparam>
     /// <param name="a">The first number.</param>
     /// <param name="b">The second number.</param>
-    /// <returns>The greatest common divisor.</returns>
+    /// <returns>The nonnegative greatest common divisor, or zero when both inputs are zero.</returns>
+    /// <exception cref="OverflowException">The positive divisor does not fit in the number type.</exception>
     public static TNumber Gcd<TNumber>(TNumber a, TNumber b) where TNumber : struct, INumber<TNumber>
     {
-        if (b == TNumber.Zero)
+        if (!TNumber.IsFinite(a))
         {
-            return a;
+            throw new ArgumentOutOfRangeException(nameof(a), "The number must be finite.");
         }
 
-        return Gcd(b, a % b);
+        if (!TNumber.IsFinite(b))
+        {
+            throw new ArgumentOutOfRangeException(nameof(b), "The number must be finite.");
+        }
+
+        while (b != TNumber.Zero)
+        {
+            if (TNumber.IsInteger(a) && (b == TNumber.One || (TNumber.IsNegative(b) && b == -TNumber.One)))
+            {
+                return TNumber.One;
+            }
+
+            (a, b) = (b, a % b);
+        }
+
+        return TNumber.Abs(a);
     }
 
     /// <summary>
@@ -33,9 +49,12 @@ public static class MathUtils
     /// <typeparam name="TNumber">The number type to use.</typeparam>
     /// <param name="a">The first number.</param>
     /// <param name="b">The second number.</param>
-    /// <returns>The least common multiple.</returns>
+    /// <returns>The nonnegative least common multiple, or zero when either input is zero.</returns>
+    /// <exception cref="OverflowException">The result does not fit in the number type.</exception>
     public static TNumber Lcm<TNumber>(TNumber a, TNumber b) where TNumber : struct, INumber<TNumber>
-        => checked(a * b) / Gcd(a, b);
+        => a == TNumber.Zero || b == TNumber.Zero
+            ? TNumber.Zero
+            : TNumber.Abs(checked((a / Gcd(a, b)) * b));
 
     /// <summary>
     /// Returns the least common multiple of a collection of numbers.
@@ -44,7 +63,7 @@ public static class MathUtils
     /// <param name="numbers">The collection of numbers.</param>
     /// <returns>The least common multiple.</returns>
     public static TNumber Lcm<TNumber>(IEnumerable<TNumber> numbers) where TNumber : struct, INumber<TNumber>
-        => numbers.Aggregate(Lcm);
+        => TNumber.Abs(numbers.Aggregate(Lcm));
 
     /// <summary>
     /// Fast concatenation of two numbers.
@@ -57,6 +76,11 @@ public static class MathUtils
     /// <returns>The concatenated number.</returns>
     public static ulong FastConcat(ulong a, ulong b)
     {
+        if (a == 0)
+        {
+            return b;
+        }
+
         checked
         {
             return b switch
@@ -69,27 +93,69 @@ public static class MathUtils
                 < 1000000UL => (1000000UL * a) + b,
                 < 10000000UL => (10000000UL * a) + b,
                 < 100000000UL => (100000000UL * a) + b,
-                _ => (1000000000UL * a) + b,
+                < 1000000000UL => (1000000000UL * a) + b,
+                < 10000000000UL => (10000000000UL * a) + b,
+                < 100000000000UL => (100000000000UL * a) + b,
+                < 1000000000000UL => (1000000000000UL * a) + b,
+                < 10000000000000UL => (10000000000000UL * a) + b,
+                < 100000000000000UL => (100000000000000UL * a) + b,
+                < 1000000000000000UL => (1000000000000000UL * a) + b,
+                < 10000000000000000UL => (10000000000000000UL * a) + b,
+                < 100000000000000000UL => (100000000000000000UL * a) + b,
+                < 1000000000000000000UL => (1000000000000000000UL * a) + b,
+                < 10000000000000000000UL => (10000000000000000000UL * a) + b,
+                _ => throw new OverflowException("The concatenated number does not fit in UInt64."),
             };
         }
     }
 
     /// <summary>
-    /// Fast concatenation of two numbers.
+    /// Concatenates two finite, nonnegative whole numbers.
     /// </summary>
     /// <param name="a">The first number.</param>
     /// <param name="b">The second number.</param>
     /// <returns>The concatenated number.</returns>
     public static double FastConcat(double a, double b)
     {
-        checked
+        ArgumentOutOfRangeException.ThrowIfNegative(a, nameof(a));
+        ArgumentOutOfRangeException.ThrowIfNegative(b, nameof(b));
+        if (!double.IsFinite(a) || a != Math.Truncate(a))
         {
-            return (a * Math.Pow(10, Math.Floor(Math.Log10(b)) + 1)) + b;
+            throw new ArgumentOutOfRangeException(nameof(a), "The number must be finite and whole.");
         }
+
+        if (!double.IsFinite(b) || b != Math.Truncate(b))
+        {
+            throw new ArgumentOutOfRangeException(nameof(b), "The number must be finite and whole.");
+        }
+
+        if (a == 0)
+        {
+            return b;
+        }
+
+        var multiplier = 10d;
+        while (multiplier <= b)
+        {
+            multiplier *= 10;
+        }
+
+        var result = (a * multiplier) + b;
+        return double.IsFinite(result)
+            ? result
+            : throw new OverflowException("The concatenated number does not fit in Double.");
     }
 
+    /// <summary>Enumerates subsets of <paramref name="k"/> indexes from zero through <paramref name="n"/> minus one.</summary>
     public static IEnumerable<List<int>> GetSubsetsOfSize(int n, int k)
     {
+        ArgumentOutOfRangeException.ThrowIfNegative(n, nameof(n));
+        ArgumentOutOfRangeException.ThrowIfNegative(k, nameof(k));
+        if (k > n)
+        {
+            yield break;
+        }
+
         if (k == 0)
         {
             yield return [];

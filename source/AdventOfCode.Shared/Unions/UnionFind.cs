@@ -3,30 +3,35 @@
 
 namespace AdventOfCode.Shared;
 
+using System;
+
 public sealed class UnionFind
 {
     private readonly int[] parent;
-    private readonly int[] rank;
+    // Rank is at most log2(size), so one byte covers any array length.
+    private readonly byte[] rank;
 
     public UnionFind(int size)
     {
+        ArgumentOutOfRangeException.ThrowIfNegative(size, nameof(size));
+
         this.parent = new int[size];
-        this.rank = new int[size];
+        this.rank = new byte[size];
         for (var i = 0; i < size; i++)
         {
             this.parent[i] = i;
-            this.rank[i] = 0;
         }
     }
 
     public int Find(int x)
     {
-        if (this.parent[x] != x)
+        while (this.parent[x] != x)
         {
-            this.parent[x] = this.Find(this.parent[x]);
+            this.parent[x] = this.parent[this.parent[x]];
+            x = this.parent[x];
         }
 
-        return this.parent[x];
+        return x;
     }
 
     public void Union(int x, int y)
