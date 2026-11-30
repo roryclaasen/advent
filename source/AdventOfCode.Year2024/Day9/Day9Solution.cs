@@ -32,7 +32,7 @@ public partial class Day9Solution : IProblemSolver
             diskMap[i] = -1;
         }
 
-        return diskMap.WithIndex().Where(d => d.Item > 0).Sum(d => d.Index * d.Item * 1L);
+        return diskMap.Index().Where(d => d.Item > 0).Sum(d => d.Index * d.Item * 1L);
     }
 
     public object? PartTwo(string input)
@@ -62,7 +62,7 @@ public partial class Day9Solution : IProblemSolver
             }
         }
 
-        return compressed.WithIndex().Where(d => d.Item > 0).Sum(d => d.Index * d.Item * 1L);
+        return compressed.Index().Where(d => d.Item > 0).Sum(d => d.Index * d.Item * 1L);
     }
 
     private static (List<int> DiskMap, IReadOnlyList<Reserved> Resserved, List<FreeBlock> FreeBlocks) ParseInput(string input)

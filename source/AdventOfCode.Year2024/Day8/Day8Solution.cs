@@ -69,9 +69,9 @@ public partial class Day8Solution : IProblemSolver
     {
         static IEnumerable<(char Frequency, Vector2 Position)> GetAntennas(IEnumerable<string> lines)
         {
-            foreach (var (line, y) in lines.WithIndex())
+            foreach (var (y, line) in lines.Index())
             {
-                foreach (var (c, x) in line.WithIndex())
+                foreach (var (x, c) in line.Index())
                 {
                     if (c == '.')
                     {

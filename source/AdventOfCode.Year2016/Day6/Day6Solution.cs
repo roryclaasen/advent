@@ -18,7 +18,7 @@ public partial class Day6Solution : IProblemSolver
         var charDict = new Dictionary<char, int>[this.CharacterCount];
         foreach (var line in input.Lines())
         {
-            foreach (var (c, i) in line.WithIndex())
+            foreach (var (i, c) in line.Index())
             {
                 if (charDict[i] is null)
                 {
@@ -50,7 +50,7 @@ public partial class Day6Solution : IProblemSolver
         var charDict = new Dictionary<char, int>[this.CharacterCount];
         foreach (var line in input.Lines())
         {
-            foreach (var (c, i) in line.WithIndex())
+            foreach (var (i, c) in line.Index())
             {
                 if (charDict[i] is null)
                 {

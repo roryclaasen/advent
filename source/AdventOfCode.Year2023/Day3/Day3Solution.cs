@@ -19,7 +19,7 @@ public partial class Day3Solution : IProblemSolver
         var sum = 0;
         var grid = input.Lines().ToArray();
 
-        foreach (var (row, rowIndex) in grid.WithIndex())
+        foreach (var (rowIndex, row) in grid.Index())
         {
             foreach (var match in NumberRegex().EnumerateMatches(row))
             {
@@ -46,7 +46,7 @@ public partial class Day3Solution : IProblemSolver
         var grid = input.Lines().ToArray();
 
         Dictionary<Vector2, (Vector2 Start, int Value)> gridNumbers = [];
-        foreach (var (row, rowIndex) in grid.WithIndex())
+        foreach (var (rowIndex, row) in grid.Index())
         {
             foreach (var match in NumberRegex().EnumerateMatches(row))
             {
@@ -61,7 +61,7 @@ public partial class Day3Solution : IProblemSolver
         }
 
         var sum = 0;
-        foreach (var (row, rowIndex) in grid.WithIndex())
+        foreach (var (rowIndex, row) in grid.Index())
         {
             foreach (var match in GearRegex().EnumerateMatches(row))
             {

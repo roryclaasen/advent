@@ -15,7 +15,7 @@ public partial class Day1Solution : IProblemSolver
     public object? PartOne(string input)
     {
         var (left, right) = ParseInput(input);
-        return left.WithIndex().Sum(i => Math.Abs(right[i.Index] - i.Item));
+        return left.Index().Sum(i => Math.Abs(right[i.Index] - i.Item));
     }
 
     public object? PartTwo(string input)

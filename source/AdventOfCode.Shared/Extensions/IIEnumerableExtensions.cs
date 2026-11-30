@@ -4,7 +4,6 @@
 namespace AdventOfCode.Shared;
 
 using System.Collections.Generic;
-using System.Linq;
 using System.Numerics;
 
 public static partial class IIEnumerableExtensions
@@ -28,7 +27,4 @@ public static partial class IIEnumerableExtensions
 
         return result;
     }
-
-    public static IEnumerable<(T Item, int Index)> WithIndex<T>(this IEnumerable<T> source)
-        => source.Select((item, index) => (item, index));
 }
