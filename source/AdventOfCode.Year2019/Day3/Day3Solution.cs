@@ -21,7 +21,7 @@ public partial class Day3Solution : IProblemSolver
         var wire2Path = GetPath(wires[1]);
         return wire1Path
             .Intersect(wire2Path, new Vector3ComparerAsVector2())
-            .Select(s => Math.Abs(s.X) + Math.Abs(s.Y))
+            .Select(static s => Math.Abs(s.X) + Math.Abs(s.Y))
             .Min();
     }
 
@@ -63,7 +63,7 @@ public partial class Day3Solution : IProblemSolver
     {
         static IEnumerable<Instruction> ParseLine(string line) => line
             .Split(',')
-            .Select(ins => new Instruction((Direction)ins[0], int.Parse(ins[1..])));
+            .Select(static ins => new Instruction((Direction)ins[0], int.Parse(ins[1..])));
 
         return [.. input.Lines().Select(ParseLine)];
     }

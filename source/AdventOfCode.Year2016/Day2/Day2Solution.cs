@@ -104,5 +104,5 @@ public partial class Day2Solution : IProblemSolver
     }
 
     private static IEnumerable<IEnumerable<Direction>> ParseInput(string input)
-        => input.Lines().Select(l => l.Select(c => (Direction)c));
+        => input.Lines().Select(static l => l.Select(static c => (Direction)c));
 }

@@ -120,7 +120,7 @@ public partial class Day8Solution : IProblemSolver
 
         for (var y = 0; y < height; y++)
         {
-            var row = lines[y].ToArray().Select(s => s.ToString()).Select(int.Parse).ToArray();
+            var row = lines[y].ToArray().Select(static s => s.ToString()).Select(int.Parse).ToArray();
             for (var x = 0; x < width; x++)
             {
                 grid[x, y] = new Cell(x, y, row[x]);

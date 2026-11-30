@@ -16,14 +16,14 @@ public partial class Day4Solution : IProblemSolver
         => ParseInput(input).Count(this.IsValidPassword);
 
     public object? PartTwo(string input)
-        => ParseInput(input).Where(this.IsValidPassword).Count(p => p.GroupBy(c => c).Any(g => g.Count() == 2));
+        => ParseInput(input).Where(this.IsValidPassword).Count(static p => p.GroupBy(static c => c).Any(static g => g.Count() == 2));
 
     private static IEnumerable<string> ParseInput(string input) => input
         .Split('-')
         .Select(int.Parse)
         .ToRange()
         .ToEnumerable()
-        .Select(p => p.ToString());
+        .Select(static p => p.ToString());
 
     private bool IsValidPassword(string password)
     {

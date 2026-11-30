@@ -21,7 +21,7 @@ public partial class Day2Solution : IProblemSolver
     public object? PartTwo(string input)
     {
         var policies = ParseInput(input);
-        return policies.Count(p => p.Password[p.Min - 1] == p.Character ^ p.Password[p.Max - 1] == p.Character);
+        return policies.Count(static p => p.Password[p.Min - 1] == p.Character ^ p.Password[p.Max - 1] == p.Character);
     }
 
     private static IEnumerable<PasswordPolicy> ParseInput(string input)

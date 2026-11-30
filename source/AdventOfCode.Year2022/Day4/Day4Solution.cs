@@ -47,11 +47,11 @@ public partial class Day4Solution : IProblemSolver
         {
             var parts = line
                 .Split(',')
-                .Select(s => s
+                .Select(static s => s
                     .Split('-')
                     .Select(int.Parse)
                     .ToArray())
-                .Select(s => new Assignment(s[0], s[1]))
+                .Select(static s => new Assignment(s[0], s[1]))
                 .ToArray();
 
             yield return new ElfPair(parts[0], parts[1]);

@@ -37,7 +37,7 @@ public static class TravellingSalesmanByRoadDistance
         ArgumentNullException.ThrowIfNull(roads, nameof(roads));
 
         var lookup = CreateRoadLookup(roads);
-        var cities = roads.SelectMany(r => new[] { r.From, r.To }).Distinct().ToList();
+        var cities = roads.SelectMany(static r => new[] { r.From, r.To }).Distinct().ToList();
         List<T>? bestPath = null;
         var bestDistance = 0f;
 

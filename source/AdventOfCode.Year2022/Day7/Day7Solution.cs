@@ -173,6 +173,6 @@ public partial class Day7Solution : IProblemSolver
     {
         public Dictionary<string, Node> Nodes { get; private set; } = new();
 
-        public override int Size => this.Nodes.Values.Sum(f => f.Size);
+        public override int Size => this.Nodes.Values.Sum(static f => f.Size);
     }
 }

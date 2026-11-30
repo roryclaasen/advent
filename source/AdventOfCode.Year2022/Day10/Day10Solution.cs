@@ -24,14 +24,14 @@ public partial class Day10Solution : IProblemSolver
         => string.Join(
             Environment.NewLine,
             RunProgram(ParseInput(input))
-                .Select(signal =>
+                .Select(static signal =>
                 {
                     var spriteMiddle = signal.X;
                     var screenColumn = (signal.Cycle - 1) % 40;
                     return Math.Abs(spriteMiddle - screenColumn) < 2 ? '#' : ' ';
                 })
                 .Chunk(40)
-                .Select(line => new string(line).TrimEnd()));
+                .Select(static line => new string(line).TrimEnd()));
 
     private static IEnumerable<(int Cycle, int X)> RunProgram(IEnumerable<Instruction> instructions)
     {

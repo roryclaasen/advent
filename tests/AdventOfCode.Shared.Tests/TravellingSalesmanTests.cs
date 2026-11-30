@@ -20,7 +20,7 @@ public sealed class TravellingSalesmanTests
 
         List<string> route = ["a", "b", "c", "d"];
         var roadRoute = TravellingSalesmanByRoadDistance.CityRouteToRoadRoute(route, roads);
-        Assert.AreSequenceEqual([1f, 2f, 3f], roadRoute.Select(r => r.Distance));
+        Assert.AreSequenceEqual([1f, 2f, 3f], roadRoute.Select(static r => r.Distance));
     }
 
     [TestMethod]

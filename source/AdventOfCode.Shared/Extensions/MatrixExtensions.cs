@@ -35,13 +35,13 @@ public static class MatrixExtensions
     }
 
     public static int[,] ToMatrixInt(this IEnumerable<string> source)
-        => ToMatrix(source, c => c - '0');
+        => ToMatrix(source, static c => c - '0');
 
     public static bool[,] ToMatrixBool(this IEnumerable<string> source, char trueChar = '#')
         => ToMatrix(source, c => c == trueChar);
 
     public static char[,] ToMatrix(this IEnumerable<string> source)
-        => ToMatrix(source, c => c);
+        => ToMatrix(source, static c => c);
 
     public static T[,] ToMatrix<T>(this IEnumerable<string> source, Func<char, T> charTransform)
     {

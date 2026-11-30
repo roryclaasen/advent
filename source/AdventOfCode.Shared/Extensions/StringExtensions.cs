@@ -58,7 +58,7 @@ public static partial class StringExtensions
         ArgumentNullException.ThrowIfNull(str, nameof(str));
 
         var indent = new string(' ', length);
-        var res = string.Join(Environment.NewLine + indent, str.Lines().Select(line => MarginRegex.Replace(line, string.Empty)));
+        var res = string.Join(Environment.NewLine + indent, str.Lines().Select(static line => MarginRegex.Replace(line, string.Empty)));
         return firstLine ? indent + res : res;
     }
 

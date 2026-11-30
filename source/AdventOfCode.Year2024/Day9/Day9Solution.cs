@@ -32,7 +32,7 @@ public partial class Day9Solution : IProblemSolver
             diskMap[i] = -1;
         }
 
-        return diskMap.Index().Where(d => d.Item > 0).Sum(d => d.Index * d.Item * 1L);
+        return diskMap.Index().Where(static d => d.Item > 0).Sum(static d => d.Index * d.Item * 1L);
     }
 
     public object? PartTwo(string input)

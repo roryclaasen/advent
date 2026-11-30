@@ -55,10 +55,10 @@ public partial class Day7Solution : IProblemSolver
             var color = split[0];
             var bags = split[1]
                 .Split(", ")
-                .Select(s => s.Replace(" bags", string.Empty).Replace(" bag", string.Empty).Replace(".", string.Empty))
-                .Select(r => r.Split(" ", 2))
-                .Where(r => r[0] != "no")
-                .Select(r => (int.Parse(r[0]), r[1]))
+                .Select(static s => s.Replace(" bags", string.Empty).Replace(" bag", string.Empty).Replace(".", string.Empty))
+                .Select(static r => r.Split(" ", 2))
+                .Where(static r => r[0] != "no")
+                .Select(static r => (int.Parse(r[0]), r[1]))
                 .ToList();
             yield return new Bag(color, bags);
         }

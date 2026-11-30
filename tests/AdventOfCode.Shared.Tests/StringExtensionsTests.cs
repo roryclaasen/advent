@@ -43,7 +43,7 @@ public sealed class StringExtensionsTests
     {
         Assert.AreSequenceEqual(["abc", "def", "g"], "abc def g".SplitInParts(3, 1));
         Assert.AreSequenceEqual(["abc"], "abc".SplitInParts(int.MaxValue, int.MaxValue));
-        Assert.ThrowsExactly<ArgumentOutOfRangeException>(() => "abc".SplitInParts(1, -1).ToArray());
+        Assert.ThrowsExactly<ArgumentOutOfRangeException>(static () => "abc".SplitInParts(1, -1).ToArray());
     }
 
     [TestMethod]
@@ -52,7 +52,7 @@ public sealed class StringExtensionsTests
         Assert.AreSequenceEqual([0, 2], "aaaaa".AllIndexesOf("aa"));
         Assert.AreSequenceEqual([0, 1, 2], "aaa".AllIndexesOf('a'));
         Assert.IsEmpty("abc".AllIndexesOf("missing").ToArray());
-        Assert.ThrowsExactly<ArgumentException>(() => "abc".AllIndexesOf(string.Empty).ToArray());
+        Assert.ThrowsExactly<ArgumentException>(static () => "abc".AllIndexesOf(string.Empty).ToArray());
     }
 
     [TestMethod]
@@ -70,7 +70,7 @@ public sealed class StringExtensionsTests
         Assert.AreSequenceEqual(["a", "", "b"], "a  b".Spaces());
         Assert.AreSequenceEqual(["a", "b"], " a  b ".Spaces(StringSplitOptions.RemoveEmptyEntries));
         Assert.AreSequenceEqual(["a b", "c"], "a b  c".Spaces(2));
-        Assert.ThrowsExactly<ArgumentOutOfRangeException>(() => "a b".Spaces(0));
-        Assert.ThrowsExactly<ArgumentOutOfRangeException>(() => "a\nb".Lines(0));
+        Assert.ThrowsExactly<ArgumentOutOfRangeException>(static () => "a b".Spaces(0));
+        Assert.ThrowsExactly<ArgumentOutOfRangeException>(static () => "a\nb".Lines(0));
     }
 }

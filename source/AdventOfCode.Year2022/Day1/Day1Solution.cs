@@ -14,7 +14,7 @@ public partial class Day1Solution : IProblemSolver
     public object? PartOne(string input)
     {
         var elves = ParseInput(input);
-        var max = elves.MaxBy(e => e.Calories);
+        var max = elves.MaxBy(static e => e.Calories);
         return max?.Calories;
     }
 
@@ -22,7 +22,7 @@ public partial class Day1Solution : IProblemSolver
     {
         var elves = ParseInput(input);
         return elves
-            .Select(e => e.Calories)
+            .Select(static e => e.Calories)
             .Order()
             .TakeLast(3)
             .Sum();

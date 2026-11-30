@@ -26,7 +26,7 @@ public partial class Day5Solution : IProblemSolver
     }
 
     private static int AddMiddleNumbers(IEnumerable<int[]> numbers)
-        => numbers.Sum(r => r[(int)Math.Floor(r.Length / 2.0)]);
+        => numbers.Sum(static r => r[(int)Math.Floor(r.Length / 2.0)]);
 
     private static InputData ParseInput(string input)
     {
@@ -34,12 +34,12 @@ public partial class Day5Solution : IProblemSolver
         var rules = inputInParts
             .First()
             .Lines()
-            .Select(l => l.Split('|', 2).Select(int.Parse).ToArray())
-            .Select(r => new PageOrderingRule(r[0], r[1]));
+            .Select(static l => l.Split('|', 2).Select(int.Parse).ToArray())
+            .Select(static r => new PageOrderingRule(r[0], r[1]));
         var ordering = inputInParts
             .Last()
             .Lines()
-            .Select(l => l.Split(',').Select(int.Parse).ToArray());
+            .Select(static l => l.Split(',').Select(int.Parse).ToArray());
         return new(rules, ordering);
     }
 

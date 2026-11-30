@@ -199,7 +199,7 @@ public partial class Day5Solution : IProblemSolver
         {
             yield return this;
 
-            foreach (var child in this.Children.SelectMany(c => c.Flatten()))
+            foreach (var child in this.Children.SelectMany(static c => c.Flatten()))
             {
                 yield return child;
             }

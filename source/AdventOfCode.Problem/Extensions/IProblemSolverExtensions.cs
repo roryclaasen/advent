@@ -44,8 +44,8 @@ public static class IProblemSolverExtensions
     }
 
     public static IOrderedEnumerable<IProblemSolver> OrderByYearAndDay(this IEnumerable<IProblemSolver> solvers)
-        => solvers.OrderBy(s => s.Year).ThenBy(s => s.Day);
+        => solvers.OrderBy(static s => s.Year).ThenBy(static s => s.Day);
 
     public static IEnumerable<IGrouping<int, IProblemSolver>> GroupByYear(this IEnumerable<IProblemSolver> solvers)
-        => solvers.GroupBy(s => s.Year);
+        => solvers.GroupBy(static s => s.Year);
 }

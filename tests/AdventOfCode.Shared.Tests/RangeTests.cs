@@ -71,7 +71,7 @@ public sealed class RangeTests
         var nan = new RangeEnumerator<double>(double.NaN, 1);
         Assert.IsFalse(nan.MoveNext());
 
-        Assert.ThrowsExactly<InvalidOperationException>(() =>
+        Assert.ThrowsExactly<InvalidOperationException>(static () =>
         {
             var large = new RangeEnumerator<double>(1e20, 1e21);
             large.MoveNext();

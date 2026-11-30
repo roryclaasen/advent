@@ -32,7 +32,7 @@ public partial class Day8Solution : IProblemSolver
         var (directions, mappings) = ParseInput(input);
 
         var allPaths = new List<long>();
-        foreach (var node in mappings.Keys.Where(s => s.EndsWith('A')))
+        foreach (var node in mappings.Keys.Where(static s => s.EndsWith('A')))
         {
             var steps = 0;
             var current = node;
@@ -58,8 +58,8 @@ public partial class Day8Solution : IProblemSolver
     private static (Direction[] Directions, Dictionary<string, (string Left, string Right)> Mapping) ParseInput(string input)
     {
         var parts = input.Lines(2);
-        var directions = parts[0].ToCharArray().Select(c => (Direction)c);
-        if (directions.Any(d => d == Direction.Up || d == Direction.Down))
+        var directions = parts[0].ToCharArray().Select(static c => (Direction)c);
+        if (directions.Any(static d => d == Direction.Up || d == Direction.Down))
         {
             throw new FormatException("Invalid input (directions)");
         }

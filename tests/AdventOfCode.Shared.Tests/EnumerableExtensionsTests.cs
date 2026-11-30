@@ -16,7 +16,7 @@ public sealed class EnumerableExtensionsTests
     {
         var combinations = SinglePass(1, 2, 3, 4).Combinations(3).ToArray();
 
-        Assert.AreSequenceEqual(["1,2,3", "1,2,4", "1,3,4", "2,3,4"], combinations.Select(c => string.Join(',', c)));
+        Assert.AreSequenceEqual(["1,2,3", "1,2,4", "1,3,4", "2,3,4"], combinations.Select(static c => string.Join(',', c)));
     }
 
     [TestMethod]
@@ -35,11 +35,11 @@ public sealed class EnumerableExtensionsTests
     {
         var permutations = SinglePass("a", "b", "c").EnumeratePermutations().ToArray();
 
-        Assert.AreSequenceEqual(["abc", "acb", "bac", "bca", "cab", "cba"], permutations.Select(p => string.Concat(p)));
+        Assert.AreSequenceEqual(["abc", "acb", "bac", "bca", "cab", "cba"], permutations.Select(static p => string.Concat(p)));
         permutations[0][0] = "changed";
         Assert.AreEqual("acb", string.Concat(permutations[1]));
         string[] pair = ["a", "b"];
-        Assert.AreSequenceEqual(["ab", "ba"], pair.Permutations().Select(p => string.Concat(p)));
+        Assert.AreSequenceEqual(["ab", "ba"], pair.Permutations().Select(static p => string.Concat(p)));
     }
 
     [TestMethod]
@@ -74,7 +74,7 @@ public sealed class EnumerableExtensionsTests
         (int X, int Y)[] expected = [(3, 3), (1, 3), (2, 4), (2, 2), (3, 4), (1, 2), (3, 2), (1, 4)];
 
         Assert.AreSequenceEqual(expected, (2, 3).EightNeighbors());
-        Assert.AreSequenceEqual(expected.Select(p => new Vector2(p.X, p.Y)), new Vector2(2, 3).EightNeighbors());
+        Assert.AreSequenceEqual(expected.Select(static p => new Vector2(p.X, p.Y)), new Vector2(2, 3).EightNeighbors());
     }
 
     private static IEnumerable<T> SinglePass<T>(params T[] values)

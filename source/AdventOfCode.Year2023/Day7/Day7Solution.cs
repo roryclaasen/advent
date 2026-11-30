@@ -15,16 +15,16 @@ public partial class Day7Solution : IProblemSolver
 {
     public object? PartOne(string input)
         => ParseInput(input)
-            .OrderBy(h => h.PairType())
-            .ThenBy(c => c, new CamelHandSort())
-            .Select((h, i) => h.BidAmount * (i + 1))
+            .OrderBy(static h => h.PairType())
+            .ThenBy(static c => c, new CamelHandSort())
+            .Select(static (h, i) => h.BidAmount * (i + 1))
             .Sum();
 
     public object? PartTwo(string input)
         => ParseInput(input)
-            .OrderBy(h => h.PairTypeWithJoker())
-            .ThenBy(c => c, new CamelHandSort(1))
-            .Select((h, i) => h.BidAmount * (i + 1))
+            .OrderBy(static h => h.PairTypeWithJoker())
+            .ThenBy(static c => c, new CamelHandSort(1))
+            .Select(static (h, i) => h.BidAmount * (i + 1))
             .Sum();
 
     private static IEnumerable<Hand> ParseInput(string input)

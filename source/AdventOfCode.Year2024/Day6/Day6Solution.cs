@@ -76,7 +76,7 @@ public partial class Day6Solution : IProblemSolver
 
     private static InputData ParseInput(string input)
     {
-        var map = input.Lines().Select(c => c.ToCharArray()).ToArray().ToMatrix();
+        var map = input.Lines().Select(static c => c.ToCharArray()).ToArray().ToMatrix();
         for (var y = 0; y < map.GetLength(0); y++)
         {
             for (var x = 0; x < map.GetLength(1); x++)

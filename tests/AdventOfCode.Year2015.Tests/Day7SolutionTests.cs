@@ -39,7 +39,7 @@ NOT y -> i");
 
     private static string ToAssertableString(IDictionary<string, ushort> dictionary)
     {
-        var pairStrings = dictionary.OrderBy(p => p.Key).Select(p => p.Key + ":" + p.Value);
+        var pairStrings = dictionary.OrderBy(static p => p.Key).Select(static p => p.Key + ":" + p.Value);
         return string.Join("; ", pairStrings);
     }
 }

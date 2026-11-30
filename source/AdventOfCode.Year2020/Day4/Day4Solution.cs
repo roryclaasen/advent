@@ -15,7 +15,7 @@ public partial class Day4Solution : IProblemSolver
 {
     private static readonly string[] ValidEyeColors = ["amb", "blu", "brn", "gry", "grn", "hzl", "oth"];
 
-    public object? PartOne(string input) => ParseInput(input).Count(p => p.HasNonNullValues());
+    public object? PartOne(string input) => ParseInput(input).Count(static p => p.HasNonNullValues());
 
     public object? PartTwo(string input)
     {
@@ -63,7 +63,7 @@ public partial class Day4Solution : IProblemSolver
                 continue;
             }
 
-            if (passport.HairColor.Length != 7 || passport.HairColor[0] != '#' || !passport.HairColor.Substring(1).All(c => char.IsDigit(c) || (c >= 'a' && c <= 'f')))
+            if (passport.HairColor.Length != 7 || passport.HairColor[0] != '#' || !passport.HairColor.Substring(1).All(static c => char.IsDigit(c) || (c >= 'a' && c <= 'f')))
             {
                 continue;
             }
@@ -91,8 +91,8 @@ public partial class Day4Solution : IProblemSolver
             var parts = passportInput
                 .Replace(Environment.NewLine, " ")
                 .Split(' ', StringSplitOptions.RemoveEmptyEntries)
-                .Select(s => s.Split(':'))
-                .ToDictionary(s => s[0], s => s[1]);
+                .Select(static s => s.Split(':'))
+                .ToDictionary(static s => s[0], static s => s[1]);
 
             yield return new Passport
             {

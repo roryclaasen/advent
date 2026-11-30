@@ -17,7 +17,7 @@ public partial class Day2Solution : IProblemSolver
 
         foreach (var line in input.Lines())
         {
-            var counts = line.GroupBy(c => c).Select(g => g.Count()).ToArray();
+            var counts = line.GroupBy(static c => c).Select(static g => g.Count()).ToArray();
             if (counts.Contains(2))
             {
                 twos++;
@@ -40,8 +40,8 @@ public partial class Day2Solution : IProblemSolver
             for (var j = i + 1; j < lines.Length; j++)
             {
                 var common = lines[i]
-                    .Zip(lines[j], (a, b) => a == b ? a : '\0')
-                    .Where(c => c != '\0')
+                    .Zip(lines[j], static (a, b) => a == b ? a : '\0')
+                    .Where(static c => c != '\0')
                     .ToArray();
                 if (common.Length == lines[i].Length - 1)
                 {

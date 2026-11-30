@@ -24,7 +24,7 @@ public partial class Day4Solution : IProblemSolver
 
             return Enumerable
                 .Range(1, card.NumbersThatWon.Count - 1)
-                .Aggregate(1, (s, i) => s * 2);
+                .Aggregate(1, static (s, i) => s * 2);
         }
 
         return ParseInput(input).Sum(CalculatePoints);
@@ -33,7 +33,7 @@ public partial class Day4Solution : IProblemSolver
     public object? PartTwo(string input)
     {
         var cards = ParseInput(input);
-        var totalCount = cards.ToDictionary(c => c.Id, _ => 1);
+        var totalCount = cards.ToDictionary(static c => c.Id, static _ => 1);
         foreach (var card in cards)
         {
             var numCards = totalCount[card.Id];

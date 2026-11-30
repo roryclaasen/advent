@@ -37,6 +37,6 @@ public sealed class UnionFindTests
     [TestMethod]
     public void UnionFindRejectsNegativeSizes()
     {
-        Assert.ThrowsExactly<ArgumentOutOfRangeException>(() => new UnionFind(-1));
+        Assert.ThrowsExactly<ArgumentOutOfRangeException>(static () => new UnionFind(-1));
     }
 }

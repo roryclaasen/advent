@@ -15,18 +15,18 @@ public partial class Day8Solution : IProblemSolver
 {
     public object? PartOne(string input)
     {
-        var entries = input.Lines().Select(l => new Entry(l, Decode(l)));
-        var rawLength = entries.Sum(e => e.Raw.Length);
-        var parsedLength = entries.Sum(e => e.Parsed.Length);
+        var entries = input.Lines().Select(static l => new Entry(l, Decode(l)));
+        var rawLength = entries.Sum(static e => e.Raw.Length);
+        var parsedLength = entries.Sum(static e => e.Parsed.Length);
 
         return rawLength - parsedLength;
     }
 
     public object? PartTwo(string input)
     {
-        var entries = input.Lines().Select(l => new Entry(l, Encode(l)));
-        var rawLength = entries.Sum(e => e.Raw.Length);
-        var parsedLength = entries.Sum(e => e.Parsed.Length);
+        var entries = input.Lines().Select(static l => new Entry(l, Encode(l)));
+        var rawLength = entries.Sum(static e => e.Raw.Length);
+        var parsedLength = entries.Sum(static e => e.Parsed.Length);
 
         return parsedLength - rawLength;
     }

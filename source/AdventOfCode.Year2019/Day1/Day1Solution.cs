@@ -15,7 +15,7 @@ public partial class Day1Solution : IProblemSolver
 
     public object? PartTwo(string input)
     {
-        return input.Lines().Select(int.Parse).Sum(x =>
+        return input.Lines().Select(int.Parse).Sum(static x =>
         {
             var s = 0;
             for (var y = Fuel(x); y > 0; y = Fuel(y))

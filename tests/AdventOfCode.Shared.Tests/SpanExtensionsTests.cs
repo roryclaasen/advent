@@ -31,8 +31,8 @@ public sealed class SpanExtensionsTests
         Assert.AreEqual(0, buffer.Length);
         Assert.AreEqual(0, width);
         Assert.AreEqual(0, height);
-        Assert.ThrowsExactly<ArgumentException>(() => "ab\nc".AsSpan().GetWidthAndHeight(out _, out _));
-        Assert.ThrowsExactly<ArgumentException>(() => "a\nbc".AsSpan().GetWidthAndHeight(out _, out _));
+        Assert.ThrowsExactly<ArgumentException>(static () => "ab\nc".AsSpan().GetWidthAndHeight(out _, out _));
+        Assert.ThrowsExactly<ArgumentException>(static () => "a\nbc".AsSpan().GetWidthAndHeight(out _, out _));
     }
 
     [TestMethod]

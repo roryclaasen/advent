@@ -53,8 +53,8 @@ public partial class Day2Solution : IProblemSolver
     private static IEnumerable<Dimension> ParseInput(string input)
         => input
             .Lines()
-            .Select(line => line.Split('x').Select(int.Parse))
-            .Select(line =>
+            .Select(static line => line.Split('x').Select(int.Parse))
+            .Select(static line =>
             {
                 var array = line.ToArray();
                 return new Dimension(array[0], array[1], array[2]);

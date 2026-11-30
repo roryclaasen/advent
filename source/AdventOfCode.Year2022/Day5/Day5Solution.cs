@@ -25,7 +25,7 @@ public partial class Day5Solution : IProblemSolver
             }
         }
 
-        return string.Join(string.Empty, stacks.Select(s => s.First().ToString()));
+        return string.Join(string.Empty, stacks.Select(static s => s.First().ToString()));
     }
 
     public object? PartTwo(string input)
@@ -46,7 +46,7 @@ public partial class Day5Solution : IProblemSolver
             }
         }
 
-        return string.Join(string.Empty, stacks.Select(s => s.First().ToString()));
+        return string.Join(string.Empty, stacks.Select(static s => s.First().ToString()));
     }
 
     private static IputData ParseInput(string input)
@@ -64,9 +64,9 @@ public partial class Day5Solution : IProblemSolver
 
         var stackInput = input
             .Lines()
-            .Select(l => l.SplitInParts(3, 1).Select(TidyStackItem));
+            .Select(static l => l.SplitInParts(3, 1).Select(TidyStackItem));
         var stackCount = stackInput.Last().Count();
-        var stackData = stackInput.SkipLast(1).Reverse().Select(l => l.ToArray());
+        var stackData = stackInput.SkipLast(1).Reverse().Select(static l => l.ToArray());
 
         for (var i = 0; i < stackCount; i++)
         {

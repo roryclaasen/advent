@@ -25,7 +25,7 @@ public partial class Day21Solution : IProblemSolver
         var minGold = int.MaxValue;
         foreach (var items in GetAllItemCombinations())
         {
-            var goldSpent = items.Sum(i => i.Cost);
+            var goldSpent = items.Sum(static i => i.Cost);
             if (goldSpent < minGold && Fight(boss, items))
             {
                 minGold = Math.Min(minGold, goldSpent);
@@ -41,7 +41,7 @@ public partial class Day21Solution : IProblemSolver
         var maxGold = int.MinValue;
         foreach (var items in GetAllItemCombinations())
         {
-            var goldSpent = items.Sum(i => i.Cost);
+            var goldSpent = items.Sum(static i => i.Cost);
             if (goldSpent > maxGold && !Fight(boss, items))
             {
                 maxGold = Math.Max(maxGold, goldSpent);
@@ -87,8 +87,8 @@ public partial class Day21Solution : IProblemSolver
 
     private static bool Fight(BossStats boss, IEnumerable<Item> playerItems)
     {
-        var playerDamage = playerItems.Sum(i => i.Damage);
-        var playerArmor = playerItems.Sum(i => i.Armor);
+        var playerDamage = playerItems.Sum(static i => i.Damage);
+        var playerArmor = playerItems.Sum(static i => i.Armor);
 
         var playerHitPoints = 100;
         var bossHitPoints = boss.HitPoints;

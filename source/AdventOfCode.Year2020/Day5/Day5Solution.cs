@@ -15,13 +15,13 @@ public partial class Day5Solution : IProblemSolver
     public object? PartOne(string input)
     {
         var passes = ParseInput(input);
-        return passes.Max(p => p.SeatId);
+        return passes.Max(static p => p.SeatId);
     }
 
     public object? PartTwo(string input)
     {
         var passes = ParseInput(input);
-        var seatIds = passes.Select(p => p.SeatId).OrderBy(id => id).ToArray();
+        var seatIds = passes.Select(static p => p.SeatId).OrderBy(static id => id).ToArray();
         for (var i = 0; i < seatIds.Length - 1; i++)
         {
             if (seatIds[i + 1] - seatIds[i] == 2)

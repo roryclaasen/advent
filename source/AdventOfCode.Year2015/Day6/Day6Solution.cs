@@ -41,7 +41,7 @@ public partial class Day6Solution : IProblemSolver
             }
         }
 
-        return grid.Count(l => l == 1);
+        return grid.Count(static l => l == 1);
     }
 
     public object? PartTwo(string input)

@@ -18,7 +18,7 @@ public partial class Day13Solution : IProblemSolver
     public object? PartTwo(string input)
     {
         var guestArrangements = ParseInput(input).ToList();
-        var guests = guestArrangements.Select(x => x.Guest).Distinct().ToList();
+        var guests = guestArrangements.Select(static x => x.Guest).Distinct().ToList();
         foreach (var guest in guests)
         {
             guestArrangements.Add(new GuestArrangement("Me", guest, 0));

@@ -30,7 +30,7 @@ public sealed class MathUtilsTests
         Assert.AreEqual(6U, MathUtils.Gcd(54U, 24U));
         var factor = BigInteger.Pow(10, 100);
         Assert.AreEqual(factor, MathUtils.Gcd(factor * 3, factor * 5));
-        Assert.ThrowsExactly<OverflowException>(() => MathUtils.Gcd(int.MinValue, 0));
+        Assert.ThrowsExactly<OverflowException>(static () => MathUtils.Gcd(int.MinValue, 0));
     }
 
     [TestMethod]
@@ -38,8 +38,8 @@ public sealed class MathUtilsTests
     {
         Assert.AreEqual(0.5, MathUtils.Gcd(1.5, 1));
         Assert.AreEqual(0.5, MathUtils.Gcd(1.5, -1));
-        Assert.ThrowsExactly<ArgumentOutOfRangeException>(() => MathUtils.Gcd(double.NaN, 1));
-        Assert.ThrowsExactly<ArgumentOutOfRangeException>(() => MathUtils.Gcd(1, double.PositiveInfinity));
+        Assert.ThrowsExactly<ArgumentOutOfRangeException>(static () => MathUtils.Gcd(double.NaN, 1));
+        Assert.ThrowsExactly<ArgumentOutOfRangeException>(static () => MathUtils.Gcd(1, double.PositiveInfinity));
     }
 
     [TestMethod]
@@ -61,8 +61,8 @@ public sealed class MathUtilsTests
         int[] single = [-6];
         Assert.AreEqual(72, MathUtils.Lcm(values));
         Assert.AreEqual(6, MathUtils.Lcm(single));
-        Assert.ThrowsExactly<OverflowException>(() => MathUtils.Lcm(int.MaxValue, 2));
-        Assert.ThrowsExactly<InvalidOperationException>(() => MathUtils.Lcm(Array.Empty<int>()));
+        Assert.ThrowsExactly<OverflowException>(static () => MathUtils.Lcm(int.MaxValue, 2));
+        Assert.ThrowsExactly<InvalidOperationException>(static () => MathUtils.Lcm(Array.Empty<int>()));
     }
 
     [TestMethod]
@@ -89,25 +89,25 @@ public sealed class MathUtilsTests
     [TestMethod]
     public void FastConcatRejectsOverflowAndInvalidFloatingPointInputs()
     {
-        Assert.ThrowsExactly<OverflowException>(() => MathUtils.FastConcat(ulong.MaxValue, 0UL));
-        Assert.ThrowsExactly<OverflowException>(() => MathUtils.FastConcat(1UL, ulong.MaxValue));
-        Assert.ThrowsExactly<OverflowException>(() => MathUtils.FastConcat(double.MaxValue, 0d));
-        Assert.ThrowsExactly<ArgumentOutOfRangeException>(() => MathUtils.FastConcat(1d, -1d));
-        Assert.ThrowsExactly<ArgumentOutOfRangeException>(() => MathUtils.FastConcat(1.5d, 2d));
-        Assert.ThrowsExactly<ArgumentOutOfRangeException>(() => MathUtils.FastConcat(1d, double.PositiveInfinity));
-        Assert.ThrowsExactly<ArgumentOutOfRangeException>(() => MathUtils.FastConcat(double.NaN, 1d));
+        Assert.ThrowsExactly<OverflowException>(static () => MathUtils.FastConcat(ulong.MaxValue, 0UL));
+        Assert.ThrowsExactly<OverflowException>(static () => MathUtils.FastConcat(1UL, ulong.MaxValue));
+        Assert.ThrowsExactly<OverflowException>(static () => MathUtils.FastConcat(double.MaxValue, 0d));
+        Assert.ThrowsExactly<ArgumentOutOfRangeException>(static () => MathUtils.FastConcat(1d, -1d));
+        Assert.ThrowsExactly<ArgumentOutOfRangeException>(static () => MathUtils.FastConcat(1.5d, 2d));
+        Assert.ThrowsExactly<ArgumentOutOfRangeException>(static () => MathUtils.FastConcat(1d, double.PositiveInfinity));
+        Assert.ThrowsExactly<ArgumentOutOfRangeException>(static () => MathUtils.FastConcat(double.NaN, 1d));
     }
 
     [TestMethod]
     public void GetSubsetsOfSizeHandlesLimitsAndReturnsIndependentResults()
     {
         var subsets = MathUtils.GetSubsetsOfSize(4, 2).ToArray();
-        Assert.AreSequenceEqual(["0,1", "0,2", "0,3", "1,2", "1,3", "2,3"], subsets.Select(s => string.Join(',', s)));
+        Assert.AreSequenceEqual(["0,1", "0,2", "0,3", "1,2", "1,3", "2,3"], subsets.Select(static s => string.Join(',', s)));
         subsets[0][0] = 99;
         Assert.AreSequenceEqual([0, 2], subsets[1]);
         Assert.IsEmpty(Assert.ContainsSingle(MathUtils.GetSubsetsOfSize(0, 0).ToArray()));
         Assert.IsEmpty(MathUtils.GetSubsetsOfSize(2, 3).ToArray());
-        Assert.ThrowsExactly<ArgumentOutOfRangeException>(() => MathUtils.GetSubsetsOfSize(-1, 0).ToArray());
-        Assert.ThrowsExactly<ArgumentOutOfRangeException>(() => MathUtils.GetSubsetsOfSize(2, -1).ToArray());
+        Assert.ThrowsExactly<ArgumentOutOfRangeException>(static () => MathUtils.GetSubsetsOfSize(-1, 0).ToArray());
+        Assert.ThrowsExactly<ArgumentOutOfRangeException>(static () => MathUtils.GetSubsetsOfSize(2, -1).ToArray());
     }
 }

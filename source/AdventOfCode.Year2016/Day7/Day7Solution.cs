@@ -12,20 +12,20 @@ using AdventOfCode.Shared;
 [Problem(2016, 7, "Internet Protocol Version 7")]
 public partial class Day7Solution : IProblemSolver
 {
-    public object? PartOne(string input) => ParseInput(input).Count(ipv7 => ipv7.SupportsTLS());
+    public object? PartOne(string input) => ParseInput(input).Count(static ipv7 => ipv7.SupportsTLS());
 
-    public object? PartTwo(string input) => ParseInput(input).Count(ipv7 => ipv7.SupportsSSL());
+    public object? PartTwo(string input) => ParseInput(input).Count(static ipv7 => ipv7.SupportsSSL());
 
     private static IEnumerable<IPv7Address> ParseInput(string input)
     {
         foreach (var line in input.Lines())
         {
             var matches = IPv7Regex().Matches(line);
-            var succesfulMatches = matches.Where(m => m.Success);
+            var succesfulMatches = matches.Where(static m => m.Success);
             if (succesfulMatches.Any())
             {
-                var address = succesfulMatches.SelectMany(m => m.Groups["address"].Captures.Select(c => c.Value)).ToArray();
-                var hypernet = succesfulMatches.SelectMany(m => m.Groups["hypernet"].Captures.Select(c => c.Value)).ToArray();
+                var address = succesfulMatches.SelectMany(static m => m.Groups["address"].Captures.Select(static c => c.Value)).ToArray();
+                var hypernet = succesfulMatches.SelectMany(static m => m.Groups["hypernet"].Captures.Select(static c => c.Value)).ToArray();
                 yield return new IPv7Address(address, hypernet);
             }
         }

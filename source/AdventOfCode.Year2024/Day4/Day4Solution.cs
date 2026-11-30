@@ -87,5 +87,5 @@ public partial class Day4Solution : IProblemSolver
     }
 
     private static ReadOnlySpan2D<char> GetWordSearch(string input)
-        => input.Lines().Select(l => l.ToUpperInvariant().ToCharArray()).ToArray().ToMatrix();
+        => input.Lines().Select(static l => l.ToUpperInvariant().ToCharArray()).ToArray().ToMatrix();
 }

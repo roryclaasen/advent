@@ -38,7 +38,7 @@ internal sealed class ListCommand : BaseCommand
         var solversByYear = this.solutionFinder
             .GetSolversFor(parseResult.GetValue(CommonOptions.Year))
             .GroupByYear()
-            .OrderByDescending(g => g.Key)
+            .OrderByDescending(static g => g.Key)
             .ToList();
 
         if (solversByYear.Count == 0)
@@ -61,7 +61,7 @@ internal sealed class ListCommand : BaseCommand
             var yearNode = tree.AddNode(
                 $"[bold yellow][link={yearUri}]{year}[/][/] [grey]({dayCount} day{(dayCount == 1 ? string.Empty : "s")})[/]");
 
-            foreach (var solver in yearGroup.OrderBy(s => s.Day))
+            foreach (var solver in yearGroup.OrderBy(static s => s.Day))
             {
                 var dayUri = this.adventUri.Build(solver.Year, solver.Day);
                 var name = string.IsNullOrWhiteSpace(solver.Name)

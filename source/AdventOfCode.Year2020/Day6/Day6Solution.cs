@@ -13,8 +13,8 @@ public partial class Day6Solution : IProblemSolver
 {
     public object? PartOne(string input)
     {
-        var groups = input.Lines(2).Select(x => x.Replace(Environment.NewLine, string.Empty));
-        var answers = groups.Select(x => x.Distinct().Count());
+        var groups = input.Lines(2).Select(static x => x.Replace(Environment.NewLine, string.Empty));
+        var answers = groups.Select(static x => x.Distinct().Count());
         return answers.Sum();
     }
 

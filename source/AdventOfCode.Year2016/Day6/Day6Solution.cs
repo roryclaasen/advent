@@ -39,7 +39,7 @@ public partial class Day6Solution : IProblemSolver
         var message = new char[this.CharacterCount];
         for (var i = 0; i < this.CharacterCount; i++)
         {
-            message[i] = charDict[i].MaxBy(x => x.Value).Key;
+            message[i] = charDict[i].MaxBy(static x => x.Value).Key;
         }
 
         return new string(message);
@@ -71,7 +71,7 @@ public partial class Day6Solution : IProblemSolver
         var message = new char[this.CharacterCount];
         for (var i = 0; i < this.CharacterCount; i++)
         {
-            message[i] = charDict[i].MinBy(x => x.Value).Key;
+            message[i] = charDict[i].MinBy(static x => x.Value).Key;
         }
 
         return new string(message);

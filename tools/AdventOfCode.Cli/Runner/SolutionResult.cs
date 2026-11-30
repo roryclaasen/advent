@@ -16,5 +16,5 @@ internal readonly record struct SolutionResult(PartResult Part1, PartResult Part
         yield return this.Part2;
     }
 
-    public static int ToExitCode(IReadOnlyList<SolutionResult> results) => results.Any(r => r.HasError) ? -1 : 0;
+    public static int ToExitCode(IReadOnlyList<SolutionResult> results) => results.Any(static r => r.HasError) ? -1 : 0;
 }

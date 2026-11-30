@@ -52,7 +52,7 @@ public partial class Day9Solution : IProblemSolver
         var diffs = new List<List<int>> { input };
 
         var current = new List<int>(input);
-        while (current.Any(x => x != 0))
+        while (current.Any(static x => x != 0))
         {
             current = [];
 

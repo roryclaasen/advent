@@ -24,7 +24,7 @@ public partial class Day18Solution : IProblemSolver
             grid = this.ProcessGrid(grid);
         }
 
-        return grid.OfType<bool>().Count(b => b == true);
+        return grid.OfType<bool>().Count(static b => b == true);
     }
 
     public object? PartTwo(string input)

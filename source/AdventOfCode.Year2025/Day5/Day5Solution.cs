@@ -59,7 +59,7 @@ public partial class Day5Solution : IProblemSolver
             currentRanges.Add(combined);
         }
 
-        return currentRanges.Sum(r => r.Length);
+        return currentRanges.Sum(static r => r.Length);
     }
 
     private static Database ParseInput(string input)

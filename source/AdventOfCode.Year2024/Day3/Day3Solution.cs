@@ -14,15 +14,15 @@ public partial class Day3Solution : IProblemSolver
     public object? PartOne(string input)
         => SequenceRegex()
             .Matches(input)
-            .Where(m => m.Groups[0].Value.StartsWith("mul", StringComparison.Ordinal))
-            .Select(m => (int.Parse(m.Groups[1].ValueSpan), int.Parse(m.Groups[2].ValueSpan)))
-            .Sum(m => m.Item1 * m.Item2);
+            .Where(static m => m.Groups[0].Value.StartsWith("mul", StringComparison.Ordinal))
+            .Select(static m => (int.Parse(m.Groups[1].ValueSpan), int.Parse(m.Groups[2].ValueSpan)))
+            .Sum(static m => m.Item1 * m.Item2);
 
     public object? PartTwo(string input)
     {
         var enabled = true;
         var total = 0;
-        foreach (var match in SequenceRegex().Matches(input).Select(s => s))
+        foreach (var match in SequenceRegex().Matches(input).Select(static s => s))
         {
             if (match.Groups[0].Value.Equals("do()", StringComparison.Ordinal))
             {

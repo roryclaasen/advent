@@ -16,10 +16,10 @@ public partial class Day2Solution : IProblemSolver
     public object? PartOne(string input)
     {
         var games = ParseInput(input)
-            .Where(g => !g.Reveals.Any(r => r.Red > 12))
-            .Where(g => !g.Reveals.Any(r => r.Blue > 14))
-            .Where(g => !g.Reveals.Any(r => r.Green > 13));
-        return games.Sum(g => g.Id);
+            .Where(static g => !g.Reveals.Any(static r => r.Red > 12))
+            .Where(static g => !g.Reveals.Any(static r => r.Blue > 14))
+            .Where(static g => !g.Reveals.Any(static r => r.Green > 13));
+        return games.Sum(static g => g.Id);
     }
 
     public object? PartTwo(string input)
@@ -28,7 +28,7 @@ public partial class Day2Solution : IProblemSolver
             => Math.Max(1, game.Reveals.Select(selector).Max());
 
         var games = ParseInput(input)
-            .Select(g => MinCubes(g, r => r.Red) * MinCubes(g, r => r.Blue) * MinCubes(g, r => r.Green));
+            .Select(static g => MinCubes(g, static r => r.Red) * MinCubes(g, static r => r.Blue) * MinCubes(g, static r => r.Green));
 
         return games.Sum();
     }
@@ -52,7 +52,7 @@ public partial class Day2Solution : IProblemSolver
             var blue = 0;
             var green = 0;
 
-            foreach (var match in input.Split(',').Select(s => ColorRegex().Match(s)))
+            foreach (var match in input.Split(',').Select(static s => ColorRegex().Match(s)))
             {
                 if (!match.Success)
                 {

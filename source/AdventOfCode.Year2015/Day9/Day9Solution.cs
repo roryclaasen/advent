@@ -18,7 +18,7 @@ public partial class Day9Solution : IProblemSolver
     {
         var roads = ParseInput(input).ToList();
         var routes = FindAllRoutes(roads, TravellingSalesmanByRoadDistance.SolveShortest)
-            .Select(route => route.Sum(road => road.Distance));
+            .Select(static route => route.Sum(static road => road.Distance));
         return routes.Min();
     }
 
@@ -26,7 +26,7 @@ public partial class Day9Solution : IProblemSolver
     {
         var roads = ParseInput(input).ToList();
         var routes = FindAllRoutes(roads, TravellingSalesmanByRoadDistance.SolveLongest)
-            .Select(route => route.Sum(road => road.Distance));
+            .Select(static route => route.Sum(static road => road.Distance));
         return routes.Max();
     }
 

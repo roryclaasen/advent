@@ -16,7 +16,7 @@ public partial class Day6Solution : IProblemSolver
     {
         var lines = input
             .Lines()
-            .Select(s => s.Split(":").Last().Split(" ", StringSplitOptions.RemoveEmptyEntries))
+            .Select(static s => s.Split(":").Last().Split(" ", StringSplitOptions.RemoveEmptyEntries))
             .ToArray();
 
         if (lines.Length != 2)
@@ -38,7 +38,7 @@ public partial class Day6Solution : IProblemSolver
     {
         var (time, distance) = input
             .Lines()
-            .Select(s => s.Split(":").Last().Replace(" ", string.Empty))
+            .Select(static s => s.Split(":").Last().Replace(" ", string.Empty))
             .Select(long.Parse)
             .ToArray();
 

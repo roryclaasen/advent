@@ -23,9 +23,9 @@ internal static class CommonOptions
             Arity = ArgumentArity.ZeroOrOne
         };
 
-        argument.CompletionSources.Add(_ => Enumerable.Range(2015, AdventTimeProvider.Instance.GetLocalNow().Year - 2015 + 1).Select(year => new CompletionItem(year.ToString())));
+        argument.CompletionSources.Add(static _ => Enumerable.Range(2015, AdventTimeProvider.Instance.GetLocalNow().Year - 2015 + 1).Select(static year => new CompletionItem(year.ToString())));
 
-        argument.Validators.Add(result =>
+        argument.Validators.Add(static result =>
         {
             if (!TryGetValue(result, out var year))
             {
@@ -56,17 +56,17 @@ internal static class CommonOptions
             Arity = ArgumentArity.ZeroOrOne
         };
 
-        argument.CompletionSources.Add(context =>
+        argument.CompletionSources.Add(static context =>
         {
             if (!TryGetValue(context.ParseResult.GetResult(Year), out var year))
             {
                 return [];
             }
 
-            return Enumerable.Range(1, year >= 2025 ? 12 : 25).Select(day => new CompletionItem(day.ToString(), sortText: day.ToString("D2")));
+            return Enumerable.Range(1, year >= 2025 ? 12 : 25).Select(static day => new CompletionItem(day.ToString(), sortText: day.ToString("D2")));
         });
 
-        argument.Validators.Add(result =>
+        argument.Validators.Add(static result =>
         {
             if (!TryGetValue(result, out var day))
             {

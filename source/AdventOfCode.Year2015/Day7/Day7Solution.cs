@@ -32,7 +32,7 @@ public partial class Day7Solution : IProblemSolver
         var aValue = part1Result["a"];
 
         var partTwoIns = new List<InstructionBase>(instructions);
-        partTwoIns.RemoveAll(i => i.Output == "b");
+        partTwoIns.RemoveAll(static i => i.Output == "b");
         partTwoIns.Add(new SetValueInstruction("b", aValue));
 
         var part2Result = RunInstructions(partTwoIns);

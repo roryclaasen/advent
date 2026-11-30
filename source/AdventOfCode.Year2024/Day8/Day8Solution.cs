@@ -84,7 +84,7 @@ public partial class Day8Solution : IProblemSolver
         }
 
         var lines = input.Lines();
-        return new InputData(GetAntennas(lines).ToLookup(a => a.Frequency, a => a.Position), lines.Length, lines.First().Length);
+        return new InputData(GetAntennas(lines).ToLookup(static a => a.Frequency, static a => a.Position), lines.Length, lines.First().Length);
     }
 
     private record struct InputData(ILookup<char, Vector2> Antennas, int Width, int Height);

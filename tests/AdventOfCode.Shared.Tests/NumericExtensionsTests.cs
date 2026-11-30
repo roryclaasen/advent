@@ -40,8 +40,8 @@ public sealed class NumericExtensionsTests
         Assert.AreEqual((1234, 0), 1234.SplitDigits(0));
         Assert.AreEqual((0L, long.MinValue), long.MinValue.SplitDigits(19));
         Assert.AreEqual((0, 0), 0.SplitDigits(1));
-        Assert.ThrowsExactly<ArgumentOutOfRangeException>(() => 123.SplitDigits(-1));
-        Assert.ThrowsExactly<ArgumentOutOfRangeException>(() => 123.SplitDigits(4));
+        Assert.ThrowsExactly<ArgumentOutOfRangeException>(static () => 123.SplitDigits(-1));
+        Assert.ThrowsExactly<ArgumentOutOfRangeException>(static () => 123.SplitDigits(4));
     }
 
     [TestMethod]
@@ -52,6 +52,6 @@ public sealed class NumericExtensionsTests
         Assert.AreSequenceEqual([1, 13], 13.GetFactors());
         Assert.AreSequenceEqual([1], 1.GetFactors());
         Assert.IsEmpty(0.GetFactors().ToArray());
-        Assert.ThrowsExactly<ArgumentOutOfRangeException>(() => (-1).GetFactors().ToArray());
+        Assert.ThrowsExactly<ArgumentOutOfRangeException>(static () => (-1).GetFactors().ToArray());
     }
 }

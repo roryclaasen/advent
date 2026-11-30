@@ -34,7 +34,7 @@ public partial class Day24Solution : IProblemSolver
             var parts = PickPackages(packages, i, 0, targetWeight);
             if (parts.Any())
             {
-                return parts.Select(l => l.Product()).Min();
+                return parts.Select(static l => l.Product()).Min();
             }
         }
 

@@ -14,7 +14,7 @@ using AdventOfCode.Shared;
 public partial class Day4Solution : IProblemSolver
 {
     public object? PartOne(string input)
-        => ParseRooms(input).Where(IsRealRoom).Sum(r => r.SectorId);
+        => ParseRooms(input).Where(IsRealRoom).Sum(static r => r.SectorId);
 
     public object? PartTwo(string input)
     {
@@ -32,8 +32,8 @@ public partial class Day4Solution : IProblemSolver
 
     private static bool IsRealRoom(Room room)
     {
-        var letterCounts = room.Name.Where(c => c != '-').GroupBy(c => c).Select(g => (g.Key, g.Count())).OrderByDescending(g => g.Item2).ThenBy(g => g.Key).Take(5).ToArray();
-        var checksum = new string([.. letterCounts.Select(g => g.Key)]);
+        var letterCounts = room.Name.Where(static c => c != '-').GroupBy(static c => c).Select(static g => (g.Key, g.Count())).OrderByDescending(static g => g.Item2).ThenBy(static g => g.Key).Take(5).ToArray();
+        var checksum = new string([.. letterCounts.Select(static g => g.Key)]);
         return checksum == room.Checksum;
     }
 
