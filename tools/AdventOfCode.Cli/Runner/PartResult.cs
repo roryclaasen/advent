@@ -14,7 +14,8 @@ internal readonly record struct PartResult(TimeSpan Elapsed, string? Expected, s
     [MemberNotNullWhen(true, nameof(Actual))]
     public readonly bool IsCorrect => !this.IsError && !string.IsNullOrWhiteSpace(this.Actual) && (this.Expected?.Equals(this.Actual, StringComparison.Ordinal) ?? true);
 
-    public Verdict Verdict {
+    public Verdict Verdict
+    {
         get {
             if (this.IsError)
             {
