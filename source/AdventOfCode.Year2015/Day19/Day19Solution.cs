@@ -37,7 +37,7 @@ public partial class Day19Solution : IProblemSolver
         return step;
     }
 
-    private static HashSet<string> GetAllNewMolecules(string molecule, IEnumerable<Replacement> replacements)
+    private static HashSet<string> GetAllNewMolecules(string molecule, Replacement[] replacements)
     {
         var molecules = new HashSet<string>();
         foreach (var replacement in replacements)
@@ -52,7 +52,7 @@ public partial class Day19Solution : IProblemSolver
         return molecules;
     }
 
-    private static HashSet<string> GetAllPreviousMolecules(string molecule, IEnumerable<Replacement> replacements)
+    private static HashSet<string> GetAllPreviousMolecules(string molecule, Replacement[] replacements)
     {
         var molecules = new HashSet<string>();
         foreach (var replacement in replacements)
@@ -67,10 +67,10 @@ public partial class Day19Solution : IProblemSolver
         return molecules;
     }
 
-    private static (string Molecule, IEnumerable<Replacement> Replacements) ParseInput(string input)
+    private static (string Molecule, Replacement[] Replacements) ParseInput(string input)
     {
         var parts = input.Lines(2);
-        return (parts[1], ParseReplacements(parts[0]));
+        return (parts[1], ParseReplacements(parts[0]).ToArray());
     }
 
     private static IEnumerable<Replacement> ParseReplacements(string input)

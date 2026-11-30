@@ -15,26 +15,26 @@ public partial class Day23Solution : IProblemSolver
 {
     public object? PartOne(string input)
     {
-        var instructions = ParseInput(input);
+        var instructions = ParseInput(input).ToArray();
         var result = RunInstructions(instructions);
         return result["b"];
     }
 
     public object? PartTwo(string input)
     {
-        var instructions = ParseInput(input);
+        var instructions = ParseInput(input).ToArray();
         var result = RunInstructions(instructions, new Dictionary<string, uint> { { "a", 1 }, { "b", 0 } });
         return result["b"];
     }
 
-    private static Dictionary<string, uint> RunInstructions(IEnumerable<Instruction> instructions, Dictionary<string, uint>? sartingRegister = null)
+    private static Dictionary<string, uint> RunInstructions(Instruction[] instructions, Dictionary<string, uint>? sartingRegister = null)
     {
         var register = sartingRegister ?? new Dictionary<string, uint> { { "a", 0 }, { "b", 0 } };
 
         var pointer = 0;
-        while (pointer >= 0 && pointer < instructions.Count())
+        while (pointer >= 0 && pointer < instructions.Length)
         {
-            var instruction = instructions.ElementAt(pointer);
+            var instruction = instructions[pointer];
             switch (instruction.Operation)
             {
                 case "hlf":

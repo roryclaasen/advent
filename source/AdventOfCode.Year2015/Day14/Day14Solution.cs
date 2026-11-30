@@ -25,8 +25,8 @@ public partial class Day14Solution : IProblemSolver
         var scores = new Dictionary<Reindeer, int>();
         for (var i = 1; i <= this.TotalSeconds; i++)
         {
-            var distances = allReindeer.Select(r => (Reindeer: r, Distance: DistanceTraveled(r, i)));
-            var maxDistance = distances.Max(x => x.Distance);
+            var distances = allReindeer.Select(r => (Reindeer: r, Distance: DistanceTraveled(r, i))).ToArray();
+            var maxDistance = distances.Max(static x => x.Distance);
             foreach (var (reindeer, distance) in distances.Where(x => x.Distance == maxDistance))
             {
                 scores[reindeer] = scores.GetValueOrDefault(reindeer) + 1;

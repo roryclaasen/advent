@@ -37,7 +37,7 @@ public partial class Day13Solution : IProblemSolver
             x => x.Value + happiness[(x.Key.Neighbor, x.Key.Guest)]);
 
         // Rotating the table does not change its score, so keep one guest's seat fixed.
-        var permutations = guests.EnumeratePermutations(start: guests.First());
+        var permutations = guests.EnumeratePermutations(start: guests[0]);
         var totalHappiness = permutations
             .Select(x => GetTotalHappiness(x, pairHappiness));
 

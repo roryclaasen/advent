@@ -39,7 +39,7 @@ public partial class Day2Solution : IProblemSolver
         {
             var part = line.Split(':');
             var id = int.Parse(part[0].Replace("Game ", string.Empty));
-            var bags = part[1].Split(';').Select(GameReveal.ParseInput);
+            var bags = part[1].Split(';').Select(GameReveal.ParseInput).ToArray();
             yield return new Game(id, bags);
         }
     }
@@ -82,5 +82,5 @@ public partial class Day2Solution : IProblemSolver
         private static partial Regex ColorRegex();
     }
 
-    private record Game(int Id, IEnumerable<GameReveal> Reveals);
+    private record Game(int Id, GameReveal[] Reveals);
 }

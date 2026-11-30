@@ -36,11 +36,11 @@ public partial class Day7Solution : IProblemSolver
 
     public object? PartTwo(string input)
     {
-        var bagRules = ParseInput(input);
+        var bagRules = ParseInput(input).ToDictionary(static b => b.Color);
 
         int CountBags(string color)
         {
-            var bag = bagRules.First(b => b.Color == color);
+            var bag = bagRules[color];
             return bag.Bags.Sum(b => b.Count + (b.Count * CountBags(b.Bag)));
         }
 

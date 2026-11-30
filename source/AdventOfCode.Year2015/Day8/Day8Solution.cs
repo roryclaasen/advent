@@ -14,22 +14,10 @@ using AdventOfCode.Shared;
 public partial class Day8Solution : IProblemSolver
 {
     public object? PartOne(string input)
-    {
-        var entries = input.Lines().Select(static l => new Entry(l, Decode(l)));
-        var rawLength = entries.Sum(static e => e.Raw.Length);
-        var parsedLength = entries.Sum(static e => e.Parsed.Length);
-
-        return rawLength - parsedLength;
-    }
+        => input.Lines().Sum(static line => line.Length - Decode(line).Length);
 
     public object? PartTwo(string input)
-    {
-        var entries = input.Lines().Select(static l => new Entry(l, Encode(l)));
-        var rawLength = entries.Sum(static e => e.Raw.Length);
-        var parsedLength = entries.Sum(static e => e.Parsed.Length);
-
-        return parsedLength - rawLength;
-    }
+        => input.Lines().Sum(static line => Encode(line).Length - line.Length);
 
     private static string Decode(string input)
     {
@@ -98,6 +86,4 @@ public partial class Day8Solution : IProblemSolver
         sb.Append('"');
         return sb.ToString();
     }
-
-    private record Entry(string Raw, string Parsed);
 }

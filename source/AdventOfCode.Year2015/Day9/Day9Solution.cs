@@ -34,7 +34,7 @@ public partial class Day9Solution : IProblemSolver
         List<TravellingSalesmanByRoadDistance.Road<string>> roads,
         Func<List<TravellingSalesmanByRoadDistance.Road<string>>, string, string, List<string>> algorithm)
     {
-        var cities = roads.SelectMany(r => new[] { r.From, r.To }).Distinct();
+        var cities = roads.SelectMany(static r => new[] { r.From, r.To }).Distinct().ToArray();
         var routes = cities
             .SelectMany(from => cities
                 .Where(city => city != from)

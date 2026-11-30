@@ -106,8 +106,8 @@ public partial class Day7Solution : IProblemSolver
 
         private static int GetPairType(char[] cards)
         {
-            var group = cards.GroupBy(c => c);
-            return (group.Count(), group.Max(g => g.Count())) switch
+            var counts = cards.GroupBy(static c => c).Select(static g => g.Count()).ToArray();
+            return (counts.Length, counts.Max()) switch
             {
                 (5, 1) => 0, // High Card
                 (4, 2) => 1, // One Pair

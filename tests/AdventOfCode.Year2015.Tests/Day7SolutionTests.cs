@@ -37,6 +37,15 @@ NOT y -> i");
         Assert.AreEqual(ToAssertableString(expected), ToAssertableString(solvedAnswer));
     }
 
+    [TestMethod]
+    public void PartTwoPreservesInstructionsForTheSecondRun()
+    {
+        var solvedAnswer = this.Solver.PartTwo(@"1 -> b
+b LSHIFT 1 -> a")?.ToString();
+
+        Assert.AreEqual("4", solvedAnswer);
+    }
+
     private static string ToAssertableString(IDictionary<string, ushort> dictionary)
     {
         var pairStrings = dictionary.OrderBy(static p => p.Key).Select(static p => p.Key + ":" + p.Value);

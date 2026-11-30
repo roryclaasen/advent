@@ -17,14 +17,14 @@ public partial class Day2Solution : IProblemSolver
 
     public object? PartTwo(string input)
     {
-        static bool PartTwoSafe(IEnumerable<int> report)
+        static bool PartTwoSafe(List<int> report)
         {
             if (AreLevelsSafe(report))
             {
                 return true;
             }
 
-            for (var i = 0; i < report.Count(); i++)
+            for (var i = 0; i < report.Count; i++)
             {
                 var newReport = new List<int>(report);
                 newReport.RemoveAt(i);
@@ -40,18 +40,18 @@ public partial class Day2Solution : IProblemSolver
         return ParseInput(input).Count(PartTwoSafe);
     }
 
-    private static IEnumerable<IEnumerable<int>> ParseInput(string input)
+    private static IEnumerable<List<int>> ParseInput(string input)
     {
         foreach (var line in input.Lines())
         {
-            yield return line.Split(' ', StringSplitOptions.RemoveEmptyEntries).Select(int.Parse);
+            yield return line.Split(' ', StringSplitOptions.RemoveEmptyEntries).Select(int.Parse).ToList();
         }
     }
 
-    private static bool AreLevelsSafe(IEnumerable<int> report)
+    private static bool AreLevelsSafe(List<int> report)
     {
-        var first = report.First();
-        var second = report.Skip(1).First();
+        var first = report[0];
+        var second = report[1];
 
         var firstDiff = Math.Abs(first - second);
         if (firstDiff < 1 || firstDiff > 3)
@@ -62,8 +62,9 @@ public partial class Day2Solution : IProblemSolver
         var direction = second.CompareTo(first);
 
         var last = second;
-        foreach (var level in report.Skip(2))
+        for (var i = 2; i < report.Count; i++)
         {
+            var level = report[i];
             if (level.CompareTo(last) != direction)
             {
                 return false;

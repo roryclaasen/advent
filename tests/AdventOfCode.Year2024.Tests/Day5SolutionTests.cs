@@ -9,6 +9,21 @@ using AdventOfCode.Shared.Tests;
 public class Day5SolutionTests : SolverBaseTests<Day5Solution>
 {
     [TestMethod]
+    public void RulesAreScopedToEachInput()
+    {
+        const string firstInput = @"1|2
+
+1,2";
+        const string secondInput = @"2|1
+
+1,2";
+
+        Assert.AreEqual("2", this.Solver.PartOne(firstInput)?.ToString());
+        Assert.AreEqual("0", this.Solver.PartOne(secondInput)?.ToString());
+        Assert.AreEqual("1", this.Solver.PartTwo(secondInput)?.ToString());
+    }
+
+    [TestMethod]
     [DataRow(@"47|53
 97|13
 97|61

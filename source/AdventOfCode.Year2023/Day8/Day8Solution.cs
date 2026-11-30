@@ -58,7 +58,7 @@ public partial class Day8Solution : IProblemSolver
     private static (Direction[] Directions, Dictionary<string, (string Left, string Right)> Mapping) ParseInput(string input)
     {
         var parts = input.Lines(2);
-        var directions = parts[0].ToCharArray().Select(static c => (Direction)c);
+        var directions = parts[0].Select(static c => (Direction)c).ToArray();
         if (directions.Any(static d => d == Direction.Up || d == Direction.Down))
         {
             throw new FormatException("Invalid input (directions)");
@@ -79,7 +79,7 @@ public partial class Day8Solution : IProblemSolver
             mappings.Add(source, (left, right));
         }
 
-        return (directions.ToArray(), mappings);
+        return (directions, mappings);
     }
 
     [GeneratedRegex(@"(\w{3}) = \((\w{3}), (\w{3})\)")]

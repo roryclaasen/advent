@@ -15,7 +15,7 @@ public partial class Day7Solution : IProblemSolver
 {
     public object? PartOne(string input) => ParseInput(input).Sum(equation =>
     {
-        var results = GetAllPossibleResults(false, equation.Values.First(), equation.Values.Skip(1));
+        var results = GetAllPossibleResults(false, equation.Values[0], equation.Values.Skip(1));
         if (results.Any(r => r == equation.Result))
         {
             return (long)equation.Result;
@@ -26,7 +26,7 @@ public partial class Day7Solution : IProblemSolver
 
     public object? PartTwo(string input) => Task.WhenAll(ParseInput(input).Select(e => Task.Run(() =>
     {
-        var results = GetAllPossibleResults(true, e.Values.First(), e.Values.Skip(1));
+        var results = GetAllPossibleResults(true, e.Values[0], e.Values.Skip(1));
         if (results.Any(r => r == e.Result))
         {
             return (long)e.Result;

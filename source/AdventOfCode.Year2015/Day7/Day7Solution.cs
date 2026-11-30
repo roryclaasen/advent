@@ -7,6 +7,7 @@ using System;
 using System.Collections.Generic;
 using System.Diagnostics;
 using System.Diagnostics.CodeAnalysis;
+using System.Linq;
 using System.Text.RegularExpressions;
 using AdventOfCode.Problem;
 using AdventOfCode.Shared;
@@ -27,7 +28,7 @@ public partial class Day7Solution : IProblemSolver
 
     public object? PartTwo(string input)
     {
-        var instructions = this.ParseInput(input);
+        var instructions = this.ParseInput(input).ToList();
         var part1Result = RunInstructions([.. instructions]);
         var aValue = part1Result["a"];
 

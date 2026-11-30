@@ -64,9 +64,10 @@ public partial class Day5Solution : IProblemSolver
 
         var stackInput = input
             .Lines()
-            .Select(static l => l.SplitInParts(3, 1).Select(TidyStackItem));
-        var stackCount = stackInput.Last().Count();
-        var stackData = stackInput.SkipLast(1).Reverse().Select(static l => l.ToArray());
+            .Select(static l => l.SplitInParts(3, 1).Select(TidyStackItem).ToArray())
+            .ToArray();
+        var stackCount = stackInput[^1].Length;
+        var stackData = stackInput.SkipLast(1).Reverse().ToArray();
 
         for (var i = 0; i < stackCount; i++)
         {

@@ -5,7 +5,6 @@ namespace AdventOfCode.Year2024;
 
 using System;
 using System.Collections.Generic;
-using System.Data;
 using System.Linq;
 using AdventOfCode.Problem;
 using AdventOfCode.Shared;
@@ -13,16 +12,13 @@ using AdventOfCode.Shared;
 [Problem(2024, 5, "Print Queue")]
 public partial class Day5Solution : IProblemSolver
 {
-    // Caching "input.Rules.Where(r => r.After == page)" as it can save around ~200ms
-    private readonly Dictionary<int, PageOrderingRule[]> searchCache = [];
-
     public object? PartOne(string input)
-        => AddMiddleNumbers(this.GetOrderValidity(ParseInput(input)).Valid);
+        => AddMiddleNumbers(GetOrderValidity(ParseInput(input)).Valid);
 
     public object? PartTwo(string input)
     {
         var inputData = ParseInput(input);
-        return AddMiddleNumbers(this.FixOrder(inputData, this.GetOrderValidity(inputData).Invalid));
+        return AddMiddleNumbers(FixOrder(inputData, GetOrderValidity(inputData).Invalid));
     }
 
     private static int AddMiddleNumbers(IEnumerable<int[]> numbers)
@@ -31,11 +27,10 @@ public partial class Day5Solution : IProblemSolver
     private static InputData ParseInput(string input)
     {
         var inputInParts = input.Lines(2);
-        var rules = inputInParts
-            .First()
+        var rules = inputInParts[0]
             .Lines()
             .Select(static l => l.Split('|', 2).Select(int.Parse).ToArray())
-            .Select(static r => new PageOrderingRule(r[0], r[1]));
+            .ToLookup(static r => r[1], static r => r[0]);
         var ordering = inputInParts
             .Last()
             .Lines()
@@ -43,7 +38,7 @@ public partial class Day5Solution : IProblemSolver
         return new(rules, ordering);
     }
 
-    private IEnumerable<int[]> FixOrder(InputData input, IEnumerable<int[]> orders)
+    private static IEnumerable<int[]> FixOrder(InputData input, IEnumerable<int[]> orders)
     {
         foreach (var order in orders)
         {
@@ -51,13 +46,7 @@ public partial class Day5Solution : IProblemSolver
 
             foreach (var page in order)
             {
-                if (!this.searchCache.TryGetValue(page, out var rules))
-                {
-                    rules = [.. input.Rules.Where(r => r.After == page)];
-                    this.searchCache[page] = rules;
-                }
-
-                var newIndex = rules.Count(r => order.Contains(r.Before));
+                var newIndex = input.Rules[page].Count(order.Contains);
                 newOrder[newIndex] = page;
             }
 
@@ -65,7 +54,7 @@ public partial class Day5Solution : IProblemSolver
         }
     }
 
-    private (IEnumerable<int[]> Valid, IEnumerable<int[]> Invalid) GetOrderValidity(InputData input)
+    private static (IEnumerable<int[]> Valid, IEnumerable<int[]> Invalid) GetOrderValidity(InputData input)
     {
         var valid = new List<int[]>();
         var invalid = new List<int[]>();
@@ -75,13 +64,7 @@ public partial class Day5Solution : IProblemSolver
             var printedPages = new List<int>();
             foreach (var page in order)
             {
-                if (!this.searchCache.TryGetValue(page, out var rules))
-                {
-                    rules = [.. input.Rules.Where(r => r.After == page)];
-                    this.searchCache[page] = rules;
-                }
-
-                var canPrintPage = !rules.Any(r => order.Contains(r.Before) && !printedPages.Contains(r.Before));
+                var canPrintPage = !input.Rules[page].Any(before => order.Contains(before) && !printedPages.Contains(before));
                 if (canPrintPage)
                 {
                     printedPages.Add(page);
@@ -101,7 +84,5 @@ public partial class Day5Solution : IProblemSolver
         return (valid, invalid);
     }
 
-    private record struct InputData(IEnumerable<PageOrderingRule> Rules, IEnumerable<int[]> Ordering);
-
-    private record struct PageOrderingRule(int Before, int After);
+    private record struct InputData(ILookup<int, int> Rules, IEnumerable<int[]> Ordering);
 }

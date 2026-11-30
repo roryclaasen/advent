@@ -17,13 +17,13 @@ public partial class Day4Solution : IProblemSolver
     {
         static int CalculatePoints(ScratchCard card)
         {
-            if (card.NumbersThatWon.Count <= 0)
+            if (card.WinningCount <= 0)
             {
                 return 0;
             }
 
             return Enumerable
-                .Range(1, card.NumbersThatWon.Count - 1)
+                .Range(1, card.WinningCount - 1)
                 .Aggregate(1, static (s, i) => s * 2);
         }
 
@@ -32,12 +32,12 @@ public partial class Day4Solution : IProblemSolver
 
     public object? PartTwo(string input)
     {
-        var cards = ParseInput(input);
+        var cards = ParseInput(input).ToArray();
         var totalCount = cards.ToDictionary(static c => c.Id, static _ => 1);
         foreach (var card in cards)
         {
             var numCards = totalCount[card.Id];
-            for (var i = 0; i < card.NumbersThatWon.Count; i++)
+            for (var i = 0; i < card.WinningCount; i++)
             {
                 var key = card.Id + 1 + i;
                 if (totalCount.ContainsKey(key))
@@ -74,8 +74,6 @@ public partial class Day4Solution : IProblemSolver
 
     private record ScratchCard(int Id, IReadOnlyCollection<int> WinningNumbers, IReadOnlyCollection<int> PickedNumbers)
     {
-        public IReadOnlyCollection<int> NumbersThatWon => [.. this.PickedNumbers.Where(this.IsWinningNumber)];
-
-        private bool IsWinningNumber(int number) => this.WinningNumbers.Contains(number);
+        public int WinningCount { get; } = PickedNumbers.Count(WinningNumbers.Contains);
     }
 }

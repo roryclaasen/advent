@@ -22,6 +22,8 @@ U98,R91,D20,R16,D67,R40,U7,R15,U6,R7", "135")]
     }
 
     [TestMethod]
+    [DataRow(@"R3,U1,L2,D1,R2
+U1,R1,D1", "4")]
     [DataRow(@"R8,U5,L5,D3
 U7,R6,D4,L4", "30")]
     [DataRow(@"R75,D30,R83,U83,L12,D49,R71,U7,L72

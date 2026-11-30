@@ -31,10 +31,12 @@ public partial class Day24Solution : IProblemSolver
 
         for (var i = 0; i < packages.Length; i++)
         {
-            var parts = PickPackages(packages, i, 0, targetWeight);
-            if (parts.Any())
+            var best = PickPackages(packages, i, 0, targetWeight)
+                .Select(static l => (long?)l.Product())
+                .Min();
+            if (best.HasValue)
             {
-                return parts.Select(static l => l.Product()).Min();
+                return best.Value;
             }
         }
 

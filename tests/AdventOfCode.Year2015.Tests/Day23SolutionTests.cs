@@ -9,6 +9,12 @@ using AdventOfCode.Shared.Tests;
 public class Day23SolutionTests : SolverBaseTests<Day23Solution>
 {
     [TestMethod]
+    [DataRow(@"inc a
+inc a
+inc b
+hlf a
+jie a, +2
+jmp -3", "2")]
     [DataRow(@"inc b
 jio b, +2
 tpl b

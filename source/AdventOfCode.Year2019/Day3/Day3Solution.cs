@@ -29,12 +29,23 @@ public partial class Day3Solution : IProblemSolver
     {
         var wires = ParseInput(input);
 
-        var wire1Path = GetPath(wires[0]);
-        var wire2Path = GetPath(wires[1]);
-        return wire1Path
-            .Intersect(wire2Path, new Vector3ComparerAsVector2())
-            .Select(i => wire1Path.First(s => s.X == i.X && s.Y == i.Y).Z + wire2Path.First(s => s.X == i.X && s.Y == i.Y).Z)
+        var wire1Steps = GetFirstSteps(wires[0]);
+        var wire2Steps = GetFirstSteps(wires[1]);
+        return wire1Steps.Keys
+            .Intersect(wire2Steps.Keys)
+            .Select(point => wire1Steps[point] + wire2Steps[point])
             .Min();
+    }
+
+    private static Dictionary<Vector2, float> GetFirstSteps(IEnumerable<Instruction> instructions)
+    {
+        var steps = new Dictionary<Vector2, float>();
+        foreach (var point in GetPath(instructions))
+        {
+            steps.TryAdd(new Vector2(point.X, point.Y), point.Z);
+        }
+
+        return steps;
     }
 
     private static IEnumerable<Vector3> GetPath(IEnumerable<Instruction> instructions)

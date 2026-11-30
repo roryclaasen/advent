@@ -15,8 +15,8 @@ public partial class Day1Solution : IProblemSolver
         var sum = 0;
         foreach (var line in input.Lines())
         {
-            var digits = line.Where(char.IsDigit);
-            var number = $"{digits.First()}{digits.Last()}";
+            var digits = line.Where(char.IsDigit).ToArray();
+            var number = $"{digits[0]}{digits.Last()}";
             sum += int.Parse(number);
         }
 
@@ -28,8 +28,8 @@ public partial class Day1Solution : IProblemSolver
         var sum = 0;
         foreach (var line in input.Lines().Select(this.RewriteLine))
         {
-            var digits = line.Where(char.IsDigit);
-            var number = $"{digits.First()}{digits.Last()}";
+            var digits = line.Where(char.IsDigit).ToArray();
+            var number = $"{digits[0]}{digits.Last()}";
             sum += int.Parse(number);
         }
 
