@@ -8,66 +8,100 @@ using System.Collections.Generic;
 using System.Diagnostics.CodeAnalysis;
 using System.Security.Cryptography;
 using System.Text;
+using System.Threading.Tasks;
 using AdventOfCode.Problem;
 
 [Problem(2016, 5, "How About a Nice Game of Chess?")]
 public partial class Day5Solution : IProblemSolver
 {
-    private readonly Dictionary<string, string> hashCache = [];
+    private const int BatchSize = 65_536;
 
-    public object? PartOne(string input)
+    private readonly List<(byte Position, byte Value)> matches = [];
+    private long nextIndex;
+
+    public object? PartOne(string input) => this.FindPassword(input, usePositions: false);
+
+    public object? PartTwo(string input) => this.FindPassword(input, usePositions: true);
+
+    private string FindPassword(string input, bool usePositions)
     {
-        var password = new StringBuilder();
-        var index = 0;
-        while (password.Length < 8)
-        {
-            var hashString = this.GetHash($"{input}{index}");
-            if (hashString.StartsWith("00000", StringComparison.Ordinal))
-            {
-                password.Append(hashString[5]);
-            }
+        const string hex = "0123456789abcdef";
 
-            index++;
-        }
-
-        return password.ToString();
-    }
-
-    public object? PartTwo(string input)
-    {
-        var index = 0;
+        Span<char> password = stackalloc char[8];
+        password.Clear();
         var found = 0;
-        var chars = new char[8];
-        while (found < 8)
+        var matchIndex = 0;
+        while (found < password.Length)
         {
-            var hashString = this.GetHash($"{input}{index}");
-            if (hashString.StartsWith("00000", StringComparison.Ordinal))
+            for (; matchIndex < this.matches.Count && found < password.Length; matchIndex++)
             {
-                var position = hashString[5] - '0';
-                if (position < 8 && chars[position] == '\0')
+                var (Position, Value) = this.matches[matchIndex];
+                var position = usePositions ? Position : found;
+                if (position < password.Length && password[position] == '\0')
                 {
-                    chars[position] = hashString[6];
+                    password[position] = hex[usePositions ? Value : Position];
                     found++;
                 }
             }
 
-            index++;
+            if (found < password.Length)
+            {
+                this.SearchNextBatch(input);
+            }
         }
 
-        return new string(chars);
+        return new string(password);
+    }
+
+    private void SearchNextBatch(string input)
+    {
+        var workerCount = Environment.ProcessorCount;
+        var batchMatches = new List<(byte Position, byte Value)>[workerCount];
+        var start = this.nextIndex;
+        Parallel.For(0, workerCount, worker => batchMatches[worker] = this.FindMatches(input, start + ((long)worker * BatchSize)));
+
+        // Consume ranges in index order, not in the order that workers finish.
+        foreach (var matches in batchMatches)
+        {
+            this.matches.AddRange(matches);
+        }
+
+        this.nextIndex += (long)workerCount * BatchSize;
     }
 
     [SuppressMessage("Security", "CA5351:Do Not Use Broken Cryptographic Algorithms", Justification = "MD5 is required by the puzzle and is not used for security.")]
-    private string GetHash(string input)
+    [SuppressMessage("Performance", "CA1850:Prefer static HashData method over ComputeHash", Justification = "Reusing the MD5 instance is faster for millions of small hashes.")]
+    private List<(byte Position, byte Value)> FindMatches(string input, long start)
     {
-        if (this.hashCache.TryGetValue(input, out var hashString))
+        var matches = new List<(byte Position, byte Value)>();
+        var inputLength = Encoding.ASCII.GetByteCount(input);
+        var buffer = new byte[inputLength + 20];
+        Encoding.ASCII.GetBytes(input, buffer);
+        Span<byte> hash = stackalloc byte[16];
+
+        using var md5 = MD5.Create();
+        var end = start + BatchSize;
+        for (var index = start; index < end; index++)
         {
-            return hashString;
+            if (!index.TryFormat(buffer.AsSpan(inputLength), out var digitsWritten))
+            {
+                throw new InvalidOperationException("The hash input buffer is too small.");
+            }
+
+            if (!md5.TryComputeHash(buffer.AsSpan(0, inputLength + digitsWritten), hash, out _))
+            {
+                throw new CryptographicException("The MD5 hash buffer is too small.");
+            }
+
+            // Five leading hexadecimal zeroes occupy two bytes and the high nibble of the third.
+            if (hash[0] != 0 || hash[1] != 0 || hash[2] >= 16)
+            {
+                continue;
+            }
+
+            matches.Add((hash[2], (byte)(hash[3] >> 4)));
         }
 
-        var hash = MD5.HashData(Encoding.ASCII.GetBytes(input));
-        hashString = Convert.ToHexStringLower(hash);
-        this.hashCache.Add(input, hashString);
-        return hashString;
+        return matches;
     }
 }
