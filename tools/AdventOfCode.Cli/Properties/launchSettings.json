@@ -56,6 +56,10 @@
       "commandName": "Project",
       "commandLineArgs": "list"
     },
+    "AdventOfCode.Cli (select)": {
+      "commandName": "Project",
+      "commandLineArgs": "select"
+    },
     "AdventOfCode.Cli (help)": {
       "commandName": "Project",
       "commandLineArgs": "--help"
