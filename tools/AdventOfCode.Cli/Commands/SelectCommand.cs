@@ -38,7 +38,7 @@ internal sealed class SelectCommand : BaseSolutionCommand
         if (selectedYear != 0 && selectedDay != 0)
         {
             var solvers = this.SolutionFinder.GetSolversFor(selectedYear, selectedDay);
-            return RunAllSolvers(solvers);
+            return await RunAllSolvers(solvers);
         }
 
         var prompt = new MultiSelectionPrompt<IProblemSolver>()
@@ -61,12 +61,12 @@ internal sealed class SelectCommand : BaseSolutionCommand
             prompt.AddChoiceGroup(new YearPlaceHolder(selectedYear), this.SolutionFinder.GetSolversFor(selectedYear).OrderByYearAndDay());
         }
 
-        var pickedSolvers = await prompt.ShowAsync(this.console, cancellationToken).ConfigureAwait(false);
-        return RunAllSolvers(pickedSolvers.Where(s => s is not YearPlaceHolder));
+        var pickedSolvers = await prompt.ShowAsync(this.console, cancellationToken);
+        return await RunAllSolvers(pickedSolvers.Where(s => s is not YearPlaceHolder));
 
-        int RunAllSolvers(IEnumerable<IProblemSolver> solvers)
+        async ValueTask<int> RunAllSolvers(IEnumerable<IProblemSolver> solvers)
         {
-            var results = this.SolutionRunner.RunAll(solvers, cancellationToken);
+            var results = await this.SolutionRunner.RunAll(solvers, cancellationToken);
             return SolutionResult.ToExitCode(results);
         }
     }

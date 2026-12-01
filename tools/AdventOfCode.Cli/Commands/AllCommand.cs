@@ -18,13 +18,13 @@ internal sealed class AllCommand : BaseSolutionCommand
         this.Options.Add(CommonOptions.Day);
     }
 
-    protected override ValueTask<int> ExecuteAsync(ParseResult parseResult, CancellationToken cancellationToken)
+    protected override async ValueTask<int> ExecuteAsync(ParseResult parseResult, CancellationToken cancellationToken)
     {
         var year = parseResult.GetValue(CommonOptions.Year);
         var day = parseResult.GetValue(CommonOptions.Day);
 
         var solvers = this.SolutionFinder.GetSolversFor(year, day);
-        var results = this.SolutionRunner.RunAll(solvers, cancellationToken);
-        return ValueTask.FromResult(SolutionResult.ToExitCode(results));
+        var results = await this.SolutionRunner.RunAll(solvers, cancellationToken);
+        return SolutionResult.ToExitCode(results);
     }
 }

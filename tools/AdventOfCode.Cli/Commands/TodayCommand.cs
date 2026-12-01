@@ -14,19 +14,19 @@ using Spectre.Console;
 internal sealed class TodayCommand(TimeProvider timeProvider, SolutionFinder solutionFinder, SolutionRunner solutionRunner, IAnsiConsole console)
     : BaseSolutionCommand(solutionFinder, solutionRunner, "today", "Run todays solution")
 {
-    protected override ValueTask<int> ExecuteAsync(ParseResult parseResult, CancellationToken cancellationToken)
+    protected override async ValueTask<int> ExecuteAsync(ParseResult parseResult, CancellationToken cancellationToken)
     {
         var now = timeProvider.GetLocalNow();
         if (now is { Month: 12, Day: >= 1 and <= 12 })
         {
             var solvers = this.SolutionFinder.GetSolversFor(now.Year, now.Day);
-            var results = this.SolutionRunner.RunAll(solvers, cancellationToken);
-            return ValueTask.FromResult(SolutionResult.ToExitCode(results));
+            var results = await this.SolutionRunner.RunAll(solvers, cancellationToken);
+            return SolutionResult.ToExitCode(results);
         }
 
         console.MarkupLine("[red]Error:[/] Event is not active. This option works in Dec 1-12 only.");
         console.MarkupLine("[grey]Run --help to see all available commands.[/]");
 
-        return ValueTask.FromResult(-1);
+        return -1;
     }
 }

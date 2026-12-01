@@ -45,19 +45,19 @@ internal sealed class SolutionResultRenderer(IAnsiConsole console, AdventUri adv
         console.WriteLine();
     }
 
-    public SolutionResult Run(IProblemSolver solver, Func<PartResult> solvePart1, Func<PartResult> solvePart2)
+    public async ValueTask<SolutionResult> Run(IProblemSolver solver, Func<PartResult> solvePart1, Func<PartResult> solvePart2)
     {
         PartResult p1;
         PartResult p2;
 
         if (console.Profile.Capabilities.Interactive)
         {
-            (p1, p2) = this.RunLive(solver, solvePart1, solvePart2);
+            (p1, p2) = await this.RunLive(solver, solvePart1, solvePart2);
         }
         else
         {
-            p1 = solvePart1();
-            p2 = solvePart2();
+            p1 = solvePart1.Invoke();
+            p2 = solvePart2.Invoke();
             console.Write(this.BuildPanel(solver, PartState.Done(p1), PartState.Done(p2)));
         }
 
@@ -259,26 +259,26 @@ internal sealed class SolutionResultRenderer(IAnsiConsole console, AdventUri adv
         return $"[{color}]{FormatElapsedText(elapsed)}[/]";
     }
 
-    private (PartResult P1, PartResult P2) RunLive(IProblemSolver solver, Func<PartResult> solvePart1, Func<PartResult> solvePart2)
+    private async ValueTask<(PartResult P1, PartResult P2)> RunLive(IProblemSolver solver, Func<PartResult> solvePart1, Func<PartResult> solvePart2)
     {
         PartResult p1 = default;
         PartResult p2 = default;
 
-        console.Live(this.BuildPanel(solver, PartState.Pending(), PartState.Pending()))
+        await console.Live(this.BuildPanel(solver, PartState.Pending(), PartState.Pending()))
             .AutoClear(false)
             .Overflow(VerticalOverflow.Ellipsis)
             .Cropping(VerticalOverflowCropping.Bottom)
-            .Start(ctx =>
+            .StartAsync(async ctx =>
             {
-                p1 = this.RunPartLive(ctx, solver, solvePart1, isPart1: true, otherDone: null);
-                p2 = this.RunPartLive(ctx, solver, solvePart2, isPart1: false, otherDone: p1);
+                p1 = await this.RunPartLive(ctx, solver, solvePart1, isPart1: true, otherDone: null);
+                p2 = await this.RunPartLive(ctx, solver, solvePart2, isPart1: false, otherDone: p1);
                 ctx.UpdateTarget(this.BuildPanel(solver, PartState.Done(p1), PartState.Done(p2)));
             });
 
         return (p1, p2);
     }
 
-    private PartResult RunPartLive(LiveDisplayContext ctx, IProblemSolver solver, Func<PartResult> solve, bool isPart1, PartResult? otherDone)
+    private async ValueTask<PartResult> RunPartLive(LiveDisplayContext ctx, IProblemSolver solver, Func<PartResult> solve, bool isPart1, PartResult? otherDone)
     {
         var sw = Stopwatch.StartNew();
         var task = Task.Run(solve);
@@ -291,10 +291,10 @@ internal sealed class SolutionResultRenderer(IAnsiConsole console, AdventUri adv
                 : (PartState.Done(otherDone!.Value), running);
 
             ctx.UpdateTarget(this.BuildPanel(solver, s1, s2));
-            Thread.Sleep(TickIntervalMs);
+            await Task.Delay(TickIntervalMs);
         }
 
-        var result = task.GetAwaiter().GetResult();
+        var result = await task;
         var (d1, d2) = isPart1
             ? (PartState.Done(result), PartState.Pending())
             : (PartState.Done(otherDone!.Value), PartState.Done(result));

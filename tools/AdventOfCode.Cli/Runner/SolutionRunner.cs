@@ -8,13 +8,14 @@ using System.Collections.Generic;
 using System.Diagnostics;
 using System.Linq;
 using System.Threading;
+using System.Threading.Tasks;
 using AdventOfCode.Problem;
 using AdventOfCode.Problem.Extensions;
 using AdventOfCode.Shared;
 
 internal sealed class SolutionRunner(SolutionResultRenderer renderer)
 {
-    public IReadOnlyList<SolutionResult> RunAll(IEnumerable<IProblemSolver> solvers, CancellationToken cancellationToken)
+    public async ValueTask<IReadOnlyList<SolutionResult>> RunAll(IEnumerable<IProblemSolver> solvers, CancellationToken cancellationToken)
     {
         renderer.Banner();
 
@@ -35,7 +36,7 @@ internal sealed class SolutionRunner(SolutionResultRenderer renderer)
             {
                 cancellationToken.ThrowIfCancellationRequested();
 
-                var result = renderer.Run(
+                var result = await renderer.Run(
                     solver,
                     () => SolvePart(solver.PartOne, solver.Input, solver.Expected1, cancellationToken),
                     () => SolvePart(solver.PartTwo, solver.Input, solver.Expected2, cancellationToken));

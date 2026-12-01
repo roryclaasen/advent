@@ -17,10 +17,10 @@ internal sealed class LastCommand : BaseSolutionCommand
         this.Options.Add(CommonOptions.Year);
     }
 
-    protected override ValueTask<int> ExecuteAsync(ParseResult parseResult, CancellationToken cancellationToken)
+    protected override async ValueTask<int> ExecuteAsync(ParseResult parseResult, CancellationToken cancellationToken)
     {
         var solver = this.SolutionFinder.GetLastSolver(parseResult.GetValue(CommonOptions.Year));
-        var results = this.SolutionRunner.RunAll([solver], cancellationToken);
-        return ValueTask.FromResult(SolutionResult.ToExitCode(results));
+        var results = await this.SolutionRunner.RunAll([solver], cancellationToken);
+        return SolutionResult.ToExitCode(results);
     }
 }

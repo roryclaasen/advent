@@ -28,7 +28,7 @@ using Spectre.Console;
 Console.OutputEncoding = Encoding.UTF8;
 
 using var app = BuildApplication();
-await app.StartAsync().ConfigureAwait(false);
+await app.StartAsync();
 
 var rootCommand = app.Services.GetRequiredService<AdventOfCode.Cli.Commands.RootCommand>();
 var applicationLifetime = app.Services.GetRequiredService<IHostApplicationLifetime>();
@@ -48,7 +48,7 @@ try
 }
 finally
 {
-    await app.StopAsync().ConfigureAwait(false);
+    await app.StopAsync();
 }
 
 static IHost BuildApplication()

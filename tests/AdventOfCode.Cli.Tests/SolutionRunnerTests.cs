@@ -39,7 +39,7 @@ public class SolutionRunnerTests
     }
 
     [TestMethod]
-    public void RunAllStopsAfterCurrentPart()
+    public async Task RunAllStopsAfterCurrentPart()
     {
         using var cancellation = new CancellationTokenSource();
 
@@ -52,14 +52,14 @@ public class SolutionRunnerTests
         }, () => attempts.Add("part 2"));
         var nextSolver = new TestSolver(() => attempts.Add("next puzzle"), () => attempts.Add("next part"));
 
-        var exception = Assert.ThrowsExactly<OperationCanceledException>(() => this.runner.RunAll([solver, nextSolver], cancellation.Token));
+        var exception = await Assert.ThrowsExactlyAsync<OperationCanceledException>(async () => await this.runner.RunAll([solver, nextSolver], cancellation.Token));
 
         Assert.AreEqual(cancellation.Token, exception.CancellationToken);
         Assert.AreSequenceEqual(["part 1 started", "part 1 finished"], attempts);
     }
 
     [TestMethod]
-    public void RunAllStopsAfterPartTwoBeforeNextPuzzle()
+    public async Task RunAllStopsAfterPartTwoBeforeNextPuzzle()
     {
         using var cancellation = new CancellationTokenSource();
 
@@ -71,17 +71,17 @@ public class SolutionRunnerTests
         });
         var nextSolver = new TestSolver(() => attempts.Add("next puzzle"), () => attempts.Add("next part"));
 
-        Assert.ThrowsExactly<OperationCanceledException>(() => this.runner.RunAll([solver, nextSolver], cancellation.Token));
+        await Assert.ThrowsExactlyAsync<OperationCanceledException>(async () => await this.runner.RunAll([solver, nextSolver], cancellation.Token));
         Assert.AreSequenceEqual(["part 1", "part 2 finished"], attempts);
     }
 
     [TestMethod]
-    public void RunAllRunsBothPartsWithoutCancellation()
+    public async Task RunAllRunsBothPartsWithoutCancellation()
     {
         var attempts = new List<string>();
         var solver = new TestSolver(() => attempts.Add("part 1"), () => attempts.Add("part 2"));
 
-        var results = this.runner.RunAll([solver], CancellationToken.None);
+        var results = await this.runner.RunAll([solver], CancellationToken.None);
 
         Assert.HasCount(1, results);
         Assert.AreSequenceEqual(["part 1", "part 2"], attempts);
