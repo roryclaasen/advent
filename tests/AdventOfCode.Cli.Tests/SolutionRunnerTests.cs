@@ -15,6 +15,7 @@ using AdventOfCode.Cli.Finder;
 using AdventOfCode.Cli.Runner;
 using AdventOfCode.Problem;
 using AdventOfCode.Shared;
+using Microsoft.Extensions.DependencyInjection;
 using Rocks;
 using Spectre.Console;
 using Spectre.Console.Rendering;
@@ -98,7 +99,8 @@ public class SolutionRunnerTests
             partOneFinished = true;
         }, () => Assert.Fail("Part 2 must not start."));
 
-        var command = new AllCommand(new SolutionFinder([solver]), this.runner);
+        await using var services = new ServiceCollection().AddSingleton<IProblemSolver>(solver).BuildServiceProvider();
+        var command = new AllCommand(new SolutionFinder(services), this.runner);
 
         var exception = await Assert.ThrowsExactlyAsync<OperationCanceledException>(() =>
             command.Parse([]).InvokeAsync(new InvocationConfiguration

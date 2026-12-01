@@ -3,32 +3,34 @@
 
 namespace AdventOfCode.Cli.Finder;
 
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using AdventOfCode.Problem;
 using AdventOfCode.Problem.Extensions;
+using Microsoft.Extensions.DependencyInjection;
 
-internal sealed class SolutionFinder(IEnumerable<IProblemSolver> solvers)
+internal sealed class SolutionFinder(IServiceProvider serviceProvider)
 {
-    private readonly IProblemSolver[] solvers = [.. solvers];
+    private readonly Lazy<IProblemSolver[]> solvers = new(() => [..serviceProvider.GetServices<IProblemSolver>()], isThreadSafe: true);
 
     public IEnumerable<IProblemSolver> GetSolvers() => this.GetSolversFor();
 
     public IEnumerable<IProblemSolver> GetSolversFor(int year = 0, int day = 0)
     {
-        if (this.solvers.Length == 0)
+        if (this.solvers.Value.Length == 0)
         {
             throw new SolutionMissingException("There are no solutions yet");
         }
 
 #if DEBUG
-        if (this.solvers.All(p => p.Day == 0 && p.Year == 0))
+        if (this.solvers.Value.All(p => p.Day == 0 && p.Year == 0))
         {
             throw new SolutionMissingException("Looks like the solution data didn't generate. Try rebuilding the solution.");
         }
 #endif
 
-        var matched = this.solvers
+        var matched = this.solvers.Value
             .Where(s => (year == 0 || s.Year == year) && (day == 0 || s.Day == day))
             .OrderByYearAndDay()
             .ToList();
