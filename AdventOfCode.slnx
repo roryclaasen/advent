@@ -21,6 +21,7 @@
     <Project Path="source/AdventOfCode.Year2023/AdventOfCode.Year2023.csproj" />
     <Project Path="source/AdventOfCode.Year2024/AdventOfCode.Year2024.csproj" />
     <Project Path="source/AdventOfCode.Year2025/AdventOfCode.Year2025.csproj" />
+    <Project Path="source/AdventOfCode.Year2026/AdventOfCode.Year2026.csproj" />
   </Folder>
   <Folder Name="/Tests/">
     <File Path="tests/Tests.Build.props" />
@@ -38,6 +39,7 @@
     <Project Path="tests/AdventOfCode.Year2023.Tests/AdventOfCode.Year2023.Tests.csproj" />
     <Project Path="tests/AdventOfCode.Year2024.Tests/AdventOfCode.Year2024.Tests.csproj" />
     <Project Path="tests/AdventOfCode.Year2025.Tests/AdventOfCode.Year2025.Tests.csproj" />
+    <Project Path="tests/AdventOfCode.Year2026.Tests/AdventOfCode.Year2026.Tests.csproj" />
   </Folder>
   <Folder Name="/Tools/">
     <File Path="tools/Tools.Build.props" />

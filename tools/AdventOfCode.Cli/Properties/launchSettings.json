@@ -44,6 +44,10 @@
       "commandName": "Project",
       "commandLineArgs": "last --year 2025"
     },
+    "AdventOfCode.Cli (2026)": {
+      "commandName": "Project",
+      "commandLineArgs": "last --year 2026"
+    },
     "AdventOfCode.Cli (all)": {
       "commandName": "Project",
       "commandLineArgs": "all"

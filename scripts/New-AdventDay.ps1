@@ -106,21 +106,21 @@ function New-ProjectIfMissing {
 
     if ((Test-Path -LiteralPath $Folder) -and (Test-Path -LiteralPath $Project)) {
         Write-Skip (Split-Path -Leaf $Project)
-        return
-    }
+    } else {
+        Write-Info "Creating project $(Split-Path -Leaf $Project)"
+        Invoke-DotNet new $Template -o $Folder --no-restore
 
-    Write-Info "Creating project $(Split-Path -Leaf $Project)"
-    Invoke-DotNet new $Template -o $Folder --no-restore
-
-    foreach ($boilerplate in @('Class1.cs', 'Test1.cs', 'UnitTest1.cs', 'MSTestSettings.cs')) {
-        $path = Join-Path $Folder $boilerplate
-        if (Test-Path -LiteralPath $path) {
-            Remove-Item -LiteralPath $path -Force
+        foreach ($boilerplate in @('Class1.cs', 'Test1.cs', 'UnitTest1.cs', 'MSTestSettings.cs')) {
+            $path = Join-Path $Folder $boilerplate
+            if (Test-Path -LiteralPath $path) {
+                Remove-Item -LiteralPath $path -Force
+            }
         }
+
+        Write-FileIfMissing -Path $Project -Content $ProjectContents -Force
     }
 
-    Write-FileIfMissing -Path $Project -Content $ProjectContents -Force
-    Invoke-DotNet sln $Solution add $Folder --solution-folder $SolutionFolder
+    Invoke-DotNet sln $Solution add $Project --solution-folder $SolutionFolder --include-references false
 }
 
 function New-YearSourceProject {

@@ -20,6 +20,7 @@ using AdventOfCode.Year2022;
 using AdventOfCode.Year2023;
 using AdventOfCode.Year2024;
 using AdventOfCode.Year2025;
+using AdventOfCode.Year2026;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Hosting;
 using Spectre.Console;
@@ -70,6 +71,7 @@ static IHost BuildApplication()
     builder.Services.AddSolutionsFor2023();
     builder.Services.AddSolutionsFor2024();
     builder.Services.AddSolutionsFor2025();
+    builder.Services.AddSolutionsFor2026();
 
     builder.Services.AddTransient<AdventOfCode.Cli.Commands.RootCommand>();
     builder.Services.AddTransient<SelectCommand>();
