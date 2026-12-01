@@ -63,20 +63,20 @@ public static partial class StringExtensions
     }
 
     /// <summary>
-    /// Splits a string into lines, recognizing the line endings supported by <see cref="string.ReplaceLineEndings()"/>.
+    /// Splits a string into lines using LF delimiters without normalizing line endings.
     /// </summary>
     /// <param name="str">The input string</param>
     /// <param name="options">A bitwise combination of the enumeration values that specifies whether to trim substrings and include empty substrings.</param>
-    /// <returns>An array whose elements contain the substrings from this instance that are delimited by <see cref="Environment.NewLine"/>.</returns>
+    /// <returns>An array whose elements contain the substrings delimited by LF characters.</returns>
     public static string[] Lines(this string str, StringSplitOptions options = StringSplitOptions.None) => str.Lines(1, options);
 
     /// <summary>
-    /// Splits a string into substrings after normalizing line endings to <see cref="Environment.NewLine"/>, repeated <paramref name="count"/> times.
+    /// Splits a string into substrings using consecutive LF delimiters without normalizing line endings.
     /// </summary>
     /// <param name="str">The input string</param>
-    /// <param name="count">The number of times to concatenate <see cref="Environment.NewLine"/>.</param>
+    /// <param name="count">The number of consecutive LF characters in the delimiter.</param>
     /// <param name="options">A bitwise combination of the enumeration values that specifies whether to trim substrings and include empty substrings.</param>
-    /// <returns>An array whose elements contain the substrings from this instance that are delimited by <see cref="Environment.NewLine"/>.</returns>
+    /// <returns>An array whose elements contain the substrings delimited by the specified number of LF characters.</returns>
     public static string[] Lines(this string str, int count, StringSplitOptions options = StringSplitOptions.None)
     {
         ArgumentNullException.ThrowIfNull(str, nameof(str));
@@ -84,11 +84,11 @@ public static partial class StringExtensions
 
         if (count == 1)
         {
-            return str.ReplaceLineEndings("\n").Split('\n', options);
+            return str.Split('\n', options);
         }
 
-        var separator = string.Concat(Enumerable.Repeat(Environment.NewLine, count));
-        return str.ReplaceLineEndings(Environment.NewLine).Split(separator, options);
+        return str.Split(new string('\n', count), options);
+    }
     }
 
     /// <summary>

@@ -62,7 +62,7 @@ public class ResourceGenerator : IIncrementalGenerator
 
         var inputNamespace = parts[parts.Length - 3];
         var className = $"{parts[parts.Length - 2]}Solution";
-        var contents = file.GetText(ct)?.ToString();
+        var contents = file.GetText(ct)?.ToString().Replace("\r\n", "\n").Replace('\r', '\n');
         return new ResourceInfo(inputNamespace, className, fileName, contents);
     }
 }

@@ -11,10 +11,7 @@ public sealed class StringExtensionsTests
 {
     [TestMethod]
     [DataRow("\n first \n\n last \n")]
-    [DataRow("\r\n first \r\n\r\n last \r\n")]
-    [DataRow("\r first \r\r last \r")]
-    [DataRow("\r\n first \n\r last \r\n")]
-    public void LinesRecognizesLineEndingsAndPreservesSplitOptions(string input)
+    public void LinesSplitsOnLfAndPreservesSplitOptions(string input)
     {
         string[] expectedLines = ["", " first ", "", " last ", ""];
         string[] expectedTrimmedLines = ["first", "last"];
@@ -23,19 +20,18 @@ public sealed class StringExtensionsTests
     }
 
     [TestMethod]
-    [DataRow("first\nline\n\nlast")]
-    [DataRow("first\r\nline\r\n\r\nlast")]
-    [DataRow("first\rline\r\rlast")]
-    [DataRow("first\rline\r\n\nlast")]
-    public void LinesSplitsBlocksAndNormalizesContainedLineEndings(string input)
+    [DataRow("first\nline\n\nlast", "first\nline")]
+    [DataRow("first\rline\n\nlast", "first\rline")]
+    public void LinesSplitsBlocksWithoutNormalizingContainedLineEndings(string input, string firstBlock)
     {
-        Assert.AreSequenceEqual([$"first{Environment.NewLine}line", "last"], input.Lines(2));
+        Assert.AreSequenceEqual([firstBlock, "last"], input.Lines(2));
     }
 
     [TestMethod]
-    public void LinesRecognizesUnicodeLineEndings()
+    public void LinesPreservesNonLfLineEndings()
     {
-        Assert.AreSequenceEqual(["first", "second", "third", "fourth"], "first\u0085second\u2028third\u2029fourth".Lines());
+        const string input = "first\rsecond\u0085third\u2028fourth\u2029fifth";
+        Assert.AreSequenceEqual([input], input.Lines());
     }
 
     [TestMethod]
