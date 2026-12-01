@@ -10,11 +10,7 @@ internal readonly record struct SolutionResult(PartResult Part1, PartResult Part
 {
     public readonly bool HasError => this.Part1.IsError || this.Part2.IsError;
 
-    public IEnumerable<PartResult> GetParts()
-    {
-        yield return this.Part1;
-        yield return this.Part2;
-    }
+    public IEnumerable<PartResult> GetParts() => [this.Part1, this.Part2];
 
     public static int ToExitCode(IReadOnlyList<SolutionResult> results) => results.Any(static r => r.HasError) ? -1 : 0;
 }
