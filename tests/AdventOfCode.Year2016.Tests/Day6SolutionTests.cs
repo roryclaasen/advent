@@ -12,9 +12,9 @@ public class Day6SolutionTests : SolverBaseTests<Day6Solution>
 {
     [TestInitialize]
     [MemberNotNull(nameof(Solver))]
-    public override void SetUp()
+    public override void Initialize()
     {
-        base.SetUp();
+        base.Initialize();
 
         this.Solver.CharacterCount = 6;
     }

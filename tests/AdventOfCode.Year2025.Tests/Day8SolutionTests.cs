@@ -10,9 +10,9 @@ using AdventOfCode.Shared.Tests;
 public class Day8SolutionTests : SolverBaseTests<Day8Solution>
 {
     [TestInitialize]
-    public override void SetUp()
+    public override void Initialize()
     {
-        base.SetUp();
+        base.Initialize();
         this.Solver.RequiredPairs = 10;
     }
 

@@ -10,9 +10,9 @@ using AdventOfCode.Shared.Tests;
 public class Day14SolutionTests : SolverBaseTests<Day14Solution>
 {
     [TestInitialize]
-    public override void SetUp()
+    public override void Initialize()
     {
-        base.SetUp();
+        base.Initialize();
 
         this.Solver.TotalSeconds = 1000;
     }

@@ -10,9 +10,9 @@ using AdventOfCode.Shared.Tests;
 public class Day17SolutionTests : SolverBaseTests<Day17Solution>
 {
     [TestInitialize]
-    public override void SetUp()
+    public override void Initialize()
     {
-        base.SetUp();
+        base.Initialize();
         this.Solver.MaxLiters = 25;
     }
 

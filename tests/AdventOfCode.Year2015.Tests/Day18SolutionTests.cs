@@ -10,9 +10,9 @@ using AdventOfCode.Shared.Tests;
 public class Day18SolutionTests : SolverBaseTests<Day18Solution>
 {
     [TestInitialize]
-    public override void SetUp()
+    public override void Initialize()
     {
-        base.SetUp();
+        base.Initialize();
         this.Solver.GridSize = 6;
         this.Solver.Steps = 4;
     }
