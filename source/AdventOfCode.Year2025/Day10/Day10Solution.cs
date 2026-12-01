@@ -11,7 +11,7 @@ using AdventOfCode.Problem;
 using AdventOfCode.Shared;
 
 [Problem(2025, 10, "Factory")]
-public partial class Day10Solution : IProblemSolver
+public sealed partial class Day10Solution : IProblemSolver
 {
     public object? PartOne(string input) => ParseInput(input).Sum(FindMinimumPresses);
 

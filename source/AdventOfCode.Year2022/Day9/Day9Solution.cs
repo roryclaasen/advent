@@ -11,7 +11,7 @@ using AdventOfCode.Problem;
 using AdventOfCode.Shared;
 
 [Problem(2022, 9, "Rope Bridge")]
-public partial class Day9Solution : IProblemSolver
+public sealed partial class Day9Solution : IProblemSolver
 {
     public object? PartOne(string input) => GetTailMovements(2, ParseInput(input));
 

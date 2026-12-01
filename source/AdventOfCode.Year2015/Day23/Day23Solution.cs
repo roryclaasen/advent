@@ -11,7 +11,7 @@ using AdventOfCode.Problem;
 using AdventOfCode.Shared;
 
 [Problem(2015, 23, "Opening the Turing Lock")]
-public partial class Day23Solution : IProblemSolver
+public sealed partial class Day23Solution : IProblemSolver
 {
     public object? PartOne(string input)
     {

@@ -9,7 +9,7 @@ using System.Linq;
 using AdventOfCode.Problem;
 
 [Problem(2025, 2, "Gift Shop")]
-public partial class Day2Solution : IProblemSolver
+public sealed partial class Day2Solution : IProblemSolver
 {
     public object? PartOne(string input) => Implementation(input, CountPart1);
 

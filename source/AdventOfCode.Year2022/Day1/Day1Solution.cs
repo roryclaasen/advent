@@ -9,7 +9,7 @@ using AdventOfCode.Problem;
 using AdventOfCode.Shared;
 
 [Problem(2022, 1, "Calorie Counting")]
-public partial class Day1Solution : IProblemSolver
+public sealed partial class Day1Solution : IProblemSolver
 {
     public object? PartOne(string input)
     {

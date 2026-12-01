@@ -12,7 +12,7 @@ using System.Threading.Tasks;
 using AdventOfCode.Problem;
 
 [Problem(2016, 5, "How About a Nice Game of Chess?")]
-public partial class Day5Solution : IProblemSolver
+public sealed partial class Day5Solution : IProblemSolver
 {
     private const int BatchSize = 65_536;
 

@@ -9,7 +9,7 @@ using AdventOfCode.Problem;
 using AdventOfCode.Shared;
 
 [Problem(2020, 7, "Handy Haversacks")]
-public partial class Day7Solution : IProblemSolver
+public sealed partial class Day7Solution : IProblemSolver
 {
     public object? PartOne(string input)
     {

@@ -10,7 +10,7 @@ using AdventOfCode.Problem;
 using AdventOfCode.Shared;
 
 [Problem(2016, 3, "Squares With Three Sides")]
-public partial class Day3Solution : IProblemSolver
+public sealed partial class Day3Solution : IProblemSolver
 {
     public object? PartOne(string input)
         => ParseInput(input)

@@ -10,7 +10,7 @@ using AdventOfCode.Problem;
 using AdventOfCode.Shared;
 
 [Problem(2019, 4, "Secure Container")]
-public partial class Day4Solution : IProblemSolver
+public sealed partial class Day4Solution : IProblemSolver
 {
     public object? PartOne(string input)
         => ParseInput(input).Count(this.IsValidPassword);

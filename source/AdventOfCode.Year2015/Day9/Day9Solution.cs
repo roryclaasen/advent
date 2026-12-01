@@ -12,7 +12,7 @@ using AdventOfCode.Problem;
 using AdventOfCode.Shared;
 
 [Problem(2015, 9, "All in a Single Night")]
-public partial class Day9Solution : IProblemSolver
+public sealed partial class Day9Solution : IProblemSolver
 {
     public object? PartOne(string input)
     {

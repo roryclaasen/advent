@@ -11,7 +11,7 @@ using AdventOfCode.Problem;
 using AdventOfCode.Shared;
 
 [Problem(2015, 8, "Matchsticks")]
-public partial class Day8Solution : IProblemSolver
+public sealed partial class Day8Solution : IProblemSolver
 {
     public object? PartOne(string input)
         => input.Lines().Sum(static line => line.Length - Decode(line).Length);

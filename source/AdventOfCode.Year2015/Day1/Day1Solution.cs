@@ -6,7 +6,7 @@ namespace AdventOfCode.Year2015;
 using AdventOfCode.Problem;
 
 [Problem(2015, 1, "Not Quite Lisp")]
-public partial class Day1Solution : IProblemSolver
+public sealed partial class Day1Solution : IProblemSolver
 {
     public object? PartOne(string input)
     {

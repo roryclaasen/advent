@@ -11,7 +11,7 @@ using AdventOfCode.Problem;
 using AdventOfCode.Shared;
 
 [Problem(2025, 9, "Movie Theater")]
-public partial class Day9Solution : IProblemSolver
+public sealed partial class Day9Solution : IProblemSolver
 {
     public object? PartOne(string input)
     {

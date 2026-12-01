@@ -12,7 +12,7 @@ using AdventOfCode.Problem;
 using AdventOfCode.Shared;
 
 [Problem(2025, 8, "Playground")]
-public partial class Day8Solution : IProblemSolver
+public sealed partial class Day8Solution : IProblemSolver
 {
     internal int RequiredPairs { get; set; } = 1000;
 

@@ -10,7 +10,7 @@ using System.Text.RegularExpressions;
 using AdventOfCode.Problem;
 
 [Problem(2015, 12, "JSAbacusFramework.io")]
-public partial class Day12Solution : IProblemSolver
+public sealed partial class Day12Solution : IProblemSolver
 {
     public object? PartOne(string input)
     {

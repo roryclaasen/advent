@@ -9,7 +9,7 @@ using AdventOfCode.Problem;
 using AdventOfCode.Shared;
 
 [Problem(2020, 1, "Report Repair")]
-public partial class Day1Solution : IProblemSolver
+public sealed partial class Day1Solution : IProblemSolver
 {
     private static readonly int Target = 2020;
 

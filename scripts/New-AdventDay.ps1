@@ -228,7 +228,7 @@ using AdventOfCode.Problem;
 using AdventOfCode.Shared;
 
 [Problem($Year, $Day, $nameLiteral)]
-public partial class Day${Day}Solution : IProblemSolver
+public sealed partial class Day${Day}Solution : IProblemSolver
 {
     public object? PartOne(string input)
     {

@@ -10,7 +10,7 @@ using AdventOfCode.Shared;
 using CommunityToolkit.HighPerformance;
 
 [Problem(2024, 10, "Hoof It")]
-public partial class Day10Solution : IProblemSolver
+public sealed partial class Day10Solution : IProblemSolver
 {
     public object? PartOne(string input)
     {

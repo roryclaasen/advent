@@ -9,7 +9,7 @@ using AdventOfCode.Problem;
 using AdventOfCode.Shared;
 
 [Problem(2016, 8, "Two-Factor Authentication")]
-public partial class Day8Solution : IProblemSolver
+public sealed partial class Day8Solution : IProblemSolver
 {
     public object? PartOne(string input)
     {

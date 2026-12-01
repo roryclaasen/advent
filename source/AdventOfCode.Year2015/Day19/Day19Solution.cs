@@ -9,7 +9,7 @@ using AdventOfCode.Problem;
 using AdventOfCode.Shared;
 
 [Problem(2015, 19, "Medicine for Rudolph")]
-public partial class Day19Solution : IProblemSolver
+public sealed partial class Day19Solution : IProblemSolver
 {
     public object? PartOne(string input)
     {

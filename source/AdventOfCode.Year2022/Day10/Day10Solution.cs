@@ -10,7 +10,7 @@ using AdventOfCode.Problem;
 using AdventOfCode.Shared;
 
 [Problem(2022, 10, "Cathode-Ray Tube")]
-public partial class Day10Solution : IProblemSolver
+public sealed partial class Day10Solution : IProblemSolver
 {
     public object? PartOne(string input)
     {

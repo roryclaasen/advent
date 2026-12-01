@@ -8,7 +8,7 @@ using AdventOfCode.Problem;
 using AdventOfCode.Shared;
 
 [Problem(2015, 5, "Doesn't He Have Intern-Elves For This?")]
-public partial class Day5Solution : IProblemSolver
+public sealed partial class Day5Solution : IProblemSolver
 {
     private const string Vowels = "aeiou";
 

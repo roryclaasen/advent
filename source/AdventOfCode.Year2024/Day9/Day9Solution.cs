@@ -8,7 +8,7 @@ using System.Linq;
 using AdventOfCode.Problem;
 
 [Problem(2024, 9, "Disk Fragmenter")]
-public partial class Day9Solution : IProblemSolver
+public sealed partial class Day9Solution : IProblemSolver
 {
     public object? PartOne(string input)
     {

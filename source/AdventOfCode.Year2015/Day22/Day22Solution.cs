@@ -10,7 +10,7 @@ using AdventOfCode.Problem;
 using AdventOfCode.Shared;
 
 [Problem(2015, 22, "Wizard Simulator 20XX")]
-public partial class Day22Solution : IProblemSolver
+public sealed partial class Day22Solution : IProblemSolver
 {
     private enum Spell
     {

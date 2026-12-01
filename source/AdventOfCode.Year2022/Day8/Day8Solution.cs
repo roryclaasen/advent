@@ -10,7 +10,7 @@ using AdventOfCode.Problem;
 using AdventOfCode.Shared;
 
 [Problem(2022, 8, "Treetop Tree House")]
-public partial class Day8Solution : IProblemSolver
+public sealed partial class Day8Solution : IProblemSolver
 {
     public object? PartOne(string input)
     {

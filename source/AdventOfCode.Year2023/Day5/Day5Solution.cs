@@ -11,7 +11,7 @@ using AdventOfCode.Problem;
 using AdventOfCode.Shared;
 
 [Problem(2023, 5, "If You Give A Seed A Fertilizer")]
-public partial class Day5Solution : IProblemSolver
+public sealed partial class Day5Solution : IProblemSolver
 {
     public object? PartOne(string input)
     {

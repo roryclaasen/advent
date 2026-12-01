@@ -9,7 +9,7 @@ using AdventOfCode.Problem;
 using AdventOfCode.Shared;
 
 [Problem(2024, 11, "Plutonian Pebbles")]
-public partial class Day11Solution : IProblemSolver
+public sealed partial class Day11Solution : IProblemSolver
 {
     private readonly Dictionary<(long, int), long> stoneCache = [];
 

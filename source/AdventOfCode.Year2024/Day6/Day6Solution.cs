@@ -13,7 +13,7 @@ using AdventOfCode.Shared;
 using CommunityToolkit.HighPerformance;
 
 [Problem(2024, 6, "Guard Gallivant")]
-public partial class Day6Solution : IProblemSolver
+public sealed partial class Day6Solution : IProblemSolver
 {
     public object? PartOne(string input)
     {

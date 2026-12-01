@@ -10,7 +10,7 @@ using AdventOfCode.Problem;
 using AdventOfCode.Shared;
 
 [Problem(2015, 14, "Reindeer Olympics")]
-public partial class Day14Solution : IProblemSolver
+public sealed partial class Day14Solution : IProblemSolver
 {
     public int TotalSeconds { get; set; } = 2503;
 

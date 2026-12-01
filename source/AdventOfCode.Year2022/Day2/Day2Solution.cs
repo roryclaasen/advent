@@ -10,7 +10,7 @@ using AdventOfCode.Problem;
 using AdventOfCode.Shared;
 
 [Problem(2022, 2, "Rock Paper Scissors")]
-public partial class Day2Solution : IProblemSolver
+public sealed partial class Day2Solution : IProblemSolver
 {
     private enum RPSMove : int
     {

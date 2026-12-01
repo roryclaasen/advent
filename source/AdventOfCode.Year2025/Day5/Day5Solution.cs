@@ -12,7 +12,7 @@ using AdventOfCode.Problem;
 using AdventOfCode.Shared;
 
 [Problem(2025, 5, "Cafeteria")]
-public partial class Day5Solution : IProblemSolver
+public sealed partial class Day5Solution : IProblemSolver
 {
     [GeneratedRegex(@"^(\d+)-(\d+)$")]
     private static partial Regex RangeRegex { get; }

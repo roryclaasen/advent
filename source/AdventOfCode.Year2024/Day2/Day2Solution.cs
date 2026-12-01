@@ -10,7 +10,7 @@ using AdventOfCode.Problem;
 using AdventOfCode.Shared;
 
 [Problem(2024, 2, "Red-Nosed Reports")]
-public partial class Day2Solution : IProblemSolver
+public sealed partial class Day2Solution : IProblemSolver
 {
     public object? PartOne(string input)
         => ParseInput(input).Count(AreLevelsSafe);

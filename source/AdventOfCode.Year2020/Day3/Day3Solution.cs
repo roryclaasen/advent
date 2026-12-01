@@ -8,7 +8,7 @@ using AdventOfCode.Problem;
 using AdventOfCode.Shared;
 
 [Problem(2020, 3, "Toboggan Trajectory")]
-public partial class Day3Solution : IProblemSolver
+public sealed partial class Day3Solution : IProblemSolver
 {
     public object? PartOne(string input) => Navigate([.. input.Lines()], 3, 1);
 

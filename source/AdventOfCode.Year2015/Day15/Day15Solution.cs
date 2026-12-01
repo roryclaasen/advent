@@ -10,7 +10,7 @@ using AdventOfCode.Problem;
 using AdventOfCode.Shared;
 
 [Problem(2015, 15, "Science for Hungry People")]
-public partial class Day15Solution : IProblemSolver
+public sealed partial class Day15Solution : IProblemSolver
 {
     private const int MaxTeaspoons = 100;
 

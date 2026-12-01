@@ -53,7 +53,7 @@ public class ProblemGenerator : IIncrementalGenerator
             namespace {{model.Namespace}}
             {
                 [global::System.Diagnostics.DebuggerDisplay("{ToString(),nq}")]
-                public partial class {{model.ClassName}} : global::{{typeof(IProblemDetails).FullName}}
+                public sealed partial class {{model.ClassName}} : global::{{typeof(IProblemDetails).FullName}}
                 {
                     {{GeneratorConstants.CompilerAttributes}}
                     public int Year => {{model.Year}};

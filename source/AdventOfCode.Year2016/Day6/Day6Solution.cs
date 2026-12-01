@@ -9,7 +9,7 @@ using AdventOfCode.Problem;
 using AdventOfCode.Shared;
 
 [Problem(2016, 6, "Signals and Noise")]
-public partial class Day6Solution : IProblemSolver
+public sealed partial class Day6Solution : IProblemSolver
 {
     public int CharacterCount { get; set; } = 8;
 

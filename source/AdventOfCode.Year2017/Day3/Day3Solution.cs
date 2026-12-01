@@ -7,7 +7,7 @@ using System;
 using AdventOfCode.Problem;
 
 [Problem(2017, 3, "Spiral Memory")]
-public partial class Day3Solution : IProblemSolver
+public sealed partial class Day3Solution : IProblemSolver
 {
     public object? PartOne(string input)
     {

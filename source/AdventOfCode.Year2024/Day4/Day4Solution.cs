@@ -11,7 +11,7 @@ using AdventOfCode.Shared;
 using CommunityToolkit.HighPerformance;
 
 [Problem(2024, 4, "Ceres Search")]
-public partial class Day4Solution : IProblemSolver
+public sealed partial class Day4Solution : IProblemSolver
 {
     public object? PartOne(string input)
     {

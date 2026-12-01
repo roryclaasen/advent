@@ -8,7 +8,7 @@ using AdventOfCode.Problem;
 using AdventOfCode.Shared;
 
 [Problem(2019, 1, "The Tyranny of the Rocket Equation")]
-public partial class Day1Solution : IProblemSolver
+public sealed partial class Day1Solution : IProblemSolver
 {
     public object? PartOne(string input)
         => input.Lines().Select(int.Parse).Sum(Fuel);

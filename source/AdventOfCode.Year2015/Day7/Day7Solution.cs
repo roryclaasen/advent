@@ -13,7 +13,7 @@ using AdventOfCode.Problem;
 using AdventOfCode.Shared;
 
 [Problem(2015, 7, "Some Assembly Required")]
-public partial class Day7Solution : IProblemSolver
+public sealed partial class Day7Solution : IProblemSolver
 {
     private enum Operation
     {

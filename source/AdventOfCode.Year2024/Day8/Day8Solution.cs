@@ -11,7 +11,7 @@ using AdventOfCode.Problem;
 using AdventOfCode.Shared;
 
 [Problem(2024, 8, "Resonant Collinearity")]
-public partial class Day8Solution : IProblemSolver
+public sealed partial class Day8Solution : IProblemSolver
 {
     public object? PartOne(string input)
     {

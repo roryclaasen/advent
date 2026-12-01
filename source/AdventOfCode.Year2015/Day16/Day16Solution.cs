@@ -12,7 +12,7 @@ using AdventOfCode.Shared;
 
 [Problem(2015, 16, "Aunt Sue")]
 [SuppressMessage("StyleCop.CSharp.LayoutRules", "SA1503:Braces should not be omitted", Justification = "Code is hard to read with braces as it's too long. And I'm too lazy to pretty it up")]
-public partial class Day16Solution : IProblemSolver
+public sealed partial class Day16Solution : IProblemSolver
 {
     public object? PartOne(string input)
     {

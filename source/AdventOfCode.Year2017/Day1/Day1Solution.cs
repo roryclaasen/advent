@@ -6,7 +6,7 @@ namespace AdventOfCode.Year2017;
 using AdventOfCode.Problem;
 
 [Problem(2017, 1, "Inverse Captcha")]
-public partial class Day1Solution : IProblemSolver
+public sealed partial class Day1Solution : IProblemSolver
 {
     public object? PartOne(string input)
     {

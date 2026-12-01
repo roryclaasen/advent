@@ -11,7 +11,7 @@ using AdventOfCode.Shared;
 using LinkDotNet.StringBuilder;
 
 [Problem(2025, 6, "Trash Compactor")]
-public partial class Day6Solution : IProblemSolver
+public sealed partial class Day6Solution : IProblemSolver
 {
     public object? PartOne(string input)
     {

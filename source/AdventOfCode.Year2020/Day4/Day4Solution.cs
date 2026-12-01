@@ -11,7 +11,7 @@ using AdventOfCode.Problem;
 using AdventOfCode.Shared;
 
 [Problem(2020, 4, "Passport Processing")]
-public partial class Day4Solution : IProblemSolver
+public sealed partial class Day4Solution : IProblemSolver
 {
     private static readonly string[] ValidEyeColors = ["amb", "blu", "brn", "gry", "grn", "hzl", "oth"];
 

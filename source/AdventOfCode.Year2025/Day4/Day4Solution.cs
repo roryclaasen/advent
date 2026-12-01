@@ -10,7 +10,7 @@ using AdventOfCode.Shared;
 using CommunityToolkit.HighPerformance;
 
 [Problem(2025, 4, "Printing Department")]
-public partial class Day4Solution : IProblemSolver
+public sealed partial class Day4Solution : IProblemSolver
 {
     public object? PartOne(string input) => PickUpRollsOfPaper(ParseInput(input));
 

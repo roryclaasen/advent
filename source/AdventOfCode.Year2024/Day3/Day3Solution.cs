@@ -9,7 +9,7 @@ using System.Text.RegularExpressions;
 using AdventOfCode.Problem;
 
 [Problem(2024, 3, "Mull It Over")]
-public partial class Day3Solution : IProblemSolver
+public sealed partial class Day3Solution : IProblemSolver
 {
     public object? PartOne(string input)
         => SequenceRegex()

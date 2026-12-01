@@ -8,7 +8,7 @@ using System.Linq;
 using AdventOfCode.Problem;
 
 [Problem(2022, 6, "Tuning Trouble")]
-public partial class Day6Solution : IProblemSolver
+public sealed partial class Day6Solution : IProblemSolver
 {
     public object? PartOne(string input) => FindMarker(input, 4);
 

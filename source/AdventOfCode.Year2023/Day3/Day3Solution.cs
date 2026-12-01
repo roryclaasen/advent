@@ -12,7 +12,7 @@ using AdventOfCode.Problem;
 using AdventOfCode.Shared;
 
 [Problem(2023, 3, "Gear Ratios")]
-public partial class Day3Solution : IProblemSolver
+public sealed partial class Day3Solution : IProblemSolver
 {
     public object? PartOne(string input)
     {

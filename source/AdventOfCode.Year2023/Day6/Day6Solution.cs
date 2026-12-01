@@ -10,7 +10,7 @@ using AdventOfCode.Problem;
 using AdventOfCode.Shared;
 
 [Problem(2023, 6, "Wait For It")]
-public partial class Day6Solution : IProblemSolver
+public sealed partial class Day6Solution : IProblemSolver
 {
     public object? PartOne(string input)
     {

@@ -10,7 +10,7 @@ using AdventOfCode.Problem;
 using AdventOfCode.Shared;
 
 [Problem(2015, 13, "Knights of the Dinner Table")]
-public partial class Day13Solution : IProblemSolver
+public sealed partial class Day13Solution : IProblemSolver
 {
     public object? PartOne(string input)
         => GetOptimalHappiness([.. ParseInput(input)]);

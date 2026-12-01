@@ -8,7 +8,7 @@ using System.Collections.Generic;
 using AdventOfCode.Problem;
 
 [Problem(2016, 1, "No Time for a Taxicab")]
-public partial class Day1Solution : IProblemSolver
+public sealed partial class Day1Solution : IProblemSolver
 {
     public object? PartOne(string input)
     {

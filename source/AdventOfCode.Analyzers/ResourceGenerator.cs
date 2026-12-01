@@ -29,7 +29,7 @@ public class ResourceGenerator : IIncrementalGenerator
                 $$"""
                 namespace {{model.Namespace}}
                 {
-                    public partial class {{model.ClassName}} : global::{{model.Interface}}
+                    public sealed partial class {{model.ClassName}} : global::{{model.Interface}}
                     {
                         {{GeneratorConstants.CompilerAttributes}}
                         public string {{model.FileName}} => {{SymbolDisplay.FormatLiteral(model.Contents ?? string.Empty, quote: true)}};

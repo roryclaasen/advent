@@ -11,7 +11,7 @@ using AdventOfCode.Problem;
 using AdventOfCode.Shared;
 
 [Problem(2022, 7, "No Space Left On Device")]
-public partial class Day7Solution : IProblemSolver
+public sealed partial class Day7Solution : IProblemSolver
 {
     public object? PartOne(string input)
     {

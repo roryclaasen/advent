@@ -8,7 +8,7 @@ using AdventOfCode.Problem;
 using AdventOfCode.Shared;
 
 [Problem(2015, 20, "Infinite Elves and Infinite Houses")]
-public partial class Day20Solution : IProblemSolver
+public sealed partial class Day20Solution : IProblemSolver
 {
     public object? PartOne(string input)
     {

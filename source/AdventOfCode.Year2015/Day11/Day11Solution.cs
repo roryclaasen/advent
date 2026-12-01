@@ -6,7 +6,7 @@ namespace AdventOfCode.Year2015;
 using AdventOfCode.Problem;
 
 [Problem(2015, 11, "Corporate Policy")]
-public partial class Day11Solution : IProblemSolver
+public sealed partial class Day11Solution : IProblemSolver
 {
     public object? PartOne(string input) => FindNextPassword(input);
 

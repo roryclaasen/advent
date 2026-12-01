@@ -11,7 +11,7 @@ using AdventOfCode.Problem;
 using AdventOfCode.Shared;
 
 [Problem(2023, 2, "Cube Conundrum")]
-public partial class Day2Solution : IProblemSolver
+public sealed partial class Day2Solution : IProblemSolver
 {
     public object? PartOne(string input)
     {

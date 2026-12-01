@@ -8,7 +8,7 @@ using AdventOfCode.Problem;
 using AdventOfCode.Shared;
 
 [Problem(2016, 9, "Explosives in Cyberspace")]
-public partial class Day9Solution : IProblemSolver
+public sealed partial class Day9Solution : IProblemSolver
 {
     public object? PartOne(string input) => ExpandLength(input, 0, input.Length, false);
 

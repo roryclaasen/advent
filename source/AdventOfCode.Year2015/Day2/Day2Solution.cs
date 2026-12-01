@@ -9,7 +9,7 @@ using AdventOfCode.Problem;
 using AdventOfCode.Shared;
 
 [Problem(2015, 2, "I Was Told There Would Be No Math")]
-public partial class Day2Solution : IProblemSolver
+public sealed partial class Day2Solution : IProblemSolver
 {
     public object? PartOne(string input)
     {

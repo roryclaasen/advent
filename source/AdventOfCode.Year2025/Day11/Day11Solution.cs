@@ -9,7 +9,7 @@ using AdventOfCode.Problem;
 using AdventOfCode.Shared;
 
 [Problem(2025, 11, "Reactor")]
-public partial class Day11Solution : IProblemSolver
+public sealed partial class Day11Solution : IProblemSolver
 {
     private static readonly string[] RequiredNodes = ["dac", "fft"];
 

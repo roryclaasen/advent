@@ -7,7 +7,7 @@ using System;
 using AdventOfCode.Problem;
 
 [Problem(2025, 3, "Lobby")]
-public partial class Day3Solution : IProblemSolver
+public sealed partial class Day3Solution : IProblemSolver
 {
     public object? PartOne(string input) => GetJoltage(input, 2);
 

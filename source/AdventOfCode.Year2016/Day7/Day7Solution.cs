@@ -10,7 +10,7 @@ using AdventOfCode.Problem;
 using AdventOfCode.Shared;
 
 [Problem(2016, 7, "Internet Protocol Version 7")]
-public partial class Day7Solution : IProblemSolver
+public sealed partial class Day7Solution : IProblemSolver
 {
     public object? PartOne(string input) => ParseInput(input).Count(static ipv7 => ipv7.SupportsTLS());
 

@@ -10,7 +10,7 @@ using System.Text;
 using AdventOfCode.Problem;
 
 [Problem(2015, 4, "The Ideal Stocking Stuffer")]
-public partial class Day4Solution : IProblemSolver
+public sealed partial class Day4Solution : IProblemSolver
 {
     [SuppressMessage("Security", "CA5351:Do Not Use Broken Cryptographic Algorithms", Justification = "MD5 is required by the puzzle and is not used for security.")]
     public object? PartOne(string input)

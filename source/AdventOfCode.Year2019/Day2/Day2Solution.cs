@@ -9,7 +9,7 @@ using System.Linq;
 using AdventOfCode.Problem;
 
 [Problem(2019, 2, "1202 Program Alarm")]
-public partial class Day2Solution : IProblemSolver
+public sealed partial class Day2Solution : IProblemSolver
 {
     public object? PartOne(string input)
     {
