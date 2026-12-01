@@ -3,6 +3,7 @@
 
 namespace AdventOfCode.Year2022.Tests;
 
+using AdventOfCode.Shared;
 using AdventOfCode.Shared.Tests;
 
 [TestClass]
@@ -20,7 +21,7 @@ move 2 from 2 to 1
 move 1 from 1 to 2", "CMZ")]
     public void SolvePart1(string input, string answer)
     {
-        var solvedAnswer = this.Solver.PartOne(input)?.ToString();
+        var solvedAnswer = this.Solver.PartOne(input.NormalizeUnixLineEndings())?.ToString();
         Assert.AreEqual(answer, solvedAnswer);
     }
 
@@ -36,7 +37,7 @@ move 2 from 2 to 1
 move 1 from 1 to 2", "MCD")]
     public void SolvePart2(string input, string answer)
     {
-        var solvedAnswer = this.Solver.PartTwo(input)?.ToString();
+        var solvedAnswer = this.Solver.PartTwo(input.NormalizeUnixLineEndings())?.ToString();
         Assert.AreEqual(answer, solvedAnswer);
     }
 }

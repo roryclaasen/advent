@@ -14,12 +14,10 @@ public partial class Day3Solution : IProblemSolver
 {
     public object? PartOne(string input)
         => ParseInput(input)
-            .Select(rucksack => rucksack.Compartment1
+            .Sum(rucksack => rucksack.Compartment1
             .Distinct()
             .Where(letter => rucksack.Compartment2.Contains(letter))
-            .Select(Priority)
-            .Sum())
-        .Sum();
+            .Sum(Priority));
 
     public object? PartTwo(string input)
     {
@@ -29,8 +27,7 @@ public partial class Day3Solution : IProblemSolver
         {
             score += Priority(elves[i].Everything
                 .Distinct()
-                .Where(letter => elves[i + 1].Everything.Contains(letter) && elves[i + 2].Everything.Contains(letter))
-                .Single());
+                .Single(letter => elves[i + 1].Everything.Contains(letter) && elves[i + 2].Everything.Contains(letter)));
         }
 
         return score;

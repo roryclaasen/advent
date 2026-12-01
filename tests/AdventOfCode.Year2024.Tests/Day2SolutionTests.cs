@@ -3,6 +3,7 @@
 
 namespace AdventOfCode.Year2024.Tests;
 
+using AdventOfCode.Shared;
 using AdventOfCode.Shared.Tests;
 
 [TestClass]
@@ -17,7 +18,7 @@ public class Day2SolutionTests : SolverBaseTests<Day2Solution>
     [DataRow("1 3 6 7 9", "1")]
     public void SolvePart1(string input, string answer)
     {
-        var solvedAnswer = this.Solver.PartOne(input)?.ToString();
+        var solvedAnswer = this.Solver.PartOne(input.NormalizeUnixLineEndings())?.ToString();
         Assert.AreEqual(answer, solvedAnswer);
     }
 
@@ -30,7 +31,7 @@ public class Day2SolutionTests : SolverBaseTests<Day2Solution>
     [DataRow("1 3 6 7 9", "1")]
     public void SolvePart2(string input, string answer)
     {
-        var solvedAnswer = this.Solver.PartTwo(input)?.ToString();
+        var solvedAnswer = this.Solver.PartTwo(input.NormalizeUnixLineEndings())?.ToString();
         Assert.AreEqual(answer, solvedAnswer);
     }
 }

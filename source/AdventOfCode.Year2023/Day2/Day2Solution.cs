@@ -25,7 +25,7 @@ public partial class Day2Solution : IProblemSolver
     public object? PartTwo(string input)
     {
         static int MinCubes(Game game, Func<GameReveal, int> selector)
-            => Math.Max(1, game.Reveals.Select(selector).Max());
+            => Math.Max(1, game.Reveals.Max(selector));
 
         var games = ParseInput(input)
             .Select(static g => MinCubes(g, static r => r.Red) * MinCubes(g, static r => r.Blue) * MinCubes(g, static r => r.Green));

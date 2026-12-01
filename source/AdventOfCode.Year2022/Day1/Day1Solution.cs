@@ -32,7 +32,7 @@ public partial class Day1Solution : IProblemSolver
     {
         foreach (var section in input.Lines(2))
         {
-            yield return new Elf(section.Lines().Select(int.Parse).Sum());
+            yield return new Elf(section.Lines().Sum(int.Parse));
         }
     }
 

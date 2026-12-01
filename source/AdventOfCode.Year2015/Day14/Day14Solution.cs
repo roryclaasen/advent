@@ -15,9 +15,7 @@ public partial class Day14Solution : IProblemSolver
     public int TotalSeconds { get; set; } = 2503;
 
     public object? PartOne(string input)
-        => Parse(input)
-            .Select(r => DistanceTraveled(r, this.TotalSeconds))
-            .Max();
+        => Parse(input).Max(r => DistanceTraveled(r, this.TotalSeconds));
 
     public object? PartTwo(string input)
     {

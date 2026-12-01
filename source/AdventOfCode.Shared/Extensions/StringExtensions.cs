@@ -6,10 +6,14 @@ namespace AdventOfCode.Shared;
 using System;
 using System.Collections.Generic;
 using System.Linq;
+using System.Text;
 using System.Text.RegularExpressions;
 
 public static partial class StringExtensions
 {
+    private const string UnixLineEnding = "\n";
+    private const char UnixLineEndingChar = '\n';
+
     [GeneratedRegex(@"^\s*\|")]
     private static partial Regex MarginRegex { get; }
 
@@ -84,11 +88,22 @@ public static partial class StringExtensions
 
         if (count == 1)
         {
-            return str.Split('\n', options);
+            return str.Split(UnixLineEndingChar, options);
         }
 
-        return str.Split(new string('\n', count), options);
+        return str.Split(new string(UnixLineEndingChar, count), options);
     }
+
+    /// <summary>
+    /// Replaces all line endings in the string with Unix line endings.
+    /// </summary>
+    /// <remarks>Throws <see cref="ArgumentNullException"/> if <paramref name="str"/> is <see langword="null"/>.</remarks>
+    /// <param name="str">The string whose line endings to normalize.</param>
+    /// <returns>The string with all line endings replaced by Unix line endings.</returns>
+    public static string NormalizeUnixLineEndings(this string str)
+    {
+        ArgumentNullException.ThrowIfNull(str, nameof(str));
+        return str.ReplaceLineEndings(UnixLineEnding);
     }
 
     /// <summary>

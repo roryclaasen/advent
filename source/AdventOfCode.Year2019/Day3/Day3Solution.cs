@@ -21,8 +21,7 @@ public partial class Day3Solution : IProblemSolver
         var wire2Path = GetPath(wires[1]);
         return wire1Path
             .Intersect(wire2Path, new Vector3ComparerAsVector2())
-            .Select(static s => Math.Abs(s.X) + Math.Abs(s.Y))
-            .Min();
+            .Min(static s => Math.Abs(s.X) + Math.Abs(s.Y));
     }
 
     public object? PartTwo(string input)
@@ -33,8 +32,7 @@ public partial class Day3Solution : IProblemSolver
         var wire2Steps = GetFirstSteps(wires[1]);
         return wire1Steps.Keys
             .Intersect(wire2Steps.Keys)
-            .Select(point => wire1Steps[point] + wire2Steps[point])
-            .Min();
+            .Min(point => wire1Steps[point] + wire2Steps[point]);
     }
 
     private static Dictionary<Vector2, float> GetFirstSteps(IEnumerable<Instruction> instructions)

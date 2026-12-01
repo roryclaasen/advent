@@ -88,8 +88,7 @@ public partial class Day4Solution : IProblemSolver
     {
         foreach (var passportInput in input.Lines(2))
         {
-            var parts = passportInput
-                .Replace(Environment.NewLine, " ")
+            var parts = string.Join(' ', passportInput.Lines())
                 .Split(' ', StringSplitOptions.RemoveEmptyEntries)
                 .Select(static s => s.Split(':'))
                 .ToDictionary(static s => s[0], static s => s[1]);

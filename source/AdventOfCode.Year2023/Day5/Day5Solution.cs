@@ -41,7 +41,7 @@ public partial class Day5Solution : IProblemSolver
             return source;
         }
 
-        return parsedInput.Seeds.Select(GetLocation).Min();
+        return parsedInput.Seeds.Min(GetLocation);
     }
 
     public object? PartTwo(string input)

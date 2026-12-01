@@ -25,7 +25,7 @@ public partial class Day5Solution : IProblemSolver
             }
         }
 
-        return string.Join(string.Empty, stacks.Select(static s => s.First().ToString()));
+        return string.Concat(stacks.Select(static s => s.First().ToString()));
     }
 
     public object? PartTwo(string input)
@@ -46,7 +46,7 @@ public partial class Day5Solution : IProblemSolver
             }
         }
 
-        return string.Join(string.Empty, stacks.Select(static s => s.First().ToString()));
+        return string.Concat(stacks.Select(static s => s.First().ToString()));
     }
 
     private static IputData ParseInput(string input)

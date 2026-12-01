@@ -3,7 +3,6 @@
 
 namespace AdventOfCode.Year2020;
 
-using System;
 using System.Linq;
 using AdventOfCode.Problem;
 using AdventOfCode.Shared;
@@ -13,7 +12,7 @@ public partial class Day6Solution : IProblemSolver
 {
     public object? PartOne(string input)
     {
-        var groups = input.Lines(2).Select(static x => x.Replace(Environment.NewLine, string.Empty));
+        var groups = input.Lines(2).Select(static x => string.Concat(x.Lines()));
         var answers = groups.Select(static x => x.Distinct().Count());
         return answers.Sum();
     }
@@ -21,7 +20,7 @@ public partial class Day6Solution : IProblemSolver
     public object? PartTwo(string input)
     {
         var groups = input.Lines(2).Select(x => x.Lines());
-        var answers = groups.Select(x => x.SelectMany(y => y).GroupBy(y => y).Where(y => y.Count() == x.Length).Count());
+        var answers = groups.Select(x => x.SelectMany(y => y).GroupBy(y => y).Count(y => y.Count() == x.Length));
         return answers.Sum();
     }
 }

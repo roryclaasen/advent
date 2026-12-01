@@ -3,6 +3,7 @@
 
 namespace AdventOfCode.Year2023.Tests;
 
+using AdventOfCode.Shared;
 using AdventOfCode.Shared.Tests;
 
 [TestClass]
@@ -21,7 +22,7 @@ Game 5: 6 red, 1 blue, 3 green; 2 blue, 1 red, 2 green", "8")]
     [DataRow("Game 5: 6 red, 1 blue, 3 green; 2 blue, 1 red, 2 green", "5")]
     public void SolvePart1(string input, string answer)
     {
-        var solvedAnswer = this.Solver.PartOne(input)?.ToString();
+        var solvedAnswer = this.Solver.PartOne(input.NormalizeUnixLineEndings())?.ToString();
         Assert.AreEqual(answer, solvedAnswer);
     }
 
@@ -38,7 +39,7 @@ Game 5: 6 red, 1 blue, 3 green; 2 blue, 1 red, 2 green", "2286")]
     [DataRow("Game 5: 6 red, 1 blue, 3 green; 2 blue, 1 red, 2 green", "36")]
     public void SolvePart2(string input, string answer)
     {
-        var solvedAnswer = this.Solver.PartTwo(input)?.ToString();
+        var solvedAnswer = this.Solver.PartTwo(input.NormalizeUnixLineEndings())?.ToString();
         Assert.AreEqual(answer, solvedAnswer);
     }
 }

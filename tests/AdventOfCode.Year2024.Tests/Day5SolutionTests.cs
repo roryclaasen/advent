@@ -3,6 +3,7 @@
 
 namespace AdventOfCode.Year2024.Tests;
 
+using AdventOfCode.Shared;
 using AdventOfCode.Shared.Tests;
 
 [TestClass]
@@ -18,9 +19,9 @@ public class Day5SolutionTests : SolverBaseTests<Day5Solution>
 
 1,2";
 
-        Assert.AreEqual("2", this.Solver.PartOne(firstInput)?.ToString());
-        Assert.AreEqual("0", this.Solver.PartOne(secondInput)?.ToString());
-        Assert.AreEqual("1", this.Solver.PartTwo(secondInput)?.ToString());
+        Assert.AreEqual("2", this.Solver.PartOne(firstInput.NormalizeUnixLineEndings())?.ToString());
+        Assert.AreEqual("0", this.Solver.PartOne(secondInput.NormalizeUnixLineEndings())?.ToString());
+        Assert.AreEqual("1", this.Solver.PartTwo(secondInput.NormalizeUnixLineEndings())?.ToString());
     }
 
     [TestMethod]
@@ -54,7 +55,7 @@ public class Day5SolutionTests : SolverBaseTests<Day5Solution>
 97,13,75,29,47", "143")]
     public void SolvePart1(string input, string answer)
     {
-        var solvedAnswer = this.Solver.PartOne(input)?.ToString();
+        var solvedAnswer = this.Solver.PartOne(input.NormalizeUnixLineEndings())?.ToString();
         Assert.AreEqual(answer, solvedAnswer);
     }
 
@@ -89,7 +90,7 @@ public class Day5SolutionTests : SolverBaseTests<Day5Solution>
 97,13,75,29,47", "123")]
     public void SolvePart2(string input, string answer)
     {
-        var solvedAnswer = this.Solver.PartTwo(input)?.ToString();
+        var solvedAnswer = this.Solver.PartTwo(input.NormalizeUnixLineEndings())?.ToString();
         Assert.AreEqual(answer, solvedAnswer);
     }
 }

@@ -3,6 +3,7 @@
 
 namespace AdventOfCode.Year2023.Tests;
 
+using AdventOfCode.Shared;
 using AdventOfCode.Shared.Tests;
 
 [TestClass]
@@ -25,7 +26,7 @@ BBB = (AAA, ZZZ)
 ZZZ = (ZZZ, ZZZ)", "6")]
     public void SolvePart1(string input, string answer)
     {
-        var solvedAnswer = this.Solver.PartOne(input)?.ToString();
+        var solvedAnswer = this.Solver.PartOne(input.NormalizeUnixLineEndings())?.ToString();
         Assert.AreEqual(answer, solvedAnswer);
     }
 
@@ -42,7 +43,7 @@ ZZZ = (ZZZ, ZZZ)", "6")]
 XXX = (XXX, XXX)", "6")]
     public void SolvePart2(string input, string answer)
     {
-        var solvedAnswer = this.Solver.PartTwo(input)?.ToString();
+        var solvedAnswer = this.Solver.PartTwo(input.NormalizeUnixLineEndings())?.ToString();
         Assert.AreEqual(answer, solvedAnswer);
     }
 }

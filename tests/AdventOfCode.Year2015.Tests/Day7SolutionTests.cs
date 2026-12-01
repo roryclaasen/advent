@@ -5,6 +5,7 @@ namespace AdventOfCode.Year2015.Tests;
 
 using System.Collections.Generic;
 using System.Linq;
+using AdventOfCode.Shared;
 using AdventOfCode.Shared.Tests;
 
 [TestClass]
@@ -20,7 +21,7 @@ x OR y -> e
 x LSHIFT 2 -> f
 y RSHIFT 2 -> g
 NOT x -> h
-NOT y -> i");
+NOT y -> i".NormalizeUnixLineEndings());
 
         var expected = new Dictionary<string, ushort>
         {
@@ -41,7 +42,7 @@ NOT y -> i");
     public void PartTwoPreservesInstructionsForTheSecondRun()
     {
         var solvedAnswer = this.Solver.PartTwo(@"1 -> b
-b LSHIFT 1 -> a")?.ToString();
+b LSHIFT 1 -> a".NormalizeUnixLineEndings())?.ToString();
 
         Assert.AreEqual("4", solvedAnswer);
     }

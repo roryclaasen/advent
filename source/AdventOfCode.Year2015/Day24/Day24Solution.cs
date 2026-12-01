@@ -31,9 +31,7 @@ public partial class Day24Solution : IProblemSolver
 
         for (var i = 0; i < packages.Length; i++)
         {
-            var best = PickPackages(packages, i, 0, targetWeight)
-                .Select(static l => (long?)l.Product())
-                .Min();
+            var best = PickPackages(packages, i, 0, targetWeight).Min(static l => (long?)l.Product());
             if (best.HasValue)
             {
                 return best.Value;

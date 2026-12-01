@@ -269,6 +269,7 @@ function New-DayTests {
 
 namespace AdventOfCode.Year$Year.Tests;
 
+using AdventOfCode.Shared;
 using AdventOfCode.Shared.Tests;
 
 [TestClass]
@@ -278,7 +279,7 @@ public class Day${Day}SolutionTests : SolverBaseTests<Day${Day}Solution>
     [DataRow("", "")]
     public void SolvePart1(string input, string answer)
     {
-        var solvedAnswer = this.Solver.PartOne(input)?.ToString();
+        var solvedAnswer = this.Solver.PartOne(input.NormalizeUnixLineEndings())?.ToString();
         Assert.AreEqual(answer, solvedAnswer);
     }
 
@@ -286,7 +287,7 @@ public class Day${Day}SolutionTests : SolverBaseTests<Day${Day}Solution>
     [DataRow("", "")]
     public void SolvePart2(string input, string answer)
     {
-        var solvedAnswer = this.Solver.PartTwo(input)?.ToString();
+        var solvedAnswer = this.Solver.PartTwo(input.NormalizeUnixLineEndings())?.ToString();
         Assert.AreEqual(answer, solvedAnswer);
     }
 }
