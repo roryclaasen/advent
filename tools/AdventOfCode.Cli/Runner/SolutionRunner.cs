@@ -10,6 +10,7 @@ using System.Linq;
 using System.Threading;
 using AdventOfCode.Problem;
 using AdventOfCode.Problem.Extensions;
+using AdventOfCode.Shared;
 
 internal sealed class SolutionRunner(SolutionResultRenderer renderer)
 {
@@ -57,7 +58,7 @@ internal sealed class SolutionRunner(SolutionResultRenderer renderer)
         try
         {
             ArgumentNullException.ThrowIfNullOrWhiteSpace(input);
-            actual = part.Invoke(input)?.ToString();
+            actual = part.Invoke(input)?.ToString()?.NormalizeUnixLineEndings();
         }
         catch (Exception e)
         {
