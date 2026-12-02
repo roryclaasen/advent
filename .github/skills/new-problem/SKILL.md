@@ -33,6 +33,9 @@ pwsh -NoProfile -ExecutionPolicy Bypass -File ./scripts/New-AdventDay.ps1 -Year 
 - The script is idempotent: every action reports `[new]`, `[skip]`, or
   `[info]`. Do not pre-check whether files exist; just run the script and let
   it report.
+- Existing year projects and their solution entries are skipped; they must
+  not prevent a new day from being created. Existing projects missing from
+  the solution are added without recreating the projects.
 
 ## What the script does
 
@@ -124,5 +127,6 @@ green.
    confirm the build succeeded.
 2. Do **not** commit the changes — leave them staged/unstaged for the user
    to review.
-3. If the script failed, show the error and stop. Do not attempt to work
-   around it by manually creating files.
+3. If the script fails, report the error to the user and stop. Do not fix
+   the script or work around the failure by manually creating files unless
+   the user explicitly asks.

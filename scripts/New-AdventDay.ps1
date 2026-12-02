@@ -120,7 +120,18 @@ function New-ProjectIfMissing {
         Write-FileIfMissing -Path $Project -Content $ProjectContents -Force
     }
 
-    Invoke-DotNet sln $Solution add $Project --solution-folder $SolutionFolder --include-references false
+    $solutionXml = [xml](Get-Content -LiteralPath $Solution -Raw)
+    $solutionDirectory = Split-Path -Parent $Solution
+    $registeredProject = $solutionXml.SelectNodes('//Project') | Where-Object {
+        $projectPath = $_.GetAttribute('Path').Replace('\', '/')
+        [System.IO.Path]::GetFullPath($projectPath, $solutionDirectory) -eq [System.IO.Path]::GetFullPath($Project)
+    }
+
+    if ($registeredProject) {
+        Write-Skip "$(Split-Path -Leaf $Project) already in solution"
+    } else {
+        Invoke-DotNet sln $Solution add $Project --solution-folder $SolutionFolder --include-references false
+    }
 }
 
 function New-YearSourceProject {
