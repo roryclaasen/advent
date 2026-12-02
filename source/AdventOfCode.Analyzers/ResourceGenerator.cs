@@ -7,6 +7,7 @@ using System;
 using System.IO;
 using System.Text;
 using System.Threading;
+using AdventOfCode.Problem;
 using Microsoft.CodeAnalysis;
 using Microsoft.CodeAnalysis.CSharp;
 using Microsoft.CodeAnalysis.Text;
@@ -49,7 +50,9 @@ public class ResourceGenerator : IIncrementalGenerator
         }
 
         var fileName = Path.GetFileNameWithoutExtension(path);
-        if (fileName != "Input" && fileName != "Expected1" && fileName != "Expected2")
+        if (fileName != nameof(IProblemInput.Input) &&
+            fileName != nameof(IProblemExpectedResultPart1.Expected1) &&
+            fileName != nameof(IProblemExpectedResultPart2.Expected2))
         {
             return null;
         }

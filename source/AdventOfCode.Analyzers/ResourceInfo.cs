@@ -26,9 +26,9 @@ internal readonly record struct ResourceInfo
 
     public string Interface => this.FileName switch
     {
-        "Input" => typeof(IProblemInput).FullName,
-        "Expected1" => typeof(IProblemExpectedResultPart1).FullName,
-        "Expected2" => typeof(IProblemExpectedResultPart2).FullName,
+        nameof(IProblemInput.Input) => typeof(IProblemInput).FullName,
+        nameof(IProblemExpectedResultPart1.Expected1) => typeof(IProblemExpectedResultPart1).FullName,
+        nameof(IProblemExpectedResultPart2.Expected2) => typeof(IProblemExpectedResultPart2).FullName,
         _ => throw new NotImplementedException()
     };
 }
