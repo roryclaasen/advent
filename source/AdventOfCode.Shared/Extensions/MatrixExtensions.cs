@@ -42,7 +42,7 @@ public static class MatrixExtensions
     public static char[,] ToMatrix(this IEnumerable<string> source)
         => ToMatrix(source, static c => c);
 
-    public static T[,] ToMatrix<T>(this IEnumerable<string> source, Func<char, T> charTransform)
+    public static T[,] ToMatrix<T>(this IEnumerable<string> source, Converter<char, T> charTransform)
     {
         ArgumentNullException.ThrowIfNull(source, nameof(source));
         ArgumentNullException.ThrowIfNull(charTransform, nameof(charTransform));
@@ -167,7 +167,7 @@ public static class MatrixExtensions
         return sb.ToString();
     }
 
-    public static int Count<T>(this T[,] source, Func<T, bool>? predict = null)
+    public static int Count<T>(this T[,] source, Predicate<T>? predict = null)
     {
         ArgumentNullException.ThrowIfNull(source, nameof(source));
 
@@ -210,7 +210,7 @@ public static class MatrixExtensions
 
     public static List<(int X, int Y)> FindAll(this bool[,] source) => source.FindAll(static v => v);
 
-    public static List<(int X, int Y)> FindAll<T>(this T[,] source, Func<T, bool> predict)
+    public static List<(int X, int Y)> FindAll<T>(this T[,] source, Predicate<T> predict)
     {
         ArgumentNullException.ThrowIfNull(source, nameof(source));
         ArgumentNullException.ThrowIfNull(predict, nameof(predict));
