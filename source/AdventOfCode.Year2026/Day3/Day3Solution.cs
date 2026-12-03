@@ -3,9 +3,9 @@
 
 namespace AdventOfCode.Year2026;
 
-using System.Collections.Immutable;
 using AdventOfCode.Problem;
 using AdventOfCode.Shared;
+using CommunityToolkit.HighPerformance;
 
 [Problem(2026, 3, "Foggy Forest")]
 public sealed partial class Day3Solution : IProblemSolver
@@ -16,13 +16,14 @@ public sealed partial class Day3Solution : IProblemSolver
 
     private static long CountSquares(string input, bool includeRotated)
     {
-        var (height, map, trees) = ParseInput(input);
+        ReadOnlySpan2D<bool> map = input.Lines().ToMatrixBool();
+        var trees = map.FindAll();
 
         long total = 0;
-        for (var i = 0; i < trees.Length; i++)
+        for (var i = 0; i < trees.Count; i++)
         {
             var (X, Y) = trees[i];
-            for (var j = i + 1; j < trees.Length; j++)
+            for (var j = i + 1; j < trees.Count; j++)
             {
                 var end = trees[j];
                 var dx = end.X - X;
@@ -33,7 +34,7 @@ public sealed partial class Day3Solution : IProblemSolver
                     break;
                 }
 
-                if (dx <= 0 || X < dy || end.Y + dx >= height)
+                if (dx <= 0 || X < dy || end.Y + dx >= map.Height)
                 {
                     continue;
                 }
@@ -46,13 +47,5 @@ public sealed partial class Day3Solution : IProblemSolver
         }
 
         return total;
-    }
-
-    private static (int Height, bool[,] Grid, ImmutableArray<(int X, int Y)> Trees) ParseInput(string input)
-    {
-        var matrix = input.Lines().ToMatrixBool();
-        var height = matrix.GetLength(0);
-        var trees = matrix.FindAll();
-        return (height, matrix, trees.ToImmutableArray());
     }
 }

@@ -7,6 +7,7 @@ using System;
 using System.Collections.Generic;
 using System.Numerics;
 using System.Text;
+using CommunityToolkit.HighPerformance;
 
 public static class MatrixExtensions
 {
@@ -208,19 +209,16 @@ public static class MatrixExtensions
         return count;
     }
 
-    public static List<(int X, int Y)> FindAll(this bool[,] source) => source.FindAll(static v => v);
+    public static List<(int X, int Y)> FindAll(this ReadOnlySpan2D<bool> source) => source.FindAll(static v => v);
 
-    public static List<(int X, int Y)> FindAll<T>(this T[,] source, Predicate<T> predict)
+    public static List<(int X, int Y)> FindAll<T>(this ReadOnlySpan2D<T> source, Predicate<T> predict)
     {
-        ArgumentNullException.ThrowIfNull(source, nameof(source));
         ArgumentNullException.ThrowIfNull(predict, nameof(predict));
 
         var results = new List<(int X, int Y)>();
-        var height = source.GetLength(0);
-        var width = source.GetLength(1);
-        for (var y = 0; y < height; y++)
+        for (var y = 0; y < source.Height; y++)
         {
-            for (var x = 0; x < width; x++)
+            for (var x = 0; x < source.Width; x++)
             {
                 if (predict.Invoke(source[y, x]))
                 {
