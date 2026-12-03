@@ -5,7 +5,6 @@ namespace AdventOfCode.Shared;
 
 using System;
 using System.Collections.Generic;
-using System.Linq;
 using System.Numerics;
 using System.Text;
 
@@ -48,7 +47,7 @@ public static class MatrixExtensions
         ArgumentNullException.ThrowIfNull(source, nameof(source));
         ArgumentNullException.ThrowIfNull(charTransform, nameof(charTransform));
 
-        var sourceArray = source.ToArray();
+        var sourceArray = source as string[] ?? [.. source];
 
         var height = sourceArray.Length;
         var width = height == 0 ? 0 : sourceArray[0].Length;
@@ -63,7 +62,7 @@ public static class MatrixExtensions
 
             for (var x = 0; x < width; x++)
             {
-                matrix[y, x] = charTransform(sourceArray[y][x]);
+                matrix[y, x] = charTransform.Invoke(sourceArray[y][x]);
             }
         }
 
@@ -207,5 +206,29 @@ public static class MatrixExtensions
         }
 
         return count;
+    }
+
+    public static List<(int X, int Y)> FindAll(this bool[,] source) => source.FindAll(static v => v);
+
+    public static List<(int X, int Y)> FindAll<T>(this T[,] source, Func<T, bool> predict)
+    {
+        ArgumentNullException.ThrowIfNull(source, nameof(source));
+        ArgumentNullException.ThrowIfNull(predict, nameof(predict));
+
+        var results = new List<(int X, int Y)>();
+        var height = source.GetLength(0);
+        var width = source.GetLength(1);
+        for (var y = 0; y < height; y++)
+        {
+            for (var x = 0; x < width; x++)
+            {
+                if (predict.Invoke(source[y, x]))
+                {
+                    results.Add((x, y));
+                }
+            }
+        }
+
+        return results;
     }
 }
