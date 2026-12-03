@@ -43,6 +43,10 @@
     "Debug Generator (2025)": {
       "commandName": "DebugRoslynComponent",
       "targetProject": "..\\AdventOfCode.Year2025\\AdventOfCode.Year2025.csproj"
+    },
+    "Debug Generator (2026)": {
+      "commandName": "DebugRoslynComponent",
+      "targetProject": "..\\AdventOfCode.Year2026\\AdventOfCode.Year2026.csproj"
     }
   }
 }
