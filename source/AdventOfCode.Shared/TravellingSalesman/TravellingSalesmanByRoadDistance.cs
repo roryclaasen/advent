@@ -5,11 +5,11 @@ namespace AdventOfCode.Shared;
 
 using System;
 using System.Collections.Generic;
-using System.Linq;
+using System.Numerics;
 
 public static class TravellingSalesmanByRoadDistance
 {
-    public static List<Road<T>> CityRouteToRoadRoute<T>(List<T> route, List<Road<T>> roads) where T : class
+    public static List<Road<T>> CityRouteToRoadRoute<T>(IReadOnlyList<T> route, IReadOnlyCollection<Road<T>> roads) where T : class
     {
         ArgumentNullException.ThrowIfNull(route, nameof(route));
         ArgumentNullException.ThrowIfNull(roads, nameof(roads));
@@ -24,40 +24,235 @@ public static class TravellingSalesmanByRoadDistance
         return result;
     }
 
-    public static List<T> SolveLongest<T>(List<Road<T>> roads, T start, T end) where T : class
-        => Solve(roads, start, end, longest: true);
+    /// <summary>Finds the longest directed route visiting every city once, optionally fixing its endpoints.</summary>
+    public static List<T> SolveLongest<T>(IReadOnlyCollection<Road<T>> roads, T? start = null, T? end = null) where T : class
+        => CreateRoute(Solve(roads, start, end, longest: true));
 
-    public static List<T> SolveShortest<T>(List<Road<T>> roads, T start, T end) where T : class
-        => Solve(roads, start, end, longest: false);
+    /// <summary>Finds the shortest directed route visiting every city once, optionally fixing its endpoints.</summary>
+    public static List<T> SolveShortest<T>(IReadOnlyCollection<Road<T>> roads, T? start = null, T? end = null) where T : class
+        => CreateRoute(Solve(roads, start, end, longest: false));
 
-    private static List<T> Solve<T>(List<Road<T>> roads, T start, T end, bool longest) where T : class
+    /// <summary>Returns the longest route's distance without constructing the route.</summary>
+    public static float SolveLongestDistance<T>(IReadOnlyCollection<Road<T>> roads, T? start = null, T? end = null) where T : class
+        => Solve(roads, start, end, longest: true).Distance;
+
+    /// <summary>Returns the shortest route's distance without constructing the route.</summary>
+    public static float SolveShortestDistance<T>(IReadOnlyCollection<Road<T>> roads, T? start = null, T? end = null) where T : class
+        => Solve(roads, start, end, longest: false).Distance;
+
+    private static (List<T> Cities, BigInteger Order, float Distance) Solve<T>(IReadOnlyCollection<Road<T>> roads, T? start, T? end, bool longest) where T : class
     {
         ArgumentNullException.ThrowIfNull(roads, nameof(roads));
 
-        var lookup = CreateRoadLookup(roads);
-        var cities = roads.SelectMany(static r => new[] { r.From, r.To }).Distinct();
-        List<T>? bestPath = null;
-        var bestDistance = 0f;
-
-        foreach (var permutation in cities.EnumeratePermutations(start, end))
+        var cities = new List<T>();
+        var indices = new Dictionary<T, int>();
+        foreach (var road in roads)
         {
-            var distance = 0f;
-            for (int i = 0; i < permutation.Count - 1; i++)
+            AddCity(road.From);
+            AddCity(road.To);
+        }
+
+        var startIndex = GetEndpointIndex(start, nameof(start));
+        var endIndex = GetEndpointIndex(end, nameof(end));
+        if (startIndex >= 0 && startIndex == endIndex && cities.Count > 1)
+        {
+            throw new InvalidOperationException("No route visits every city with the requested endpoints.");
+        }
+
+        if (cities.Count == 0)
+        {
+            return (cities, BigInteger.Zero, 0f);
+        }
+
+        var distances = new float?[cities.Count, cities.Count];
+        foreach (var road in roads)
+        {
+            distances[indices[road.From], indices[road.To]] ??= road.Distance;
+        }
+
+        if (!CanAccumulateExactly(distances, cities.Count))
+        {
+            var searched = Search();
+            return (cities, searched.Order, searched.Distance);
+        }
+
+        var bits = new BigInteger[cities.Count];
+        for (var i = 0; i < bits.Length; i++)
+        {
+            bits[i] = BigInteger.One << i;
+        }
+
+        var allCities = (BigInteger.One << cities.Count) - BigInteger.One;
+        var cache = new Dictionary<(BigInteger Visited, int Last), RouteState?>();
+        RouteState? best = null;
+        for (var last = 0; last < cities.Count; last++)
+        {
+            if (endIndex >= 0 && last != endIndex)
             {
-                distance += GetRoad(lookup, permutation[i], permutation[i + 1]).Distance;
+                continue;
             }
 
-            if (bestPath is null || (longest ? distance > bestDistance : distance < bestDistance))
+            if (FindBest(allCities, last) is { } candidate && IsBetter(candidate, best, longest))
             {
-                bestDistance = distance;
-                bestPath = permutation;
+                best = candidate;
             }
         }
 
-        return bestPath ?? throw new InvalidOperationException("No route visits every city with the requested endpoints.");
+        return best is { } result
+            ? (cities, result.Order, result.Distance)
+            : throw new InvalidOperationException("No route visits every city with the requested endpoints.");
+
+        void AddCity(T city)
+        {
+            if (indices.TryAdd(city, cities.Count))
+            {
+                cities.Add(city);
+            }
+        }
+
+        int GetEndpointIndex(T? city, string parameter)
+            => city is null
+                ? -1
+                : indices.TryGetValue(city, out var index)
+                    ? index
+                    : throw new ArgumentException("The endpoint must be in the input.", parameter);
+
+        RouteState? FindBest(BigInteger visited, int last)
+        {
+            var key = (visited, last);
+            if (cache.TryGetValue(key, out var cached))
+            {
+                return cached;
+            }
+
+            RouteState? result = null;
+            var remaining = visited ^ bits[last];
+            if (remaining.IsZero)
+            {
+                if (startIndex < 0 || last == startIndex)
+                {
+                    result = new RouteState(0f, last);
+                }
+            }
+            else if (last != startIndex)
+            {
+                for (var previous = 0; previous < cities.Count; previous++)
+                {
+                    if ((remaining & bits[previous]).IsZero || FindBest(remaining, previous) is not { } prefix)
+                    {
+                        continue;
+                    }
+
+                    var distance = distances[previous, last] ?? throw new ArgumentException($"No road found between {cities[previous]} and {cities[last]}", nameof(roads));
+                    // Base-N route digits preserve input-order ties without allocating candidate paths.
+                    var candidate = new RouteState(prefix.Distance + distance, (prefix.Order * cities.Count) + last);
+                    if (IsBetter(candidate, result, longest))
+                    {
+                        result = candidate;
+                    }
+                }
+            }
+
+            cache.Add(key, result);
+            return result;
+        }
+
+        RouteState Search()
+        {
+            var visited = new bool[cities.Count];
+            RouteState? bestRoute = null;
+            Visit(0, -1, 0f, BigInteger.Zero);
+            return bestRoute ?? throw new InvalidOperationException("No route visits every city with the requested endpoints.");
+
+            void Visit(int depth, int previous, float distance, BigInteger order)
+            {
+                if (depth == cities.Count)
+                {
+                    var candidate = new RouteState(distance, order);
+                    if (IsBetter(candidate, bestRoute, longest))
+                    {
+                        bestRoute = candidate;
+                    }
+
+                    return;
+                }
+
+                for (var city = 0; city < cities.Count; city++)
+                {
+                    if (visited[city]
+                        || (depth == 0 && startIndex >= 0 && city != startIndex)
+                        || (endIndex >= 0 && (depth == cities.Count - 1 ? city != endIndex : city == endIndex)))
+                    {
+                        continue;
+                    }
+
+                    var nextDistance = depth == 0
+                        ? 0f
+                        : distance + (distances[previous, city] ?? throw new ArgumentException($"No road found between {cities[previous]} and {cities[city]}", nameof(roads)));
+                    visited[city] = true;
+                    Visit(depth + 1, city, nextDistance, (order * cities.Count) + city);
+                    visited[city] = false;
+                }
+            }
+        }
     }
 
-    private static Dictionary<(T From, T To), Road<T>> CreateRoadLookup<T>(List<Road<T>> roads) where T : class
+    private static bool CanAccumulateExactly(float?[,] distances, int cityCount)
+    {
+        var maximum = 0d;
+        foreach (var distance in distances)
+        {
+            if (distance is { } value)
+            {
+                if (!float.IsFinite(value))
+                {
+                    return false;
+                }
+
+                maximum = Math.Max(maximum, Math.Abs(value));
+            }
+        }
+
+        var bound = maximum * Math.Max(1, cityCount - 1);
+        if (bound > float.MaxValue)
+        {
+            return false;
+        }
+
+        // All partial sums are exact when their common binary unit fits in float's 24-bit significand.
+        var scale = bound == 0d ? 1d : Math.ScaleB(1d, 23 - Math.ILogB(bound));
+        foreach (var distance in distances)
+        {
+            if (distance is { } value && value * scale != Math.Truncate(value * scale))
+            {
+                return false;
+            }
+        }
+
+        return true;
+    }
+
+    private static bool IsBetter(RouteState candidate, RouteState? best, bool longest)
+        => best is not { } current
+            || (longest ? candidate.Distance > current.Distance : candidate.Distance < current.Distance)
+            || (candidate.Distance == current.Distance && candidate.Order < current.Order);
+
+    private static List<T> CreateRoute<T>((List<T> Cities, BigInteger Order, float Distance) result) where T : class
+    {
+        var route = new List<T>(result.Cities);
+        var order = result.Order;
+        for (var i = route.Count - 1; i >= 0; i--)
+        {
+            order = BigInteger.DivRem(order, route.Count, out var city);
+            route[i] = result.Cities[(int)city];
+        }
+
+        return route;
+    }
+
+    private readonly record struct RouteState(float Distance, BigInteger Order);
+
+    private static Dictionary<(T From, T To), Road<T>> CreateRoadLookup<T>(IReadOnlyCollection<Road<T>> roads) where T : class
     {
         var lookup = new Dictionary<(T From, T To), Road<T>>(roads.Count);
         foreach (var road in roads)

@@ -3,7 +3,6 @@
 
 namespace AdventOfCode.Year2015;
 
-using System;
 using System.Collections.Generic;
 using System.ComponentModel.DataAnnotations;
 using System.Linq;
@@ -17,28 +16,13 @@ public sealed partial class Day9Solution : IProblemSolver
     public object? PartOne(string input)
     {
         var roads = ParseInput(input).ToList();
-        var routes = FindAllRoutes(roads, TravellingSalesmanByRoadDistance.SolveShortest)
-            .Select(static route => route.Sum(static road => road.Distance));
-        return routes.Min();
+        return TravellingSalesmanByRoadDistance.SolveShortestDistance(roads);
     }
 
     public object? PartTwo(string input)
     {
         var roads = ParseInput(input).ToList();
-        var routes = FindAllRoutes(roads, TravellingSalesmanByRoadDistance.SolveLongest)
-            .Select(static route => route.Sum(static road => road.Distance));
-        return routes.Max();
-    }
-
-    private static IEnumerable<List<Road<string>>> FindAllRoutes(List<Road<string>> roads, Func<List<Road<string>>, string, string, List<string>> algorithm)
-    {
-        var cities = roads.SelectMany(static r => new[] { r.From, r.To }).Distinct().ToArray();
-        var routes = cities
-            .SelectMany(from => cities
-                .Where(city => city != from)
-                .Select(to => algorithm(roads, from, to))
-                .Select(route => TravellingSalesmanByRoadDistance.CityRouteToRoadRoute(route, roads)));
-        return routes;
+        return TravellingSalesmanByRoadDistance.SolveLongestDistance(roads);
     }
 
     private static IEnumerable<Road<string>> ParseInput(string input)
