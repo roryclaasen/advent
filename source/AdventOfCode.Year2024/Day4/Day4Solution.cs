@@ -16,7 +16,7 @@ public sealed partial class Day4Solution : IProblemSolver
     public object? PartOne(string input)
     {
         ReadOnlySpan<char> xMAS = "XMAS";
-        int[][] directions = [[1, 0], [-1, 0], [0, 1], [0, -1], [1, 1], [1, -1], [-1, 1], [-1, -1]];
+        var directions = (0, 0).EightNeighbors().ToArray();
 
         var grid = GetWordSearch(input);
 
@@ -25,9 +25,9 @@ public sealed partial class Day4Solution : IProblemSolver
         {
             for (var x = 0; x < grid.Width; x++)
             {
-                foreach (var dir in directions)
+                foreach (var (dx, dy) in directions)
                 {
-                    if (CheckWordMatch(xMAS, grid, x, y, dir[1], dir[0]))
+                    if (CheckWordMatch(xMAS, grid, x, y, dx, dy))
                     {
                         total++;
                     }
@@ -41,7 +41,7 @@ public sealed partial class Day4Solution : IProblemSolver
     public object? PartTwo(string input)
     {
         ReadOnlySpan<char> x_MAS = "MAS";
-        int[][] directions = [[1, 1], [1, -1], [-1, 1], [-1, -1]];
+        var directions = (0, 0).CornerNeighbors().ToArray();
 
         var grid = GetWordSearch(input);
         var total = 0;
@@ -50,9 +50,9 @@ public sealed partial class Day4Solution : IProblemSolver
             for (var x = 0; x < grid.Width; x++)
             {
                 var matched = 0;
-                foreach (var dir in directions)
+                foreach (var (dx, dy) in directions)
                 {
-                    if (CheckWordMatch(x_MAS, grid, x - dir[1], y - dir[0], dir[1], dir[0]))
+                    if (CheckWordMatch(x_MAS, grid, x - dx, y - dy, dx, dy))
                     {
                         matched++;
                     }

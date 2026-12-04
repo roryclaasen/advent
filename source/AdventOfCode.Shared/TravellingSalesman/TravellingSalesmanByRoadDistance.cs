@@ -40,7 +40,10 @@ public static class TravellingSalesmanByRoadDistance
     public static float SolveShortestDistance<T>(IReadOnlyCollection<Road<T>> roads, T? start = null, T? end = null) where T : class
         => Solve(roads, start, end, longest: false).Distance;
 
-    private static (List<T> Cities, BigInteger Order, float Distance) Solve<T>(IReadOnlyCollection<Road<T>> roads, T? start, T? end, bool longest) where T : class
+    internal static float SolveCycleDistance<T>(IReadOnlyCollection<Road<T>> roads, bool longest) where T : class
+        => Solve(roads, null, null, longest, closedCycle: true).Distance;
+
+    private static (List<T> Cities, BigInteger Order, float Distance) Solve<T>(IReadOnlyCollection<Road<T>> roads, T? start, T? end, bool longest, bool closedCycle = false) where T : class
     {
         ArgumentNullException.ThrowIfNull(roads, nameof(roads));
 
@@ -52,7 +55,7 @@ public static class TravellingSalesmanByRoadDistance
             AddCity(road.To);
         }
 
-        var startIndex = GetEndpointIndex(start, nameof(start));
+        var startIndex = closedCycle && cities.Count > 0 ? 0 : GetEndpointIndex(start, nameof(start));
         var endIndex = GetEndpointIndex(end, nameof(end));
         if (startIndex >= 0 && startIndex == endIndex && cities.Count > 1)
         {
@@ -70,7 +73,7 @@ public static class TravellingSalesmanByRoadDistance
             distances[indices[road.From], indices[road.To]] ??= road.Distance;
         }
 
-        if (!CanAccumulateExactly(distances, cities.Count))
+        if (!CanAccumulateExactly(distances, cities.Count + (closedCycle ? 1 : 0)))
         {
             var searched = Search();
             return (cities, searched.Order, searched.Distance);
@@ -92,9 +95,13 @@ public static class TravellingSalesmanByRoadDistance
                 continue;
             }
 
-            if (FindBest(allCities, last) is { } candidate && IsBetter(candidate, best, longest))
+            if (FindBest(allCities, last) is { } candidate)
             {
-                best = candidate;
+                candidate = CompleteRoute(candidate, last);
+                if (IsBetter(candidate, best, longest))
+                {
+                    best = candidate;
+                }
             }
         }
 
@@ -116,6 +123,11 @@ public static class TravellingSalesmanByRoadDistance
                 : indices.TryGetValue(city, out var index)
                     ? index
                     : throw new ArgumentException("The endpoint must be in the input.", parameter);
+
+        RouteState CompleteRoute(RouteState route, int last)
+            => closedCycle && cities.Count > 1
+                ? route with { Distance = route.Distance + (distances[last, startIndex] ?? throw new ArgumentException($"No road found between {cities[last]} and {cities[startIndex]}", nameof(roads))) }
+                : route;
 
         RouteState? FindBest(BigInteger visited, int last)
         {
@@ -168,7 +180,7 @@ public static class TravellingSalesmanByRoadDistance
             {
                 if (depth == cities.Count)
                 {
-                    var candidate = new RouteState(distance, order);
+                    var candidate = CompleteRoute(new RouteState(distance, order), previous);
                     if (IsBetter(candidate, bestRoute, longest))
                     {
                         bestRoute = candidate;

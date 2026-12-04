@@ -54,32 +54,18 @@ public sealed partial class Day21Solution : IProblemSolver
     private static IEnumerable<Item[]> GetAllItemCombinations()
     {
         var shop = GetShop();
+        var armorChoices = shop.Where(static i => i.Type == ItemType.Armor).Cast<Item?>().Prepend(null).ToArray();
+        var rings = shop.Where(static i => i.Type == ItemType.Ring).ToArray();
+        var ringChoices = Enumerable.Range(0, 3).SelectMany(rings.Combinations).ToArray();
         foreach (var weapon in shop.Where(i => i.Type == ItemType.Weapon))
         {
-            yield return [weapon];
-
-            foreach (var armor in shop.Where(i => i.Type == ItemType.Armor))
+            foreach (var armor in armorChoices)
             {
-                yield return [weapon, armor];
-
-                foreach (var ring1 in shop.Where(i => i.Type == ItemType.Ring))
+                foreach (var selectedRings in ringChoices)
                 {
-                    yield return [weapon, armor, ring1];
-
-                    foreach (var ring2 in shop.Where(i => i.Type == ItemType.Ring && i != ring1))
-                    {
-                        yield return [weapon, armor, ring1, ring2];
-                    }
-                }
-            }
-
-            foreach (var ring1 in shop.Where(i => i.Type == ItemType.Ring))
-            {
-                yield return [weapon, ring1];
-
-                foreach (var ring2 in shop.Where(i => i.Type == ItemType.Ring && i != ring1))
-                {
-                    yield return [weapon, ring1, ring2];
+                    yield return armor is null
+                        ? [weapon, .. selectedRings]
+                        : [weapon, armor, .. selectedRings];
                 }
             }
         }

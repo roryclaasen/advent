@@ -17,17 +17,9 @@ public sealed partial class Day10Solution : IProblemSolver
         var map = ParseInput(input);
 
         var total = 0;
-        for (var y = 0; y < map.Height; y++)
+        foreach (var (x, y) in map.FindAll(static height => height == 0))
         {
-            for (var x = 0; x < map.Width; x++)
-            {
-                if (map[y, x] != 0)
-                {
-                    continue;
-                }
-
-                total += GetAllTrailHeads(map, 0, x, y).Count;
-            }
+            total += GetAllTrailHeads(map, 0, x, y).Count;
         }
 
         return total;
@@ -38,17 +30,9 @@ public sealed partial class Day10Solution : IProblemSolver
         var map = ParseInput(input);
 
         var total = 0;
-        for (var y = 0; y < map.Height; y++)
+        foreach (var (x, y) in map.FindAll(static height => height == 0))
         {
-            for (var x = 0; x < map.Width; x++)
-            {
-                if (map[y, x] != 0)
-                {
-                    continue;
-                }
-
-                total += GetAllDistinctTrailHeads(map, 0, x, y);
-            }
+            total += GetAllDistinctTrailHeads(map, 0, x, y);
         }
 
         return total;
@@ -68,24 +52,12 @@ public sealed partial class Day10Solution : IProblemSolver
 
         var trailHeads = new HashSet<Vector2>();
         var next = trailHeadToFind + 1;
-        if ((x + 1) < map.Width)
+        foreach (var (nx, ny) in (x, y).FourNeighbors())
         {
-            trailHeads.AddRange(GetAllTrailHeads(map, next, x + 1, y));
-        }
-
-        if ((x - 1) >= 0)
-        {
-            trailHeads.AddRange(GetAllTrailHeads(map, next, x - 1, y));
-        }
-
-        if ((y + 1) < map.Height)
-        {
-            trailHeads.AddRange(GetAllTrailHeads(map, next, x, y + 1));
-        }
-
-        if ((y - 1) >= 0)
-        {
-            trailHeads.AddRange(GetAllTrailHeads(map, next, x, y - 1));
+            if (nx >= 0 && nx < map.Width && ny >= 0 && ny < map.Height)
+            {
+                trailHeads.AddRange(GetAllTrailHeads(map, next, nx, ny));
+            }
         }
 
         return trailHeads;
@@ -105,24 +77,12 @@ public sealed partial class Day10Solution : IProblemSolver
 
         var trailHeads = 0;
         var next = trailHeadToFind + 1;
-        if ((x + 1) < map.Width)
+        foreach (var (nx, ny) in (x, y).FourNeighbors())
         {
-            trailHeads += GetAllDistinctTrailHeads(map, next, x + 1, y);
-        }
-
-        if ((x - 1) >= 0)
-        {
-            trailHeads += GetAllDistinctTrailHeads(map, next, x - 1, y);
-        }
-
-        if ((y + 1) < map.Height)
-        {
-            trailHeads += GetAllDistinctTrailHeads(map, next, x, y + 1);
-        }
-
-        if ((y - 1) >= 0)
-        {
-            trailHeads += GetAllDistinctTrailHeads(map, next, x, y - 1);
+            if (nx >= 0 && nx < map.Width && ny >= 0 && ny < map.Height)
+            {
+                trailHeads += GetAllDistinctTrailHeads(map, next, nx, ny);
+            }
         }
 
         return trailHeads;

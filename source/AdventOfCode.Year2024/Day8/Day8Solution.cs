@@ -21,7 +21,7 @@ public sealed partial class Day8Solution : IProblemSolver
         void AddAntinode(Vector2 a, Vector2 b)
         {
             var c = GetAntinode(a, b);
-            if (IsInsideBounds(c, width, height))
+            if (c.WithinBounds(width, height))
             {
                 antinodes.Add(c);
             }
@@ -49,7 +49,7 @@ public sealed partial class Day8Solution : IProblemSolver
                 var c = GetAntinode(a, b);
                 b = a;
                 a = c;
-            } while (IsInsideBounds(b, width, height));
+            } while (b.WithinBounds(width, height));
         }
 
         foreach (var (a, b) in antennas.Select(a => a.Combinations(2)).SelectMany(s => s))
@@ -60,8 +60,6 @@ public sealed partial class Day8Solution : IProblemSolver
 
         return antinodes.Count;
     }
-
-    private static bool IsInsideBounds(Vector2 node, int width, int height) => node.X >= 0 && node.X < width && node.Y >= 0 && node.Y < height;
 
     private static Vector2 GetAntinode(Vector2 a, Vector2 b) => (2 * a) - b;
 
@@ -84,7 +82,7 @@ public sealed partial class Day8Solution : IProblemSolver
         }
 
         var lines = input.Lines();
-        return new InputData(GetAntennas(lines).ToLookup(static a => a.Frequency, static a => a.Position), lines.Length, lines[0].Length);
+        return new InputData(GetAntennas(lines).ToLookup(static a => a.Frequency, static a => a.Position), lines[0].Length, lines.Length);
     }
 
     private record struct InputData(ILookup<char, Vector2> Antennas, int Width, int Height);

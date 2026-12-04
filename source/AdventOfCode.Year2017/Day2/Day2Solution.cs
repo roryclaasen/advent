@@ -27,19 +27,16 @@ public sealed partial class Day2Solution : IProblemSolver
         var sum = 0;
         foreach (var row in ParseInput(input))
         {
-            for (var i = 0; i < row.Length; i++)
+            foreach (var (a, b) in row.Combinations(2))
             {
-                for (var j = 0; j < row.Length; j++)
+                if (a % b == 0)
                 {
-                    if (i == j)
-                    {
-                        continue;
-                    }
+                    sum += a / b;
+                }
 
-                    if (row[i] % row[j] == 0)
-                    {
-                        sum += row[i] / row[j];
-                    }
+                if (b % a == 0)
+                {
+                    sum += b / a;
                 }
             }
         }

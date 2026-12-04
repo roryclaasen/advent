@@ -67,13 +67,10 @@ public sealed partial class Day8Solution : IProblemSolver
     private static PriorityQueue<IndexPair, float> CreatePriorityQueue(ImmutableArray<Vector3> boxes)
     {
         var allConnections = new PriorityQueue<IndexPair, float>();
-        for (var a = 0; a < boxes.Length; a++)
+        foreach (var (a, b) in Enumerable.Range(0, boxes.Length).Combinations(2))
         {
-            for (var b = a + 1; b < boxes.Length; b++)
-            {
-                var distance = Vector3.Distance(boxes[a], boxes[b]);
-                allConnections.Enqueue(new(a, b), distance);
-            }
+            var distance = Vector3.Distance(boxes[a], boxes[b]);
+            allConnections.Enqueue(new(a, b), distance);
         }
 
         return allConnections;

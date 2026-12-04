@@ -3,6 +3,7 @@
 
 namespace AdventOfCode.Year2015;
 
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text.RegularExpressions;
@@ -12,8 +13,7 @@ using AdventOfCode.Shared;
 [Problem(2015, 13, "Knights of the Dinner Table")]
 public sealed partial class Day13Solution : IProblemSolver
 {
-    public object? PartOne(string input)
-        => GetOptimalHappiness([.. ParseInput(input)]);
+    public object? PartOne(string input) => GetOptimalHappiness([.. ParseInput(input)]);
 
     public object? PartTwo(string input)
     {
@@ -30,30 +30,19 @@ public sealed partial class Day13Solution : IProblemSolver
 
     private static int GetOptimalHappiness(List<GuestArrangement> guestArrangements)
     {
-        var guests = guestArrangements.Select(static x => x.Guest).Distinct().ToArray();
-        var happiness = guestArrangements.ToDictionary(static x => (x.Guest, x.Neighbor), static x => x.Happiness);
-        var pairHappiness = happiness.ToDictionary(
-            static x => x.Key,
-            x => x.Value + happiness[(x.Key.Neighbor, x.Key.Guest)]);
-
-        // Rotating the table does not change its score, so keep one guest's seat fixed.
-        var permutations = guests.EnumeratePermutations(start: guests[0]);
-        var totalHappiness = permutations.Select(x => GetTotalHappiness(x, pairHappiness));
-        return totalHappiness.Max();
-    }
-
-    private static int GetTotalHappiness(List<string> guests, Dictionary<(string Guest, string Neighbor), int> pairHappiness)
-    {
-        var totalHappiness = 0;
-        var totalGuests = guests.Count;
-        for (var i = 0; i < totalGuests; i++)
+        if (guestArrangements.Count == 0)
         {
-            var guest = guests[i];
-            var neighbor = guests[i + 1 == totalGuests ? 0 : i + 1];
-            totalHappiness += pairHappiness[(guest, neighbor)];
+            throw new InvalidOperationException("No guest arrangements found.");
         }
 
-        return totalHappiness;
+        var happiness = guestArrangements.ToDictionary(static x => (x.Guest, x.Neighbor), static x => x.Happiness);
+        var roads = happiness.Select(x => new Road<string>(
+            x.Key.Guest,
+            x.Key.Neighbor,
+            x.Value + happiness[(x.Key.Neighbor, x.Key.Guest)]))
+            .ToArray();
+
+        return (int)TravellingSalesmanCycleByRoadDistance.SolveLongestDistance(roads);
     }
 
     private static IEnumerable<GuestArrangement> ParseInput(string input)

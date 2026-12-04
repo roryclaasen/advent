@@ -18,25 +18,19 @@ public sealed partial class Day9Solution : IProblemSolver
         var redTiles = ParseInput(input);
 
         var maxArea = 0L;
-        for (int i = 0; i < redTiles.Length; i++)
+        foreach (var (point1, point2) in redTiles.Combinations(2))
         {
-            for (int j = i + 1; j < redTiles.Length; j++)
+            long minX = (long)Math.Min(point1.X, point2.X);
+            long maxX = (long)Math.Max(point1.X, point2.X);
+            long minY = (long)Math.Min(point1.Y, point2.Y);
+            long maxY = (long)Math.Max(point1.Y, point2.Y);
+
+            if (minX == maxX || minY == maxY)
             {
-                var point1 = redTiles[i];
-                var point2 = redTiles[j];
-
-                long minX = (long)Math.Min(point1.X, point2.X);
-                long maxX = (long)Math.Max(point1.X, point2.X);
-                long minY = (long)Math.Min(point1.Y, point2.Y);
-                long maxY = (long)Math.Max(point1.Y, point2.Y);
-
-                if (minX == maxX || minY == maxY)
-                {
-                    continue;
-                }
-
-                maxArea = Math.Max(maxArea, (maxX - minX + 1) * (maxY - minY + 1));
+                continue;
             }
+
+            maxArea = Math.Max(maxArea, (maxX - minX + 1) * (maxY - minY + 1));
         }
 
         return maxArea;
@@ -49,37 +43,30 @@ public sealed partial class Day9Solution : IProblemSolver
 
         var maxArea = 0L;
 
-        // Try all pairs of red tiles as rectangle corners
-        for (int i = 0; i < redTiles.Length; i++)
+        foreach (var (p1, p2) in redTiles.Combinations(2))
         {
-            for (int j = i + 1; j < redTiles.Length; j++)
+            long minX = (long)Math.Min(p1.X, p2.X);
+            long maxX = (long)Math.Max(p1.X, p2.X);
+            long minY = (long)Math.Min(p1.Y, p2.Y);
+            long maxY = (long)Math.Max(p1.Y, p2.Y);
+
+            if (minX == maxX || minY == maxY)
             {
-                var p1 = redTiles[i];
-                var p2 = redTiles[j];
+                continue;
+            }
 
-                long minX = (long)Math.Min(p1.X, p2.X);
-                long maxX = (long)Math.Max(p1.X, p2.X);
-                long minY = (long)Math.Min(p1.Y, p2.Y);
-                long maxY = (long)Math.Max(p1.Y, p2.Y);
+            long area = (maxX - minX + 1) * (maxY - minY + 1);
 
-                if (minX == maxX || minY == maxY)
-                {
-                    continue;
-                }
+            // Skip if can't beat current max
+            if (area <= maxArea)
+            {
+                continue;
+            }
 
-                long area = (maxX - minX + 1) * (maxY - minY + 1);
-
-                // Skip if can't beat current max
-                if (area <= maxArea)
-                {
-                    continue;
-                }
-
-                // Check if rectangle is fully inside polygon
-                if (IsRectangleInsidePolygon(minX, maxX, minY, maxY, edges, redTiles))
-                {
-                    maxArea = area;
-                }
+            // Check if rectangle is fully inside polygon
+            if (IsRectangleInsidePolygon(minX, maxX, minY, maxY, edges, redTiles))
+            {
+                maxArea = area;
             }
         }
 

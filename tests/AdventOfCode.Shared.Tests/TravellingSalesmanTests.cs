@@ -174,6 +174,65 @@ public sealed class TravellingSalesmanTests
         Assert.IsTrue(float.IsNaN(TravellingSalesmanByRoadDistance.SolveShortestDistance(roads, "a", "d")));
     }
 
+    [TestMethod]
+    public void CycleSolversIncludeTheDirectedReturnRoadWhenChoosingTheBestRoute()
+    {
+        List<Road<string>> roads =
+        [
+            new("a", "b", 10), new("b", "c", 10), new("c", "a", -100),
+            new("a", "c", 1), new("c", "b", 1), new("b", "a", 1),
+            new("c", "a", 1000)
+        ];
+
+        Assert.AreEqual(-80f, TravellingSalesmanCycleByRoadDistance.SolveShortestDistance(roads));
+        Assert.AreEqual(3f, TravellingSalesmanCycleByRoadDistance.SolveLongestDistance(roads));
+    }
+
+    [TestMethod]
+    [DataRow(7, 1f)]
+    [DataRow(23, 1f)]
+    [DataRow(7, 0.1f)]
+    public void CycleSolversMatchExhaustiveSearchWithNegativeAndFractionalDistances(int seed, float scale)
+    {
+        string[] cities = ["a", "b", "c", "d", "e"];
+        var random = new Random(seed);
+        var roads = cities.SelectMany(from => cities
+            .Where(to => to != from)
+            .Select(to => new Road<string>(from, to, random.Next(-20, 21) * scale)))
+            .ToList();
+        var distances = cities.EnumeratePermutations(start: cities[0])
+            .Select(route =>
+            {
+                route.Add(route[0]);
+                var distance = 0f;
+                foreach (var road in TravellingSalesmanByRoadDistance.CityRouteToRoadRoute(route, roads))
+                {
+                    distance += road.Distance;
+                }
+
+                return distance;
+            })
+            .ToArray();
+
+        Assert.AreEqual(distances.Min(), TravellingSalesmanCycleByRoadDistance.SolveShortestDistance(roads));
+        Assert.AreEqual(distances.Max(), TravellingSalesmanCycleByRoadDistance.SolveLongestDistance(roads));
+    }
+
+    [TestMethod]
+    public void CycleSolversHandleSmallInputsAndRequireReturnRoads()
+    {
+        List<Road<string>> empty = [];
+        List<Road<string>> single = [new("a", "a", 42)];
+        List<Road<string>> pair = [new("a", "b", -5), new("b", "a", -7)];
+        List<Road<string>> missingReturn = [new("a", "b", 1)];
+
+        Assert.AreEqual(0f, TravellingSalesmanCycleByRoadDistance.SolveShortestDistance(empty));
+        Assert.AreEqual(0f, TravellingSalesmanCycleByRoadDistance.SolveLongestDistance(single));
+        Assert.AreEqual(-12f, TravellingSalesmanCycleByRoadDistance.SolveShortestDistance(pair));
+        Assert.AreEqual(-12f, TravellingSalesmanCycleByRoadDistance.SolveLongestDistance(pair));
+        Assert.ThrowsExactly<ArgumentException>(() => TravellingSalesmanCycleByRoadDistance.SolveLongestDistance(missingReturn));
+    }
+
     private static List<Road<string>> CreateRoads() => [
         new("a", "b", 1),
         new("a", "c", 10),

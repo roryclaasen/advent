@@ -3,12 +3,20 @@
 
 namespace AdventOfCode.Year2015.Tests;
 
+using System;
 using AdventOfCode.Shared;
 using AdventOfCode.Shared.Tests;
 
 [TestClass]
 public class Day13SolutionTests : SolverBaseTests<Day13Solution>
 {
+    [TestMethod]
+    public void EmptySeatingPlansAreRejected()
+    {
+        Assert.ThrowsExactly<InvalidOperationException>(() => this.Solver.PartOne(string.Empty));
+        Assert.ThrowsExactly<InvalidOperationException>(() => this.Solver.PartTwo(string.Empty));
+    }
+
     [TestMethod]
     [DataRow(@"Alice would lose 5 happiness units by sitting next to Bob.
 Bob would lose 7 happiness units by sitting next to Alice.", "-24")]

@@ -7,6 +7,7 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using AdventOfCode.Problem;
+using AdventOfCode.Shared;
 
 [Problem(2025, 2, "Gift Shop")]
 public sealed partial class Day2Solution : IProblemSolver
@@ -31,14 +32,14 @@ public sealed partial class Day2Solution : IProblemSolver
 
     private static long CountPart1(long number)
     {
-        var numberStr = number.ToString();
-        if (numberStr.Length % 2 != 0)
+        var digits = number.CountDigits();
+        if (digits % 2 != 0)
         {
             return 0;
         }
 
-        var halfStr = numberStr.AsSpan(0, numberStr.Length / 2);
-        return numberStr.EndsWith(halfStr) ? number : 0;
+        var (left, right) = number.SplitDigits(digits / 2);
+        return left == right ? number : 0;
     }
 
     private static long CountPart2(long number)

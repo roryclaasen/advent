@@ -10,6 +10,8 @@ using AdventOfCode.Shared.Tests;
 public class Day24SolutionTests : SolverBaseTests<Day24Solution>
 {
     [TestMethod]
+    [DataRow("1\n2\n3\n3", "3")]
+    [DataRow("1\n1\n2\n2\n3\n3", "3")]
     [DataRow(@"1
 2
 3
@@ -27,6 +29,7 @@ public class Day24SolutionTests : SolverBaseTests<Day24Solution>
     }
 
     [TestMethod]
+    [DataRow("1\n2\n3\n3\n3", "3")]
     [DataRow(@"1
 2
 3

@@ -134,15 +134,9 @@ public sealed partial class Day8Solution : IProblemSolver
     {
         var results = new List<Cell>();
 
-        int xStep = 0, yStep = 0;
-        if (direction == Direction.Up || direction == Direction.Down)
-        {
-            yStep = direction == Direction.Up ? -1 : 1;
-        }
-        else
-        {
-            xStep = direction == Direction.Right ? 1 : -1;
-        }
+        var step = direction.ToVector();
+        var xStep = (int)step.X;
+        var yStep = (int)step.Y;
 
         for (var i = 0; i < Math.Max(grid.Width, grid.Height); i++)
         {

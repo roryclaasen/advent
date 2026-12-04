@@ -12,34 +12,10 @@ using AdventOfCode.Shared;
 public sealed partial class Day4Solution : IProblemSolver
 {
     public object? PartOne(string input)
-    {
-        var count = 0;
-        foreach (var (elf1, elf2) in ParseInput(input))
-        {
-            var (first, other) = (elf1.Start == elf2.Start && elf1.End >= elf2.End) || elf1.Start < elf2.Start ? (elf1, elf2) : (elf2, elf1);
-            if (first.End >= other.End)
-            {
-                count++;
-            }
-        }
-
-        return count;
-    }
+        => ParseInput(input).Count(static pair => pair.Elf1.Contains(pair.Elf2) || pair.Elf2.Contains(pair.Elf1));
 
     public object? PartTwo(string input)
-    {
-        var count = 0;
-        foreach (var (elf1, elf2) in ParseInput(input))
-        {
-            var (first, other) = (elf1.Start == elf2.Start && elf1.End >= elf2.End) || elf1.Start < elf2.Start ? (elf1, elf2) : (elf2, elf1);
-            if (other.Start <= first.End)
-            {
-                count++;
-            }
-        }
-
-        return count;
-    }
+        => ParseInput(input).Count(static pair => pair.Elf1.Intersects(pair.Elf2));
 
     private static IEnumerable<ElfPair> ParseInput(string input)
     {
@@ -51,14 +27,12 @@ public sealed partial class Day4Solution : IProblemSolver
                     .Split('-')
                     .Select(int.Parse)
                     .ToArray())
-                .Select(static s => new Assignment(s[0], s[1]))
+                .Select(static s => new SimpleRange<int>(s[0], s[1]))
                 .ToArray();
 
             yield return new ElfPair(parts[0], parts[1]);
         }
     }
 
-    private record Assignment(int Start, int End);
-
-    private record ElfPair(Assignment Elf1, Assignment Elf2);
+    private record ElfPair(SimpleRange<int> Elf1, SimpleRange<int> Elf2);
 }

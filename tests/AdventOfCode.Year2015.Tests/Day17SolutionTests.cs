@@ -17,6 +17,8 @@ public class Day17SolutionTests : SolverBaseTests<Day17Solution>
     }
 
     [TestMethod]
+    [DataRow("25", "1")]
+    [DataRow("25\n25", "2")]
     [DataRow(@"20
 15
 10
@@ -30,6 +32,7 @@ public class Day17SolutionTests : SolverBaseTests<Day17Solution>
     }
 
     [TestMethod]
+    [DataRow("25\n25", "1")]
     [DataRow(@"20
 15
 10

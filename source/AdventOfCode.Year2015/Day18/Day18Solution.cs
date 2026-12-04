@@ -3,7 +3,6 @@
 
 namespace AdventOfCode.Year2015;
 
-using System;
 using System.Linq;
 using AdventOfCode.Problem;
 using AdventOfCode.Shared;
@@ -24,7 +23,7 @@ public sealed partial class Day18Solution : IProblemSolver
             grid = this.ProcessGrid(grid);
         }
 
-        return grid.OfType<bool>().Count(static b => b == true);
+        return grid.Count(static b => b);
     }
 
     public object? PartTwo(string input)
@@ -46,7 +45,7 @@ public sealed partial class Day18Solution : IProblemSolver
             TurnOnCorners();
         }
 
-        return grid.OfType<bool>().Count(b => b == true);
+        return grid.Count(static b => b);
     }
 
     private bool[,] ProcessGrid(bool[,] grid)
@@ -75,51 +74,15 @@ public sealed partial class Day18Solution : IProblemSolver
 
     private int CountNeighbours(bool[,] grid, int x, int y)
     {
-        var count = 0;
-
-        for (var dy = -1; dy <= 1; dy++)
-        {
-            for (var dx = -1; dx <= 1; dx++)
-            {
-                if (dx == 0 && dy == 0)
-                {
-                    continue;
-                }
-
-                var nx = x + dx;
-                var ny = y + dy;
-
-                if (nx < 0 || nx >= this.GridSize || ny < 0 || ny >= this.GridSize)
-                {
-                    continue;
-                }
-
-                if (grid[ny, nx])
-                {
-                    count++;
-                }
-            }
-        }
-
-        return count;
+        return (x, y).EightNeighbors()
+            .Count(p => p.X >= 0 && p.X < this.GridSize && p.Y >= 0 && p.Y < this.GridSize && grid[p.Y, p.X]);
     }
 
     private bool[,] ParseInput(string input)
     {
-        var grid = new bool[this.GridSize, this.GridSize];
-
         var lines = input.Lines();
-
-        for (var y = 0; y < this.GridSize; y++)
-        {
-            var line = lines[y];
-
-            for (var x = 0; x < this.GridSize; x++)
-            {
-                grid[y, x] = line[x] == '#';
-            }
-        }
-
-        return grid;
+        return Enumerable.Range(0, this.GridSize)
+            .Select(y => lines[y][..this.GridSize])
+            .ToMatrixBool();
     }
 }

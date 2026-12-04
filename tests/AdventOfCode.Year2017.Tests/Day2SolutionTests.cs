@@ -20,6 +20,9 @@ public class Day2SolutionTests : SolverBaseTests<Day2Solution>
     }
 
     [TestMethod]
+    [DataRow("8 2", "4")]
+    [DataRow("2 8", "4")]
+    [DataRow("2 2", "2")]
     [DataRow(@"5 9 2 8
 9 4 7 3
 3 8 6 5", "9")]

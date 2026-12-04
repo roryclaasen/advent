@@ -35,18 +35,15 @@ public sealed partial class Day2Solution : IProblemSolver
     public object? PartTwo(string input)
     {
         var lines = input.Lines();
-        for (var i = 0; i < lines.Length; i++)
+        foreach (var (first, second) in lines.Combinations(2))
         {
-            for (var j = i + 1; j < lines.Length; j++)
+            var common = first
+                .Zip(second, static (a, b) => a == b ? a : '\0')
+                .Where(static c => c != '\0')
+                .ToArray();
+            if (common.Length == first.Length - 1)
             {
-                var common = lines[i]
-                    .Zip(lines[j], static (a, b) => a == b ? a : '\0')
-                    .Where(static c => c != '\0')
-                    .ToArray();
-                if (common.Length == lines[i].Length - 1)
-                {
-                    return new string(common);
-                }
+                return new string(common);
             }
         }
 

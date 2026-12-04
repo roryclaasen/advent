@@ -52,16 +52,11 @@ public sealed partial class Day3Solution : IProblemSolver
 
         foreach (var instruction in instructions)
         {
+            var offset = instruction.Direction.ToVector();
+            var step = new Vector3(offset.X, -offset.Y, 1);
             for (var i = 0; i < instruction.Distance; i++)
             {
-                current = instruction.Direction switch
-                {
-                    Direction.Up => new Vector3(current.X, current.Y + 1, current.Z + 1),
-                    Direction.Right => new Vector3(current.X + 1, current.Y, current.Z + 1),
-                    Direction.Down => new Vector3(current.X, current.Y - 1, current.Z + 1),
-                    Direction.Left => new Vector3(current.X - 1, current.Y, current.Z + 1),
-                    _ => throw new InvalidOperationException()
-                };
+                current += step;
 
                 yield return current;
             }

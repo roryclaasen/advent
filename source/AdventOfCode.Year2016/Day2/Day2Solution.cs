@@ -30,21 +30,9 @@ public sealed partial class Day2Solution : IProblemSolver
         {
             foreach (var direction in line)
             {
-                switch (direction)
-                {
-                    case Direction.Up:
-                        y = Math.Max(0, y - 1);
-                        break;
-                    case Direction.Right:
-                        x = Math.Min(2, x + 1);
-                        break;
-                    case Direction.Down:
-                        y = Math.Min(2, y + 1);
-                        break;
-                    case Direction.Left:
-                        x = Math.Max(0, x - 1);
-                        break;
-                }
+                var step = direction.ToVector();
+                x = Math.Clamp(x + (int)step.X, 0, 2);
+                y = Math.Clamp(y + (int)step.Y, 0, 2);
             }
 
             sb.Append(keypad[y, x]);
@@ -72,23 +60,9 @@ public sealed partial class Day2Solution : IProblemSolver
         {
             foreach (var direction in line)
             {
-                var nextX = x;
-                var nextY = y;
-                switch (direction)
-                {
-                    case Direction.Up:
-                        nextY = Math.Max(0, y - 1);
-                        break;
-                    case Direction.Right:
-                        nextX = Math.Min(4, x + 1);
-                        break;
-                    case Direction.Down:
-                        nextY = Math.Min(4, y + 1);
-                        break;
-                    case Direction.Left:
-                        nextX = Math.Max(0, x - 1);
-                        break;
-                }
+                var step = direction.ToVector();
+                var nextX = Math.Clamp(x + (int)step.X, 0, 4);
+                var nextY = Math.Clamp(y + (int)step.Y, 0, 4);
 
                 if (keypad[nextY, nextX] != null)
                 {

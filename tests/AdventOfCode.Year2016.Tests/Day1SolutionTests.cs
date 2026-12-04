@@ -10,6 +10,7 @@ using AdventOfCode.Shared.Tests;
 public class Day1SolutionTests : SolverBaseTests<Day1Solution>
 {
     [TestMethod]
+    [DataRow("L1, L1, L1, L1", "0")]
     [DataRow("R2, L3", "5")]
     [DataRow("R2, R2, R2", "2")]
     [DataRow("R5, L5, R5, R3", "12")]

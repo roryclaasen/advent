@@ -105,7 +105,7 @@ public sealed partial class Day5Solution : IProblemSolver
 
     internal record class MapRange(long Destination, long Source, long Length) : IComparable<MapRange>
     {
-        public long MaxStart => this.Source + this.Length;
+        public SimpleRange<long> SourceRange { get; } = new(Source, checked(Source + (Length - 1)));
 
         public int CompareTo(MapRange? other)
         {
@@ -125,7 +125,7 @@ public sealed partial class Day5Solution : IProblemSolver
 
         internal bool TryGetDestination(long source, [NotNullWhen(true)] out long? destination)
         {
-            if (source < this.Source || source > this.Source + this.Length)
+            if (!this.SourceRange.Contains(source))
             {
                 destination = null;
                 return false;
@@ -140,9 +140,11 @@ public sealed partial class Day5Solution : IProblemSolver
 
     internal class TreeNode(long start, long end, int depth = 0)
     {
-        public long Start { get; } = start;
+        private readonly SimpleRange<long> range = new(start, end);
 
-        public long End { get; } = end;
+        public long Start => this.range.Start;
+
+        public long End => this.range.End;
 
         public int Depth { get; } = depth;
 
@@ -155,26 +157,37 @@ public sealed partial class Day5Solution : IProblemSolver
                 return;
             }
 
-            var mapped = new List<(long Start, long End)>();
-            var unmapped = new List<(long Start, long End)>
+            var mapped = new List<SimpleRange<long>>();
+            var unmapped = new List<SimpleRange<long>>
             {
-                (this.Start, this.End)
+                this.range
             };
 
             foreach (var map in maps[this.Depth])
             {
-                var unmappedTemp = new List<(long Start, long End)>();
-                foreach (var f in unmapped)
+                var unmappedTemp = new List<SimpleRange<long>>();
+                foreach (var fragment in unmapped)
                 {
-                    (long X, long Y) a = (f.Start, Math.Min(f.End, map.Source));
-                    (long X, long Y) b = (Math.Max(f.Start, map.Source), Math.Min(f.End, map.MaxStart));
-                    (long X, long Y) c = (Math.Max(f.Start, map.MaxStart), f.End);
+                    if (!fragment.Intersects(map.SourceRange))
+                    {
+                        unmappedTemp.Add(fragment);
+                        continue;
+                    }
 
-#pragma warning disable SA1503 // Braces should not be omitted
-                    if (a.X < a.Y) unmappedTemp.Add(a);
-                    if (b.X < b.Y) mapped.Add((b.X - map.Source + map.Destination, b.Y - map.Source + map.Destination));
-                    if (c.X < c.Y) unmappedTemp.Add(c);
-#pragma warning restore SA1503 // Braces should not be omitted
+                    var intersection = fragment.Intersection(map.SourceRange);
+                    mapped.Add(new SimpleRange<long>(
+                        intersection.Start - map.Source + map.Destination,
+                        intersection.End - map.Source + map.Destination));
+
+                    if (fragment.Start < intersection.Start)
+                    {
+                        unmappedTemp.Add(new SimpleRange<long>(fragment.Start, intersection.Start - 1));
+                    }
+
+                    if (intersection.End < fragment.End)
+                    {
+                        unmappedTemp.Add(new SimpleRange<long>(intersection.End + 1, fragment.End));
+                    }
                 }
 
                 unmapped = unmappedTemp;

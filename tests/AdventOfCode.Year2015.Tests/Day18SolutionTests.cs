@@ -9,6 +9,25 @@ using AdventOfCode.Shared.Tests;
 [TestClass]
 public class Day18SolutionTests : SolverBaseTests<Day18Solution>
 {
+    [TestMethod]
+    public void InitialLightsAreLimitedToTheConfiguredGridSize()
+    {
+        this.Solver.GridSize = 1;
+        this.Solver.Steps = 0;
+
+        Assert.AreEqual(0, this.Solver.PartOne(".#\n##"));
+    }
+
+    [TestMethod]
+    public void SingleLightHasNoNeighborsAndRemainsOnOnlyWhenStuck()
+    {
+        this.Solver.GridSize = 1;
+        this.Solver.Steps = 1;
+
+        Assert.AreEqual(0, this.Solver.PartOne("#"));
+        Assert.AreEqual(1, this.Solver.PartTwo("#"));
+    }
+
     [TestInitialize]
     public override void Initialize()
     {

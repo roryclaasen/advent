@@ -5,7 +5,6 @@ namespace AdventOfCode.Year2015;
 
 using System;
 using System.Collections.Generic;
-using System.Collections.Immutable;
 using System.Linq;
 using AdventOfCode.Problem;
 using AdventOfCode.Shared;
@@ -29,9 +28,11 @@ public sealed partial class Day24Solution : IProblemSolver
     {
         var targetWeight = packages.Sum() / groups;
 
-        for (var i = 0; i < packages.Length; i++)
+        for (var count = 1; count <= packages.Length; count++)
         {
-            var best = PickPackages(packages, i, 0, targetWeight).Min(static l => (long?)l.Product());
+            var best = packages.Combinations(count)
+                .Where(combination => combination.Sum() == targetWeight)
+                .Min(static combination => (long?)combination.Product<int, long>());
             if (best.HasValue)
             {
                 return best.Value;
@@ -39,33 +40,6 @@ public sealed partial class Day24Solution : IProblemSolver
         }
 
         throw new InvalidOperationException("No solution found");
-    }
-
-    private static IEnumerable<ImmutableList<long>> PickPackages(int[] packages, int count, int i, int targetWeight)
-    {
-        if (targetWeight == 0)
-        {
-            yield return ImmutableList.Create<long>();
-            yield break;
-        }
-
-        if (count < 0 || targetWeight < 0 || i >= packages.Length)
-        {
-            yield break;
-        }
-
-        if (packages[i] <= targetWeight)
-        {
-            foreach (var x in PickPackages(packages, count - 1, i + 1, targetWeight - packages[i]))
-            {
-                yield return x.Add(packages[i]);
-            }
-        }
-
-        foreach (var x in PickPackages(packages, count, i + 1, targetWeight))
-        {
-            yield return x;
-        }
     }
 
     private static IEnumerable<int> ParseInput(string input)

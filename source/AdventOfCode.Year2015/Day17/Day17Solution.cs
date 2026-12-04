@@ -15,48 +15,24 @@ public sealed partial class Day17Solution : IProblemSolver
 
     public object? PartOne(string input)
     {
-        var index = 0;
-        var containers = input.Lines().Select(int.Parse).ToDictionary(_ => index++, i => i);
+        var containers = input.Lines().Select(int.Parse).ToArray();
 
         var combinations = FindAllCombinations(containers, this.MaxLiters);
 
-        return combinations.Count;
+        return combinations.Count();
     }
 
     public object? PartTwo(string input)
     {
-        var index = 0;
-        var containers = input.Lines().Select(int.Parse).ToDictionary(_ => index++, i => i);
+        var containers = input.Lines().Select(int.Parse).ToArray();
 
         var combinations = FindAllCombinations(containers, this.MaxLiters);
 
-        return combinations.MinBy(c => c.Length)?.Length;
+        return combinations.FirstOrDefault()?.Length;
     }
 
-    private static List<int[]> FindAllCombinations(Dictionary<int, int> numbers, int target)
-    {
-        var combinations = new List<int[]>();
-
-        foreach (var number in numbers)
-        {
-            var remaining = target - number.Value;
-
-            if (remaining == 0)
-            {
-                combinations.Add([number.Value]);
-            }
-            else if (remaining > 0)
-            {
-                var remainingNumbers = numbers.Where(n => n.Key > number.Key).ToDictionary(n => n.Key, n => n.Value);
-                var remainingCombinations = FindAllCombinations(remainingNumbers, remaining);
-
-                foreach (var combination in remainingCombinations)
-                {
-                    combinations.Add([number.Value, .. combination]);
-                }
-            }
-        }
-
-        return combinations;
-    }
+    private static IEnumerable<int[]> FindAllCombinations(int[] numbers, int target)
+        => Enumerable.Range(1, numbers.Length)
+            .SelectMany(numbers.Combinations)
+            .Where(combination => combination.Sum() == target);
 }
