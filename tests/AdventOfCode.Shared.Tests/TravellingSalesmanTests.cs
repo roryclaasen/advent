@@ -39,13 +39,18 @@ public sealed class TravellingSalesmanTests
     [TestMethod]
     public void SolversAcceptExtremeDistancesAndRejectImpossibleEndpoints()
     {
-        List<TravellingSalesmanByRoadDistance.Road<string>> longestRoads = [new("a", "b", float.MinValue)];
-        List<TravellingSalesmanByRoadDistance.Road<string>> shortestRoads = [new("a", "b", float.MaxValue)];
+        List<Road<string>> longestRoads = [new("a", "b", float.MinValue)];
+        List<Road<string>> shortestRoads = [new("a", "b", float.MaxValue)];
         Assert.AreSequenceEqual(["a", "b"], TravellingSalesmanByRoadDistance.SolveLongest(longestRoads, "a", "b"));
         Assert.AreSequenceEqual(["a", "b"], TravellingSalesmanByRoadDistance.SolveShortest(shortestRoads, "a", "b"));
         Assert.ThrowsExactly<InvalidOperationException>(() => TravellingSalesmanByRoadDistance.SolveShortest(shortestRoads, "a", "a"));
     }
 
-    private static List<TravellingSalesmanByRoadDistance.Road<string>> CreateRoads()
-        => [new("a", "b", 1), new("a", "c", 10), new("b", "c", 2), new("c", "b", 20), new("b", "d", 30), new("c", "d", 3)];
+    private static List<Road<string>> CreateRoads() => [
+        new("a", "b", 1),
+        new("a", "c", 10),
+        new("b", "c", 2),
+        new("c", "b", 20),
+        new("b", "d", 30),
+        new("c", "d", 3)];
 }

@@ -30,8 +30,6 @@ public static class TravellingSalesmanByRoadDistance
     public static List<T> SolveShortest<T>(List<Road<T>> roads, T start, T end) where T : class
         => Solve(roads, start, end, longest: false);
 
-    public record Road<T>(T From, T To, float Distance) where T : class;
-
     private static List<T> Solve<T>(List<Road<T>> roads, T start, T end, bool longest) where T : class
     {
         ArgumentNullException.ThrowIfNull(roads, nameof(roads));
