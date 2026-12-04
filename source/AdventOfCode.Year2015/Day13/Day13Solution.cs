@@ -38,9 +38,7 @@ public sealed partial class Day13Solution : IProblemSolver
 
         // Rotating the table does not change its score, so keep one guest's seat fixed.
         var permutations = guests.EnumeratePermutations(start: guests[0]);
-        var totalHappiness = permutations
-            .Select(x => GetTotalHappiness(x, pairHappiness));
-
+        var totalHappiness = permutations.Select(x => GetTotalHappiness(x, pairHappiness));
         return totalHappiness.Max();
     }
 

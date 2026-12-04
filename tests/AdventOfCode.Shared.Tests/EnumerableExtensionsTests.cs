@@ -58,6 +58,50 @@ public sealed class EnumerableExtensionsTests
     }
 
     [TestMethod]
+    [DataRow("cab", null, null, "cab|cba|acb|abc|bca|bac")]
+    [DataRow("cab", "a", null, "acb|abc")]
+    [DataRow("cab", null, "a", "cba|bca")]
+    [DataRow("cab", "b", "c", "bac")]
+    [DataRow("ebdac", "d", "b", "deacb|decab|daecb|daceb|dceab|dcaeb")]
+    [DataRow("cab", "a", "a", null)]
+    [DataRow("", null, null, "")]
+    [DataRow("a", "a", "a", "a")]
+    [DataRow("ab", "b", "a", "ba")]
+    public void PermutationApisPreserveInputOrderAndFixedEndpoints(string input, string? start, string? end, string? expected)
+    {
+        var values = input.Select(static c => c.ToString()).ToArray();
+        var expectedPermutations = expected is null ? [] : expected.Split('|');
+        var callbackResults = new List<string>();
+
+        SinglePass(values).ForEachPermutation(
+            permutation => callbackResults.Add(string.Concat(permutation.ToArray())),
+            start,
+            end);
+
+        Assert.AreSequenceEqual(expectedPermutations, callbackResults);
+        Assert.AreSequenceEqual(expectedPermutations, values.EnumeratePermutations(start, end).Select(static p => string.Concat(p)));
+        Assert.AreEqual(input, string.Concat(values));
+    }
+
+    [TestMethod]
+    public void PermutationCallbackRejectsNullCallbacksAndPropagatesFailures()
+    {
+        string[] values = ["a", "b", "c"];
+        var failure = new InvalidOperationException("Stop processing permutations.");
+        var calls = 0;
+
+        Assert.ThrowsExactly<ArgumentNullException>(() => values.ForEachPermutation(null!));
+        var actual = Assert.ThrowsExactly<InvalidOperationException>(() => values.ForEachPermutation(_ =>
+        {
+            calls++;
+            throw failure;
+        }));
+
+        Assert.AreSame(failure, actual);
+        Assert.AreEqual(1, calls);
+    }
+
+    [TestMethod]
     public void ToRangeReadsOnlyOnePassAndRequiresExactlyTwoValues()
     {
         int[] single = [1];
