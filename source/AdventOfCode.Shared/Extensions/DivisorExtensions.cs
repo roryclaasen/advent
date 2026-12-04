@@ -5,35 +5,19 @@ namespace AdventOfCode.Shared;
 
 using System;
 using System.Collections.Generic;
+using System.Numerics;
 
 public static class DivisorExtensions
 {
-    public static IEnumerable<uint> GetFactors(this uint number)
-    {
-        var max = (uint)Math.Sqrt(number);
-
-        for (uint factor = 1; factor <= max; ++factor)
-        {
-            if (number % factor == 0)
-            {
-                yield return factor;
-                var otherFactor = number / factor;
-                if (factor != otherFactor)
-                {
-                    yield return otherFactor;
-                }
-            }
-        }
-    }
-
-    public static IEnumerable<int> GetFactors(this int number)
+    /// <summary>Enumerates positive factors in pairs, yielding square roots once. Zero has no results.</summary>
+    public static IEnumerable<TNumber> GetFactors<TNumber>(this TNumber number)
+        where TNumber : struct, IBinaryInteger<TNumber>
     {
         ArgumentOutOfRangeException.ThrowIfNegative(number, nameof(number));
-        var max = (int)Math.Sqrt(number);
 
-        for (int factor = 1; factor <= max; ++factor)
+        for (var factor = TNumber.One; factor <= number / factor; ++factor)
         {
-            if (number % factor == 0)
+            if (number % factor == TNumber.Zero)
             {
                 yield return factor;
                 var otherFactor = number / factor;

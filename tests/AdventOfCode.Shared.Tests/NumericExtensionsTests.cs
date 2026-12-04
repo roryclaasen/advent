@@ -54,4 +54,17 @@ public sealed class NumericExtensionsTests
         Assert.IsEmpty(0.GetFactors().ToArray());
         Assert.ThrowsExactly<ArgumentOutOfRangeException>(static () => (-1).GetFactors().ToArray());
     }
+
+    [TestMethod]
+    public void GetFactorsSupportsSmallWideAndArbitraryPrecisionIntegers()
+    {
+        Assert.AreSequenceEqual<byte>([1, 255, 3, 85, 5, 51, 15, 17], byte.MaxValue.GetFactors());
+        Assert.AreSequenceEqual<long>([1, 36, 2, 18, 3, 12, 4, 9, 6], 36L.GetFactors());
+        Assert.AreSequenceEqual<UInt128>([1, 36, 2, 18, 3, 12, 4, 9, 6], ((UInt128)36).GetFactors());
+        Assert.AreSequenceEqual<BigInteger>([1, 36, 2, 18, 3, 12, 4, 9, 6], new BigInteger(36).GetFactors());
+        Assert.AreSequenceEqual<ulong>([1, ulong.MaxValue], ulong.MaxValue.GetFactors().Take(2));
+        Assert.IsEmpty(BigInteger.Zero.GetFactors().ToArray());
+        Assert.ThrowsExactly<ArgumentOutOfRangeException>(static () => long.MinValue.GetFactors().ToArray());
+        Assert.ThrowsExactly<ArgumentOutOfRangeException>(static () => BigInteger.MinusOne.GetFactors().ToArray());
+    }
 }
