@@ -23,27 +23,30 @@ public static class DigitExtensions
     }
 
     /// <summary>Splits off the requested number of rightmost decimal digits, preserving the sign of each part.</summary>
-    public static (TNumber Left, TNumber Right) SplitDigits<TNumber>(this TNumber self, int length) where TNumber : struct, IBinaryInteger<TNumber>
+    public static (TNumber Quotient, TNumber Remainder) SplitDigits<TNumber>(this TNumber self, int length) where TNumber : struct, IBinaryInteger<TNumber>
     {
         ArgumentOutOfRangeException.ThrowIfNegative(length, nameof(length));
 
-        var digits = self.CountDigits();
-        ArgumentOutOfRangeException.ThrowIfGreaterThan(length, digits, nameof(length));
-
-        if (length == digits)
+        if (length == 0)
         {
-            return (TNumber.Zero, self);
+            return (self, TNumber.Zero);
         }
 
         var ten = TNumber.CreateChecked(10);
         var divisor = TNumber.One;
+        var remaining = self;
         for (var i = 0; i < length; i++)
         {
+            remaining /= ten;
+            if (remaining == TNumber.Zero)
+            {
+                ArgumentOutOfRangeException.ThrowIfGreaterThan(length, i + 1, nameof(length));
+                return (TNumber.Zero, self);
+            }
+
             divisor = checked(divisor * ten);
         }
 
-        var left = self / divisor;
-        var right = self % divisor;
-        return (left, right);
+        return TNumber.DivRem(self, divisor);
     }
 }

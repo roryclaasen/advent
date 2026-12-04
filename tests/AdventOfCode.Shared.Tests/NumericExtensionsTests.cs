@@ -45,6 +45,25 @@ public sealed class NumericExtensionsTests
     }
 
     [TestMethod]
+    public void SplitDigitsHandlesTypeBoundariesAndRejectsOversizedSplits()
+    {
+        Assert.AreEqual(((byte)2, (byte)55), byte.MaxValue.SplitDigits(2));
+        Assert.AreEqual((-9L, -223372036854775808L), long.MinValue.SplitDigits(18));
+        Assert.AreEqual((1UL, 8446744073709551615UL), ulong.MaxValue.SplitDigits(19));
+        Assert.AreEqual((long.MinValue, 0L), long.MinValue.SplitDigits(0));
+        Assert.AreEqual((0, 0), 0.SplitDigits(0));
+
+        var power = BigInteger.Pow(10, 100);
+        Assert.AreEqual((new BigInteger(10), new BigInteger(123)), (power + 123).SplitDigits(99));
+        Assert.AreEqual((BigInteger.Zero, -power), (-power).SplitDigits(101));
+
+        Assert.ThrowsExactly<ArgumentOutOfRangeException>(static () => 0.SplitDigits(2));
+        Assert.ThrowsExactly<ArgumentOutOfRangeException>(static () => byte.MaxValue.SplitDigits(4));
+        Assert.ThrowsExactly<ArgumentOutOfRangeException>(static () => long.MinValue.SplitDigits(20));
+        Assert.ThrowsExactly<ArgumentOutOfRangeException>(static () => (-123).SplitDigits(int.MaxValue));
+    }
+
+    [TestMethod]
     public void GetFactorsReturnsUniquePairsIncludingPerfectSquares()
     {
         Assert.AreSequenceEqual([1, 36, 2, 18, 3, 12, 4, 9, 6], 36.GetFactors());
