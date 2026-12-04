@@ -24,6 +24,12 @@ public sealed partial class Day7Solution : IProblemSolver
         RShift
     }
 
+    [GeneratedRegex("^(?:(?<Value>\\d+)|(?<A>\\w+)) -> (?<Output>\\w+)$", RegexOptions.Singleline)]
+    private partial Regex SetValueRegex { get; }
+
+    [GeneratedRegex("^(?:(?<Operation>NOT) (?<A>\\w+)|(?<A>\\w+) (?<Operation>AND|OR|LSHIFT|RSHIFT) (?<B>\\w+)) -> (?<Output>\\w+)$", RegexOptions.Singleline)]
+    private partial Regex BitWiseRegex { get; }
+
     public object? PartOne(string input) => this.RunInput(input)["a"];
 
     public object? PartTwo(string input)
@@ -125,7 +131,7 @@ public sealed partial class Day7Solution : IProblemSolver
     {
         foreach (var line in input.Lines())
         {
-            if (this.SetValueRegex().Match(line) is Match setValueMatch && setValueMatch.Success)
+            if (this.SetValueRegex.Match(line) is Match setValueMatch && setValueMatch.Success)
             {
                 var output = setValueMatch.Groups["Output"].Value;
                 if (ushort.TryParse(setValueMatch.Groups["Value"].Value, out var value))
@@ -141,7 +147,7 @@ public sealed partial class Day7Solution : IProblemSolver
                     throw new UnreachableException();
                 }
             }
-            else if (this.BitWiseRegex().Match(line) is Match bitWiseMatch && bitWiseMatch.Success)
+            else if (this.BitWiseRegex.Match(line) is Match bitWiseMatch && bitWiseMatch.Success)
             {
                 var a = bitWiseMatch.Groups["A"].Value;
                 var b = bitWiseMatch.Groups["B"].Value;
@@ -163,12 +169,6 @@ public sealed partial class Day7Solution : IProblemSolver
             }
         }
     }
-
-    [GeneratedRegex("^(?:(?<Value>\\d+)|(?<A>\\w+)) -> (?<Output>\\w+)$", RegexOptions.Singleline)]
-    private partial Regex SetValueRegex();
-
-    [GeneratedRegex("^(?:(?<Operation>NOT) (?<A>\\w+)|(?<A>\\w+) (?<Operation>AND|OR|LSHIFT|RSHIFT) (?<B>\\w+)) -> (?<Output>\\w+)$", RegexOptions.Singleline)]
-    private partial Regex BitWiseRegex();
 
     public abstract record InstructionBase(string Output);
 

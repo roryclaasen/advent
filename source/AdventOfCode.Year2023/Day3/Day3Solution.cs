@@ -14,6 +14,12 @@ using AdventOfCode.Shared;
 [Problem(2023, 3, "Gear Ratios")]
 public sealed partial class Day3Solution : IProblemSolver
 {
+    [GeneratedRegex(@"\d+")]
+    private static partial Regex NumberRegex { get; }
+
+    [GeneratedRegex(@"\*")]
+    private static partial Regex GearRegex { get; }
+
     public object? PartOne(string input)
     {
         var sum = 0;
@@ -21,7 +27,7 @@ public sealed partial class Day3Solution : IProblemSolver
 
         foreach (var (rowIndex, row) in grid.Index())
         {
-            foreach (var match in NumberRegex().EnumerateMatches(row))
+            foreach (var match in NumberRegex.EnumerateMatches(row))
             {
                 for (int i = 0; i < match.Length; i++)
                 {
@@ -48,7 +54,7 @@ public sealed partial class Day3Solution : IProblemSolver
         Dictionary<Vector2, (Vector2 Start, int Value)> gridNumbers = [];
         foreach (var (rowIndex, row) in grid.Index())
         {
-            foreach (var match in NumberRegex().EnumerateMatches(row))
+            foreach (var match in NumberRegex.EnumerateMatches(row))
             {
                 var start = new Vector2(match.Index, rowIndex);
                 for (int i = 0; i < match.Length; i++)
@@ -63,7 +69,7 @@ public sealed partial class Day3Solution : IProblemSolver
         var sum = 0;
         foreach (var (rowIndex, row) in grid.Index())
         {
-            foreach (var match in GearRegex().EnumerateMatches(row))
+            foreach (var match in GearRegex.EnumerateMatches(row))
             {
                 var matchVector = new Vector2(match.Index, rowIndex);
                 var adjacentNumbers = matchVector
@@ -96,10 +102,4 @@ public sealed partial class Day3Solution : IProblemSolver
 
         return grid[(int)position.Y][(int)position.X];
     }
-
-    [GeneratedRegex(@"\d+")]
-    private static partial Regex NumberRegex();
-
-    [GeneratedRegex(@"\*")]
-    private static partial Regex GearRegex();
 }

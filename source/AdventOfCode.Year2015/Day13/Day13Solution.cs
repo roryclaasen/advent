@@ -13,6 +13,9 @@ using AdventOfCode.Shared;
 [Problem(2015, 13, "Knights of the Dinner Table")]
 public sealed partial class Day13Solution : IProblemSolver
 {
+    [GeneratedRegex("(?<Guest>\\w+) would (?<gain>lose|gain) (?<happiness>\\d+) happiness units by sitting next to (?<Neighbor>\\w+)\\.")]
+    private static partial Regex GuestArrangementRegex { get; }
+
     public object? PartOne(string input) => GetOptimalHappiness([.. ParseInput(input)]);
 
     public object? PartTwo(string input)
@@ -49,7 +52,7 @@ public sealed partial class Day13Solution : IProblemSolver
     {
         foreach (var line in input.Lines())
         {
-            var match = GuestArrangementRegex().Match(line);
+            var match = GuestArrangementRegex.Match(line);
             if (match.Success)
             {
                 var guest = match.Groups["Guest"].Value;
@@ -64,9 +67,6 @@ public sealed partial class Day13Solution : IProblemSolver
             }
         }
     }
-
-    [GeneratedRegex("(?<Guest>\\w+) would (?<gain>lose|gain) (?<happiness>\\d+) happiness units by sitting next to (?<Neighbor>\\w+)\\.")]
-    private static partial Regex GuestArrangementRegex();
 
     private record GuestArrangement(string Guest, string Neighbor, int Happiness);
 }

@@ -12,6 +12,9 @@ using AdventOfCode.Shared;
 [Problem(2020, 2, "Password Philosophy")]
 public sealed partial class Day2Solution : IProblemSolver
 {
+    [GeneratedRegex("(?<Min>\\d+)-(?<Max>\\d+) (?<Character>\\w): (?<Password>\\w+)")]
+    private static partial Regex PasswordPolicyRegex { get; }
+
     public object? PartOne(string input)
     {
         var policies = ParseInput(input);
@@ -28,7 +31,7 @@ public sealed partial class Day2Solution : IProblemSolver
     {
         foreach (var line in input.Lines())
         {
-            var match = PasswordPolicyRegex().Match(line);
+            var match = PasswordPolicyRegex.Match(line);
             if (match.Success)
             {
                 var min = int.Parse(match.Groups["Min"].Value);
@@ -40,9 +43,6 @@ public sealed partial class Day2Solution : IProblemSolver
             }
         }
     }
-
-    [GeneratedRegex("(?<Min>\\d+)-(?<Max>\\d+) (?<Character>\\w): (?<Password>\\w+)")]
-    private static partial Regex PasswordPolicyRegex();
 
     private record PasswordPolicy(int Min, int Max, char Character, string Password);
 }

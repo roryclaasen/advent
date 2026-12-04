@@ -14,6 +14,9 @@ using AdventOfCode.Shared;
 [SuppressMessage("StyleCop.CSharp.LayoutRules", "SA1503:Braces should not be omitted", Justification = "Code is hard to read with braces as it's too long. And I'm too lazy to pretty it up")]
 public sealed partial class Day16Solution : IProblemSolver
 {
+    [GeneratedRegex("Sue (\\d+): (.*)")]
+    private static partial Regex AuntRegex { get; }
+
     public object? PartOne(string input)
     {
         var aunts = ParseInput(input);
@@ -100,7 +103,7 @@ public sealed partial class Day16Solution : IProblemSolver
     {
         foreach (var line in input.Lines())
         {
-            var match = AuntRegex().Match(line);
+            var match = AuntRegex.Match(line);
             var number = int.Parse(match.Groups[1].Value);
             var propertiesString = match.Groups[2].Value;
 
@@ -114,9 +117,6 @@ public sealed partial class Day16Solution : IProblemSolver
             yield return new AuntSue(number, properties);
         }
     }
-
-    [GeneratedRegex("Sue (\\d+): (.*)")]
-    private static partial Regex AuntRegex();
 
     private record AuntSue(int Number, Dictionary<string, int> Properties);
 }

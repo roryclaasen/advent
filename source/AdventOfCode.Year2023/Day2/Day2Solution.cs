@@ -46,13 +46,16 @@ public sealed partial class Day2Solution : IProblemSolver
 
     private partial record class GameReveal(int Red, int Blue, int Green)
     {
+        [GeneratedRegex("(?<amount>\\d+) (?<color>red|blue|green)")]
+        private static partial Regex ColorRegex { get; }
+
         public static GameReveal ParseInput(string input)
         {
             var red = 0;
             var blue = 0;
             var green = 0;
 
-            foreach (var match in input.Split(',').Select(static s => ColorRegex().Match(s)))
+            foreach (var match in input.Split(',').Select(static s => ColorRegex.Match(s)))
             {
                 if (!match.Success)
                 {
@@ -77,9 +80,6 @@ public sealed partial class Day2Solution : IProblemSolver
 
             return new GameReveal(red, blue, green);
         }
-
-        [GeneratedRegex("(?<amount>\\d+) (?<color>red|blue|green)")]
-        private static partial Regex ColorRegex();
     }
 
     private record Game(int Id, GameReveal[] Reveals);

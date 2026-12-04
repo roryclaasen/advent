@@ -67,9 +67,12 @@ public sealed partial class Day4Solution : IProblemSolver
 
     private partial record Room(string Name, int SectorId, string Checksum)
     {
+        [GeneratedRegex(@"^(?<name>[a-z-]+)-(?<sectorId>\d+)\[(?<checksum>[a-z]+)\]$")]
+        private static partial Regex RoomRegex { get; }
+
         public static Room Parse(string input)
         {
-            var match = RoomRegex().Match(input);
+            var match = RoomRegex.Match(input);
             if (!match.Success)
             {
                 throw new FormatException($"Failed to parse room: {input}");
@@ -77,8 +80,5 @@ public sealed partial class Day4Solution : IProblemSolver
 
             return new Room(match.Groups["name"].Value, int.Parse(match.Groups["sectorId"].Value), match.Groups["checksum"].Value);
         }
-
-        [GeneratedRegex(@"^(?<name>[a-z-]+)-(?<sectorId>\d+)\[(?<checksum>[a-z]+)\]$")]
-        private static partial Regex RoomRegex();
     }
 }

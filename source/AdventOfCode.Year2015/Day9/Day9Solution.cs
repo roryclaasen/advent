@@ -13,6 +13,9 @@ using AdventOfCode.Shared;
 [Problem(2015, 9, "All in a Single Night")]
 public sealed partial class Day9Solution : IProblemSolver
 {
+    [GeneratedRegex("^(?<From>\\w+) to (?<To>\\w+) = (?<Distance>\\d+)$")]
+    private static partial Regex InputLineRegex { get; }
+
     public object? PartOne(string input)
     {
         var roads = ParseInput(input).ToList();
@@ -29,7 +32,7 @@ public sealed partial class Day9Solution : IProblemSolver
     {
         foreach (var line in input.Lines())
         {
-            var match = InputLineRegex().Match(line);
+            var match = InputLineRegex.Match(line);
             if (!match.Success)
             {
                 throw new ValidationException($"Input line '{line}' did not match expected format.");
@@ -42,7 +45,4 @@ public sealed partial class Day9Solution : IProblemSolver
             yield return new Road<string>(to, from, distance);
         }
     }
-
-    [GeneratedRegex("^(?<From>\\w+) to (?<To>\\w+) = (?<Distance>\\d+)$")]
-    private static partial Regex InputLineRegex();
 }

@@ -12,9 +12,12 @@ using AdventOfCode.Problem;
 [Problem(2015, 12, "JSAbacusFramework.io")]
 public sealed partial class Day12Solution : IProblemSolver
 {
+    [GeneratedRegex("-?\\d+")]
+    private static partial Regex NumberRegex { get; }
+
     public object? PartOne(string input)
     {
-        var numbers = NumberRegex()
+        var numbers = NumberRegex
             .Matches(input)
             .Select(static m => int.Parse(m.Value));
         return numbers.Sum();
@@ -25,9 +28,6 @@ public sealed partial class Day12Solution : IProblemSolver
         var jsonObject = JsonNode.Parse(input) ?? throw new JsonException("Failed to parse input");
         return this.CountNumbersWithoutRed(jsonObject);
     }
-
-    [GeneratedRegex("-?\\d+")]
-    private static partial Regex NumberRegex();
 
     private int CountNumbersWithoutRed(JsonNode? node) => node switch
     {

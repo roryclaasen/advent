@@ -14,6 +14,9 @@ public sealed partial class Day14Solution : IProblemSolver
 {
     public int TotalSeconds { get; set; } = 2503;
 
+    [GeneratedRegex("(?<Name>\\w+) can fly (?<Speed>\\d+) km/s for (?<FlyTime>\\d+) seconds, but then must rest for (?<RestTime>\\d+) seconds\\.")]
+    private static partial Regex ReindeerRegex { get; }
+
     public object? PartOne(string input)
         => Parse(input).Max(r => DistanceTraveled(r, this.TotalSeconds));
 
@@ -56,7 +59,7 @@ public sealed partial class Day14Solution : IProblemSolver
     {
         foreach (var line in input.Lines())
         {
-            var match = ReindeerRegex().Match(line);
+            var match = ReindeerRegex.Match(line);
             if (match.Success)
             {
                 var name = match.Groups["Name"].Value;
@@ -67,9 +70,6 @@ public sealed partial class Day14Solution : IProblemSolver
             }
         }
     }
-
-    [GeneratedRegex("(?<Name>\\w+) can fly (?<Speed>\\d+) km/s for (?<FlyTime>\\d+) seconds, but then must rest for (?<RestTime>\\d+) seconds\\.")]
-    private static partial Regex ReindeerRegex();
 
     private record Reindeer(string Name, int Speed, int FlyTime, int RestTime);
 }

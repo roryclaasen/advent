@@ -13,6 +13,9 @@ using AdventOfCode.Shared;
 [Problem(2023, 8, "Haunted Wasteland")]
 public sealed partial class Day8Solution : IProblemSolver
 {
+    [GeneratedRegex(@"(\w{3}) = \((\w{3}), (\w{3})\)")]
+    private static partial Regex NodeMapRegex { get; }
+
     public object? PartOne(string input)
     {
         var (directions, mappings) = ParseInput(input);
@@ -67,7 +70,7 @@ public sealed partial class Day8Solution : IProblemSolver
         var mappings = new Dictionary<string, (string, string)>();
         foreach (var line in parts[1].Lines())
         {
-            var match = NodeMapRegex().Match(line);
+            var match = NodeMapRegex.Match(line);
             if (!match.Success)
             {
                 throw new FormatException($"Invalid input '{line}'");
@@ -81,7 +84,4 @@ public sealed partial class Day8Solution : IProblemSolver
 
         return (directions, mappings);
     }
-
-    [GeneratedRegex(@"(\w{3}) = \((\w{3}), (\w{3})\)")]
-    private static partial Regex NodeMapRegex();
 }

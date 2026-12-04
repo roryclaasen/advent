@@ -11,8 +11,11 @@ using AdventOfCode.Problem;
 [Problem(2024, 3, "Mull It Over")]
 public sealed partial class Day3Solution : IProblemSolver
 {
+    [GeneratedRegex(@"do\(\)|don't\(\)|mul\((\d+),(\d+)\)")]
+    private static partial Regex SequenceRegex { get; }
+
     public object? PartOne(string input)
-        => SequenceRegex()
+        => SequenceRegex
             .Matches(input)
             .Where(static m => m.Groups[0].Value.StartsWith("mul", StringComparison.Ordinal))
             .Select(static m => (int.Parse(m.Groups[1].ValueSpan), int.Parse(m.Groups[2].ValueSpan)))
@@ -22,7 +25,7 @@ public sealed partial class Day3Solution : IProblemSolver
     {
         var enabled = true;
         var total = 0;
-        foreach (var match in SequenceRegex().Matches(input).Select(static s => s))
+        foreach (var match in SequenceRegex.Matches(input).Select(static s => s))
         {
             if (match.Groups[0].Value.Equals("do()", StringComparison.Ordinal))
             {
@@ -40,7 +43,4 @@ public sealed partial class Day3Solution : IProblemSolver
 
         return total;
     }
-
-    [GeneratedRegex(@"do\(\)|don't\(\)|mul\((\d+),(\d+)\)")]
-    private static partial Regex SequenceRegex();
 }

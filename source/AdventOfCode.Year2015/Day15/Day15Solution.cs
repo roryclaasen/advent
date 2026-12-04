@@ -14,6 +14,9 @@ public sealed partial class Day15Solution : IProblemSolver
 {
     private const int MaxTeaspoons = 100;
 
+    [GeneratedRegex("(?<name>\\w+): capacity (?<capacity>-?\\d+), durability (?<durability>-?\\d+), flavor (?<flavor>-?\\d+), texture (?<texture>-?\\d+), calories (?<calories>-?\\d+)")]
+    private static partial Regex IngredientRegex { get; }
+
     public object? PartOne(string input)
     {
         var ingredients = ParseInput(input);
@@ -55,7 +58,7 @@ public sealed partial class Day15Solution : IProblemSolver
     {
         foreach (var line in input.Lines())
         {
-            var match = IngredientRegex().Match(line);
+            var match = IngredientRegex.Match(line);
             if (!match.Success)
             {
                 throw new FormatException($"Failed to parse line '{line}'");
@@ -71,9 +74,6 @@ public sealed partial class Day15Solution : IProblemSolver
             yield return new Ingredient(name, capacity, durability, flavor, texture, calories);
         }
     }
-
-    [GeneratedRegex("(?<name>\\w+): capacity (?<capacity>-?\\d+), durability (?<durability>-?\\d+), flavor (?<flavor>-?\\d+), texture (?<texture>-?\\d+), calories (?<calories>-?\\d+)")]
-    private static partial Regex IngredientRegex();
 
     private record class Ingredient(string Name, int Capacity, int Durability, int Flavor, int Texture, int Calories);
 }

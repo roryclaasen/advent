@@ -13,6 +13,9 @@ using AdventOfCode.Shared;
 [Problem(2015, 23, "Opening the Turing Lock")]
 public sealed partial class Day23Solution : IProblemSolver
 {
+    [GeneratedRegex("^(?<operation>\\w+) (?<register>[ab])?(, )?(?<offset>[+-]\\d+)?$")]
+    private static partial Regex InstructionRegex { get; }
+
     public object? PartOne(string input)
     {
         var instructions = ParseInput(input).ToArray();
@@ -86,7 +89,7 @@ public sealed partial class Day23Solution : IProblemSolver
     {
         foreach (var line in input.Lines())
         {
-            var match = InstructionRegex().Match(line);
+            var match = InstructionRegex.Match(line);
             if (!match.Success)
             {
                 throw new FormatException($"Failed to parse instruction: {line}");
@@ -99,9 +102,6 @@ public sealed partial class Day23Solution : IProblemSolver
             yield return new Instruction(operation, register, offset);
         }
     }
-
-    [GeneratedRegex("^(?<operation>\\w+) (?<register>[ab])?(, )?(?<offset>[+-]\\d+)?$")]
-    private static partial Regex InstructionRegex();
 
     private record Instruction(string Operation, string Register, int Offset);
 }

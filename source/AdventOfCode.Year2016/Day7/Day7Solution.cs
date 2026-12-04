@@ -12,6 +12,9 @@ using AdventOfCode.Shared;
 [Problem(2016, 7, "Internet Protocol Version 7")]
 public sealed partial class Day7Solution : IProblemSolver
 {
+    [GeneratedRegex(@"(?<address>[a-z]+)(?:\[(?<hypernet>[a-z]+)\])?")]
+    private static partial Regex IPv7Regex { get; }
+
     public object? PartOne(string input) => ParseInput(input).Count(static ipv7 => ipv7.SupportsTLS());
 
     public object? PartTwo(string input) => ParseInput(input).Count(static ipv7 => ipv7.SupportsSSL());
@@ -20,7 +23,7 @@ public sealed partial class Day7Solution : IProblemSolver
     {
         foreach (var line in input.Lines())
         {
-            var matches = IPv7Regex().Matches(line);
+            var matches = IPv7Regex.Matches(line);
             var succesfulMatches = matches.Where(static m => m.Success);
             if (succesfulMatches.Any())
             {
@@ -30,9 +33,6 @@ public sealed partial class Day7Solution : IProblemSolver
             }
         }
     }
-
-    [GeneratedRegex(@"(?<address>[a-z]+)(?:\[(?<hypernet>[a-z]+)\])?")]
-    private static partial Regex IPv7Regex();
 
     private record class IPv7Address(string[] Address, string[] HypernetSequence)
     {

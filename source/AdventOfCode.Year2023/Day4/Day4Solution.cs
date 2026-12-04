@@ -13,6 +13,9 @@ using AdventOfCode.Shared;
 [Problem(2023, 4, "Scratchcards")]
 public sealed partial class Day4Solution : IProblemSolver
 {
+    [GeneratedRegex(@"Card +(?<Id>\d+):(?<Winning>(?: +\d+)+) \|(?<Picked>(?: +\d+)+)")]
+    private static partial Regex CardRegex { get; }
+
     public object? PartOne(string input)
     {
         static int CalculatePoints(ScratchCard card)
@@ -54,7 +57,7 @@ public sealed partial class Day4Solution : IProblemSolver
     {
         foreach (var line in input.Lines())
         {
-            var match = CardRegex().Match(line);
+            var match = CardRegex.Match(line);
             if (match.Success)
             {
                 var id = int.Parse(match.Groups["Id"].Value);
@@ -68,9 +71,6 @@ public sealed partial class Day4Solution : IProblemSolver
             }
         }
     }
-
-    [GeneratedRegex(@"Card +(?<Id>\d+):(?<Winning>(?: +\d+)+) \|(?<Picked>(?: +\d+)+)")]
-    private static partial Regex CardRegex();
 
     private record ScratchCard(int Id, IReadOnlyCollection<int> WinningNumbers, IReadOnlyCollection<int> PickedNumbers)
     {
