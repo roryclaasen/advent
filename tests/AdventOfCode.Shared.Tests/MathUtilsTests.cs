@@ -62,15 +62,6 @@ public sealed class MathUtilsTests
     }
 
     [TestMethod]
-    public void GcdPreservesFractionalInputsAndRejectsNonfiniteValues()
-    {
-        Assert.AreEqual(0.5, MathUtils.Gcd(1.5, 1));
-        Assert.AreEqual(0.5, MathUtils.Gcd(1.5, -1));
-        Assert.ThrowsExactly<ArgumentOutOfRangeException>(static () => MathUtils.Gcd(double.NaN, 1));
-        Assert.ThrowsExactly<ArgumentOutOfRangeException>(static () => MathUtils.Gcd(1, double.PositiveInfinity));
-    }
-
-    [TestMethod]
     [DataRow(6, 8, 24)]
     [DataRow(-6, 8, 24)]
     [DataRow(6, -8, 24)]
@@ -91,6 +82,15 @@ public sealed class MathUtilsTests
         Assert.AreEqual(6, MathUtils.Lcm(single));
         Assert.ThrowsExactly<OverflowException>(static () => MathUtils.Lcm(int.MaxValue, 2));
         Assert.ThrowsExactly<InvalidOperationException>(static () => MathUtils.Lcm(Array.Empty<int>()));
+    }
+
+    [TestMethod]
+    public void LcmSupportsUnsignedAndLargeIntegers()
+    {
+        Assert.AreEqual(24U, MathUtils.Lcm(6U, 8U));
+        var factor = BigInteger.Pow(10, 100);
+        Assert.AreEqual(factor * 6, MathUtils.Lcm(factor * 2, factor * 3));
+        Assert.AreEqual(factor * 6, MathUtils.Lcm(new[] { factor * 2, factor * 3 }));
     }
 
     [TestMethod]

@@ -38,28 +38,18 @@ public static class MathUtils
     }
 
     /// <summary>
-    /// Returns the greatest common divisor of two numbers.
+    /// Returns the greatest common divisor of two integers.
     /// </summary>
     /// <typeparam name="TNumber">The number type to use.</typeparam>
     /// <param name="a">The first number.</param>
     /// <param name="b">The second number.</param>
     /// <returns>The nonnegative greatest common divisor, or zero when both inputs are zero.</returns>
     /// <exception cref="OverflowException">The positive divisor does not fit in the number type.</exception>
-    public static TNumber Gcd<TNumber>(TNumber a, TNumber b) where TNumber : struct, INumber<TNumber>
+    public static TNumber Gcd<TNumber>(TNumber a, TNumber b) where TNumber : struct, IBinaryInteger<TNumber>
     {
-        if (!TNumber.IsFinite(a))
-        {
-            throw new ArgumentOutOfRangeException(nameof(a), "The number must be finite.");
-        }
-
-        if (!TNumber.IsFinite(b))
-        {
-            throw new ArgumentOutOfRangeException(nameof(b), "The number must be finite.");
-        }
-
         while (b != TNumber.Zero)
         {
-            if (TNumber.IsInteger(a) && (b == TNumber.One || (TNumber.IsNegative(b) && b == -TNumber.One)))
+            if (b == TNumber.One || (TNumber.IsNegative(b) && b == -TNumber.One))
             {
                 return TNumber.One;
             }
@@ -71,25 +61,25 @@ public static class MathUtils
     }
 
     /// <summary>
-    /// Returns the least common multiple of two numbers.
+    /// Returns the least common multiple of two integers.
     /// </summary>
     /// <typeparam name="TNumber">The number type to use.</typeparam>
     /// <param name="a">The first number.</param>
     /// <param name="b">The second number.</param>
     /// <returns>The nonnegative least common multiple, or zero when either input is zero.</returns>
     /// <exception cref="OverflowException">The result does not fit in the number type.</exception>
-    public static TNumber Lcm<TNumber>(TNumber a, TNumber b) where TNumber : struct, INumber<TNumber>
+    public static TNumber Lcm<TNumber>(TNumber a, TNumber b) where TNumber : struct, IBinaryInteger<TNumber>
         => a == TNumber.Zero || b == TNumber.Zero
             ? TNumber.Zero
             : TNumber.Abs(checked((a / Gcd(a, b)) * b));
 
     /// <summary>
-    /// Returns the least common multiple of a collection of numbers.
+    /// Returns the least common multiple of a collection of integers.
     /// </summary>
     /// <typeparam name="TNumber">The number type to use.</typeparam>
     /// <param name="numbers">The collection of numbers.</param>
     /// <returns>The least common multiple.</returns>
-    public static TNumber Lcm<TNumber>(IEnumerable<TNumber> numbers) where TNumber : struct, INumber<TNumber>
+    public static TNumber Lcm<TNumber>(IEnumerable<TNumber> numbers) where TNumber : struct, IBinaryInteger<TNumber>
         => TNumber.Abs(numbers.Aggregate(Lcm));
 
     /// <summary>
