@@ -11,6 +11,34 @@ using System.Numerics;
 public sealed class MathUtilsTests
 {
     [TestMethod]
+    [DataRow(0, 0)]
+    [DataRow(7, 7)]
+    [DataRow(8, 10)]
+    [DataRow(123, 173)]
+    [DataRow(173, 255)]
+    [DataRow(134217728, 1000000000)]
+    public void ToOctalDigitsConvertsNumbersAndPreservesZeroDigits(int value, int expected)
+    {
+        Assert.AreEqual(expected, MathUtils.ToOctalDigits(value));
+    }
+
+    [TestMethod]
+    public void ToOctalDigitsSupportsUnsignedAndLargeIntegerTypes()
+    {
+        Assert.AreEqual(173U, MathUtils.ToOctalDigits(123U));
+        Assert.AreEqual(1000000000000000000L, MathUtils.ToOctalDigits(1L << 54));
+        Assert.AreEqual(BigInteger.Pow(10, 30), MathUtils.ToOctalDigits(BigInteger.One << 90));
+    }
+
+    [TestMethod]
+    public void ToOctalDigitsRejectsNegativeInputsAndOverflow()
+    {
+        Assert.ThrowsExactly<ArgumentOutOfRangeException>(static () => MathUtils.ToOctalDigits(-1));
+        Assert.ThrowsExactly<OverflowException>(static () => MathUtils.ToOctalDigits(1 << 30));
+        Assert.ThrowsExactly<OverflowException>(static () => MathUtils.ToOctalDigits(1L << 57));
+    }
+
+    [TestMethod]
     [DataRow(54, 24, 6)]
     [DataRow(-54, 24, 6)]
     [DataRow(54, -24, 6)]

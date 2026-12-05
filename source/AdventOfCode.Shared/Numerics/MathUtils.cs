@@ -10,6 +10,33 @@ using System.Numerics;
 
 public static class MathUtils
 {
+    /// <summary>Returns the octal digits of a nonnegative integer as a decimal integer.</summary>
+    /// <exception cref="ArgumentOutOfRangeException">The input is negative.</exception>
+    /// <exception cref="OverflowException">The octal digits do not fit in the number type.</exception>
+    public static TNumber ToOctalDigits<TNumber>(TNumber value) where TNumber : struct, IBinaryInteger<TNumber>
+    {
+        ArgumentOutOfRangeException.ThrowIfNegative(value, nameof(value));
+
+        var eight = TNumber.CreateChecked(8);
+        var ten = TNumber.CreateChecked(10);
+        var result = TNumber.Zero;
+        var place = TNumber.One;
+
+        while (value > TNumber.Zero)
+        {
+            var (quotient, digit) = TNumber.DivRem(value, eight);
+            value = quotient;
+            result = checked(result + (digit * place));
+
+            if (value > TNumber.Zero)
+            {
+                place = checked(place * ten);
+            }
+        }
+
+        return result;
+    }
+
     /// <summary>
     /// Returns the greatest common divisor of two numbers.
     /// </summary>
