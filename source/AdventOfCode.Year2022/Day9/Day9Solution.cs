@@ -6,7 +6,6 @@ namespace AdventOfCode.Year2022;
 using System;
 using System.Collections.Generic;
 using System.Linq;
-using System.Numerics;
 using AdventOfCode.Problem;
 using AdventOfCode.Shared;
 
@@ -28,9 +27,9 @@ public sealed partial class Day9Solution : IProblemSolver
 
     private static int GetTailMovements(int numberOfKnots, IEnumerable<Instruction> instructions)
     {
-        Vector2[] knots = new Vector2[numberOfKnots];
+        IntVector2[] knots = new IntVector2[numberOfKnots];
 
-        var tailPositions = new List<Vector2> { Vector2.Zero };
+        var tailPositions = new List<IntVector2> { IntVector2.Zero };
         foreach (var (direction, steps) in instructions)
         {
             for (var i = 0; i < steps; i++)
@@ -38,16 +37,16 @@ public sealed partial class Day9Solution : IProblemSolver
                 switch (direction)
                 {
                     case Direction.Up:
-                        knots[0] += Vector2.UnitY;
+                        knots[0] += IntVector2.UnitY;
                         break;
                     case Direction.Down:
-                        knots[0] -= Vector2.UnitY;
+                        knots[0] -= IntVector2.UnitY;
                         break;
                     case Direction.Left:
-                        knots[0] -= Vector2.UnitX;
+                        knots[0] -= IntVector2.UnitX;
                         break;
                     case Direction.Right:
-                        knots[0] += Vector2.UnitX;
+                        knots[0] += IntVector2.UnitX;
                         break;
                     default:
                         throw new FormatException("Unknown direction");
@@ -58,7 +57,7 @@ public sealed partial class Day9Solution : IProblemSolver
                     var head = knots[k - 1];
                     var tail = knots[k];
 
-                    if (Vector2.Distance(head, tail) < 2)
+                    if (Math.Abs((long)head.X - tail.X) <= 1 && Math.Abs((long)head.Y - tail.Y) <= 1)
                     {
                         continue;
                     }
@@ -73,17 +72,17 @@ public sealed partial class Day9Solution : IProblemSolver
         return tailPositions.Distinct().Count();
     }
 
-    private static Vector2 MoveKnot(Vector2 head, Vector2 tail)
+    private static IntVector2 MoveKnot(IntVector2 head, IntVector2 tail)
     {
         if (head.X != tail.X)
         {
             if (head.X > tail.X)
             {
-                tail += Vector2.UnitX;
+                tail += IntVector2.UnitX;
             }
             else
             {
-                tail -= Vector2.UnitX;
+                tail -= IntVector2.UnitX;
             }
         }
 
@@ -91,11 +90,11 @@ public sealed partial class Day9Solution : IProblemSolver
         {
             if (head.Y > tail.Y)
             {
-                tail += Vector2.UnitY;
+                tail += IntVector2.UnitY;
             }
             else
             {
-                tail -= Vector2.UnitY;
+                tail -= IntVector2.UnitY;
             }
         }
 

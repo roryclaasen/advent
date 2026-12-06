@@ -6,7 +6,6 @@ namespace AdventOfCode.Year2025;
 using System;
 using System.Collections.Generic;
 using System.Collections.Immutable;
-using System.Numerics;
 using AdventOfCode.Problem;
 using AdventOfCode.Shared;
 
@@ -20,10 +19,10 @@ public sealed partial class Day9Solution : IProblemSolver
         var maxArea = 0L;
         foreach (var (point1, point2) in redTiles.Combinations(2))
         {
-            long minX = (long)Math.Min(point1.X, point2.X);
-            long maxX = (long)Math.Max(point1.X, point2.X);
-            long minY = (long)Math.Min(point1.Y, point2.Y);
-            long maxY = (long)Math.Max(point1.Y, point2.Y);
+            long minX = Math.Min(point1.X, point2.X);
+            long maxX = Math.Max(point1.X, point2.X);
+            long minY = Math.Min(point1.Y, point2.Y);
+            long maxY = Math.Max(point1.Y, point2.Y);
 
             if (minX == maxX || minY == maxY)
             {
@@ -45,10 +44,10 @@ public sealed partial class Day9Solution : IProblemSolver
 
         foreach (var (p1, p2) in redTiles.Combinations(2))
         {
-            long minX = (long)Math.Min(p1.X, p2.X);
-            long maxX = (long)Math.Max(p1.X, p2.X);
-            long minY = (long)Math.Min(p1.Y, p2.Y);
-            long maxY = (long)Math.Max(p1.Y, p2.Y);
+            long minX = Math.Min(p1.X, p2.X);
+            long maxX = Math.Max(p1.X, p2.X);
+            long minY = Math.Min(p1.Y, p2.Y);
+            long maxY = Math.Max(p1.Y, p2.Y);
 
             if (minX == maxX || minY == maxY)
             {
@@ -73,7 +72,7 @@ public sealed partial class Day9Solution : IProblemSolver
         return maxArea;
     }
 
-    private static List<Edge> BuildEdges(ImmutableArray<Vector2> redTiles)
+    private static List<Edge> BuildEdges(ImmutableArray<IntVector2> redTiles)
     {
         var edges = new List<Edge>(redTiles.Length);
 
@@ -87,7 +86,7 @@ public sealed partial class Day9Solution : IProblemSolver
         return edges;
     }
 
-    private static bool IsRectangleInsidePolygon(long minX, long maxX, long minY, long maxY, IEnumerable<Edge> edges, ImmutableArray<Vector2> redTiles)
+    private static bool IsRectangleInsidePolygon(long minX, long maxX, long minY, long maxY, IEnumerable<Edge> edges, ImmutableArray<IntVector2> redTiles)
     {
         if (!IsPointInsideOrOnPolygon(minX, minY, edges, redTiles) ||
             !IsPointInsideOrOnPolygon(maxX, minY, edges, redTiles) ||
@@ -108,11 +107,11 @@ public sealed partial class Day9Solution : IProblemSolver
         return true;
     }
 
-    private static bool IsPointInsideOrOnPolygon(long px, long py, IEnumerable<Edge> edges, ImmutableArray<Vector2> redTiles)
+    private static bool IsPointInsideOrOnPolygon(long px, long py, IEnumerable<Edge> edges, ImmutableArray<IntVector2> redTiles)
     {
         foreach (var tile in redTiles)
         {
-            if ((long)tile.X == px && (long)tile.Y == py)
+            if (tile.X == px && tile.Y == py)
             {
                 return true;
             }
@@ -140,10 +139,10 @@ public sealed partial class Day9Solution : IProblemSolver
 
     private static bool IsPointOnEdge(long px, long py, Edge edge)
     {
-        long x1 = (long)edge.Start.X;
-        long y1 = (long)edge.Start.Y;
-        long x2 = (long)edge.End.X;
-        long y2 = (long)edge.End.Y;
+        long x1 = edge.Start.X;
+        long y1 = edge.Start.Y;
+        long x2 = edge.End.X;
+        long y2 = edge.End.Y;
 
         if (edge.IsHorizontal)
         {
@@ -157,9 +156,9 @@ public sealed partial class Day9Solution : IProblemSolver
 
     private static bool RayCrossesEdge(long px, long py, Edge edge)
     {
-        long x1 = (long)edge.Start.X;
-        long y1 = (long)edge.Start.Y;
-        long y2 = (long)edge.End.Y;
+        long x1 = edge.Start.X;
+        long y1 = edge.Start.Y;
+        long y2 = edge.End.Y;
 
         if (edge.IsHorizontal)
         {
@@ -180,8 +179,8 @@ public sealed partial class Day9Solution : IProblemSolver
 
     private static bool EdgeCrossesRectangleInterior(Edge edge, long minX, long maxX, long minY, long maxY)
     {
-        long x1 = (long)edge.Start.X, y1 = (long)edge.Start.Y;
-        long x2 = (long)edge.End.X, y2 = (long)edge.End.Y;
+        long x1 = edge.Start.X, y1 = edge.Start.Y;
+        long x2 = edge.End.X, y2 = edge.End.Y;
 
         if (edge.IsHorizontal)
         {
@@ -209,18 +208,18 @@ public sealed partial class Day9Solution : IProblemSolver
         return false;
     }
 
-    private static ImmutableArray<Vector2> ParseInput(string input)
+    private static ImmutableArray<IntVector2> ParseInput(string input)
     {
-        var redTiles = ImmutableArray.CreateBuilder<Vector2>();
+        var redTiles = ImmutableArray.CreateBuilder<IntVector2>();
         foreach (var line in input.EnumerateLines())
         {
-            redTiles.Add(line.ToVector2());
+            redTiles.Add(line.ToIntVector2());
         }
 
         return redTiles.ToImmutable();
     }
 
-    private readonly record struct Edge(Vector2 Start, Vector2 End)
+    private readonly record struct Edge(IntVector2 Start, IntVector2 End)
     {
         public bool IsHorizontal => this.Start.Y == this.End.Y;
     }

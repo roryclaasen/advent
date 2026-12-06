@@ -51,7 +51,7 @@ public sealed class EnumerableExtensionsTests
         Assert.AreSequenceEqual(["abcd", "acbd"], values.EnumeratePermutations("a", "d").Select(p => string.Concat(p)));
         Assert.IsEmpty(values.EnumeratePermutations("a", "a").ToArray());
         Assert.AreSequenceEqual(["a"], single.EnumeratePermutations("a", "a").Select(p => string.Concat(p)));
-        Assert.AreEqual(0, Array.Empty<string>().EnumeratePermutations().Single().Count);
+        Assert.IsEmpty(Array.Empty<string>().EnumeratePermutations().Single());
         Assert.ThrowsExactly<ArgumentException>(() => values.EnumeratePermutations("missing").ToArray());
         Assert.ThrowsExactly<ArgumentException>(() => values.EnumeratePermutations(end: "missing").ToArray());
         Assert.ThrowsExactly<ArgumentException>(() => duplicates.EnumeratePermutations().ToArray());

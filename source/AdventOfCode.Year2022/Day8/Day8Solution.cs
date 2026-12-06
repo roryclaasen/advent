@@ -134,9 +134,9 @@ public sealed partial class Day8Solution : IProblemSolver
     {
         var results = new List<Cell>();
 
-        var step = direction.ToVector();
-        var xStep = (int)step.X;
-        var yStep = (int)step.Y;
+        var step = direction.ToIntVector();
+        var xStep = step.X;
+        var yStep = step.Y;
 
         for (var i = 0; i < Math.Max(grid.Width, grid.Height); i++)
         {

@@ -6,7 +6,6 @@ namespace AdventOfCode.Year2024;
 using System;
 using System.Collections.Generic;
 using System.Linq;
-using System.Numerics;
 using AdventOfCode.Problem;
 using AdventOfCode.Shared;
 
@@ -17,8 +16,8 @@ public sealed partial class Day8Solution : IProblemSolver
     {
         var (antentas, width, height) = ParseInput(input);
 
-        var antinodes = new HashSet<Vector2>();
-        void AddAntinode(Vector2 a, Vector2 b)
+        var antinodes = new HashSet<IntVector2>();
+        void AddAntinode(IntVector2 a, IntVector2 b)
         {
             var c = GetAntinode(a, b);
             if (c.WithinBounds(width, height))
@@ -40,8 +39,8 @@ public sealed partial class Day8Solution : IProblemSolver
     {
         var (antennas, width, height) = ParseInput(input);
 
-        var antinodes = new HashSet<Vector2>();
-        void AddAntinodes(Vector2 a, Vector2 b)
+        var antinodes = new HashSet<IntVector2>();
+        void AddAntinodes(IntVector2 a, IntVector2 b)
         {
             do
             {
@@ -61,11 +60,11 @@ public sealed partial class Day8Solution : IProblemSolver
         return antinodes.Count;
     }
 
-    private static Vector2 GetAntinode(Vector2 a, Vector2 b) => (2 * a) - b;
+    private static IntVector2 GetAntinode(IntVector2 a, IntVector2 b) => (2 * a) - b;
 
     private static InputData ParseInput(string input)
     {
-        static IEnumerable<(char Frequency, Vector2 Position)> GetAntennas(IEnumerable<string> lines)
+        static IEnumerable<(char Frequency, IntVector2 Position)> GetAntennas(IEnumerable<string> lines)
         {
             foreach (var (y, line) in lines.Index())
             {
@@ -76,7 +75,7 @@ public sealed partial class Day8Solution : IProblemSolver
                         continue;
                     }
 
-                    yield return (c, new Vector2(x, y));
+                    yield return (c, new IntVector2(x, y));
                 }
             }
         }
@@ -85,5 +84,5 @@ public sealed partial class Day8Solution : IProblemSolver
         return new InputData(GetAntennas(lines).ToLookup(static a => a.Frequency, static a => a.Position), lines[0].Length, lines.Length);
     }
 
-    private record struct InputData(ILookup<char, Vector2> Antennas, int Width, int Height);
+    private record struct InputData(ILookup<char, IntVector2> Antennas, int Width, int Height);
 }

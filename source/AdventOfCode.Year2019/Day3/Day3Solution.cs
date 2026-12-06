@@ -6,7 +6,6 @@ namespace AdventOfCode.Year2019;
 using System;
 using System.Collections.Generic;
 using System.Linq;
-using System.Numerics;
 using AdventOfCode.Problem;
 using AdventOfCode.Shared;
 
@@ -20,7 +19,8 @@ public sealed partial class Day3Solution : IProblemSolver
         var wire1Path = GetPath(wires[0]);
         var wire2Path = GetPath(wires[1]);
         return wire1Path
-            .Intersect(wire2Path, new Vector3ComparerAsVector2())
+            .Select(static point => point.Position)
+            .Intersect(wire2Path.Select(static point => point.Position))
             .Min(static s => Math.Abs(s.X) + Math.Abs(s.Y));
     }
 
@@ -35,30 +35,32 @@ public sealed partial class Day3Solution : IProblemSolver
             .Min(point => wire1Steps[point] + wire2Steps[point]);
     }
 
-    private static Dictionary<Vector2, float> GetFirstSteps(IEnumerable<Instruction> instructions)
+    private static Dictionary<IntVector2, int> GetFirstSteps(IEnumerable<Instruction> instructions)
     {
-        var steps = new Dictionary<Vector2, float>();
-        foreach (var point in GetPath(instructions))
+        var steps = new Dictionary<IntVector2, int>();
+        foreach (var (position, stepCount) in GetPath(instructions))
         {
-            steps.TryAdd(new Vector2(point.X, point.Y), point.Z);
+            steps.TryAdd(position, stepCount);
         }
 
         return steps;
     }
 
-    private static IEnumerable<Vector3> GetPath(IEnumerable<Instruction> instructions)
+    private static IEnumerable<(IntVector2 Position, int Steps)> GetPath(IEnumerable<Instruction> instructions)
     {
-        var current = Vector3.Zero;
+        var current = IntVector2.Zero;
+        var steps = 0;
 
         foreach (var instruction in instructions)
         {
-            var offset = instruction.Direction.ToVector();
-            var step = new Vector3(offset.X, -offset.Y, 1);
+            var offset = instruction.Direction.ToIntVector();
+            var step = new IntVector2(offset.X, -offset.Y);
             for (var i = 0; i < instruction.Distance; i++)
             {
                 current += step;
+                steps++;
 
-                yield return current;
+                yield return (current, steps);
             }
         }
     }
@@ -73,11 +75,4 @@ public sealed partial class Day3Solution : IProblemSolver
     }
 
     private record Instruction(Direction Direction, int Distance);
-
-    private class Vector3ComparerAsVector2 : IEqualityComparer<Vector3>
-    {
-        public bool Equals(Vector3 a, Vector3 b) => a.X == b.X && a.Y == b.Y;
-
-        public int GetHashCode(Vector3 obj) => HashCode.Combine(obj.X, obj.Y);
-    }
 }

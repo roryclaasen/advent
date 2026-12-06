@@ -4,7 +4,6 @@
 namespace AdventOfCode.Year2025;
 
 using System.Linq;
-using System.Numerics;
 using AdventOfCode.Problem;
 using AdventOfCode.Shared;
 using CommunityToolkit.HighPerformance;
@@ -44,10 +43,10 @@ public sealed partial class Day4Solution : IProblemSolver
                 }
 
                 var currentCount = 0;
-                var position = new Vector2(x, y);
+                var position = new IntVector2(x, y);
                 foreach (var p in position.EightNeighbors().Where(p => p.WithinBounds(width, height)))
                 {
-                    if (map[(int)p.Y, (int)p.X])
+                    if (map[p.Y, p.X])
                     {
                         currentCount++;
                     }

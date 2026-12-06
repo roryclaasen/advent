@@ -5,7 +5,6 @@ namespace AdventOfCode.Shared;
 
 using System;
 using System.Collections.Generic;
-using System.Numerics;
 using System.Text;
 using CommunityToolkit.HighPerformance;
 
@@ -189,7 +188,7 @@ public static class MatrixExtensions
         return count;
     }
 
-    public static int Count<T>(this T[,] source, Func<T, Vector2, bool> predict)
+    public static int Count<T>(this T[,] source, Func<T, IntVector2, bool> predict)
     {
         ArgumentNullException.ThrowIfNull(source, nameof(source));
         ArgumentNullException.ThrowIfNull(predict, nameof(predict));
@@ -199,7 +198,7 @@ public static class MatrixExtensions
         {
             for (var x = 0; x < source.GetLength(1); x++)
             {
-                if (predict(source[y, x], new Vector2(x, y)))
+                if (predict(source[y, x], new IntVector2(x, y)))
                 {
                     count++;
                 }

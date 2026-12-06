@@ -30,9 +30,9 @@ public sealed partial class Day2Solution : IProblemSolver
         {
             foreach (var direction in line)
             {
-                var step = direction.ToVector();
-                x = Math.Clamp(x + (int)step.X, 0, 2);
-                y = Math.Clamp(y + (int)step.Y, 0, 2);
+                var step = direction.ToIntVector();
+                x = Math.Clamp(x + step.X, 0, 2);
+                y = Math.Clamp(y + step.Y, 0, 2);
             }
 
             sb.Append(keypad[y, x]);
@@ -60,9 +60,9 @@ public sealed partial class Day2Solution : IProblemSolver
         {
             foreach (var direction in line)
             {
-                var step = direction.ToVector();
-                var nextX = Math.Clamp(x + (int)step.X, 0, 4);
-                var nextY = Math.Clamp(y + (int)step.Y, 0, 4);
+                var step = direction.ToIntVector();
+                var nextX = Math.Clamp(x + step.X, 0, 4);
+                var nextY = Math.Clamp(y + step.Y, 0, 4);
 
                 if (keypad[nextY, nextX] != null)
                 {

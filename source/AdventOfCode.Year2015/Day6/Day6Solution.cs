@@ -18,12 +18,12 @@ public sealed partial class Day6Solution : IProblemSolver
             var instructions = line.Split(' ');
             var isToggle = instructions[0] == "toggle";
             var action = isToggle ? "toggle" : instructions[1];
-            var start = instructions[isToggle ? 1 : 2].ToVector2();
-            var end = instructions[isToggle ? 3 : 4].ToVector2();
+            var start = instructions[isToggle ? 1 : 2].ToIntVector2();
+            var end = instructions[isToggle ? 3 : 4].ToIntVector2();
 
-            for (var x = (int)start.X; x <= end.X; x++)
+            for (var x = start.X; x <= end.X; x++)
             {
-                for (var y = (int)start.Y; y <= end.Y; y++)
+                for (var y = start.Y; y <= end.Y; y++)
                 {
                     if (isToggle)
                     {
@@ -52,12 +52,12 @@ public sealed partial class Day6Solution : IProblemSolver
             var instructions = line.Split(' ');
             var isToggle = instructions[0] == "toggle";
             var action = isToggle ? "toggle" : instructions[1];
-            var start = instructions[isToggle ? 1 : 2].ToVector2();
-            var end = instructions[isToggle ? 3 : 4].ToVector2();
+            var start = instructions[isToggle ? 1 : 2].ToIntVector2();
+            var end = instructions[isToggle ? 3 : 4].ToIntVector2();
 
-            for (var x = (int)start.X; x <= end.X; x++)
+            for (var x = start.X; x <= end.X; x++)
             {
-                for (var y = (int)start.Y; y <= end.Y; y++)
+                for (var y = start.Y; y <= end.Y; y++)
                 {
                     if (isToggle)
                     {

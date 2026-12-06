@@ -10,12 +10,30 @@ using CommunityToolkit.HighPerformance;
 
 public static class SpanExtensions
 {
+    public static IntVector2 ToIntVector2(this ReadOnlySpan<char> span)
+    {
+        var cords = span.Split(',');
+
+        var x = cords.MoveNext() ? cords.Current : throw new FormatException($"Invalid {nameof(IntVector2)} format.");
+        var y = cords.MoveNext() ? cords.Current : throw new FormatException($"Invalid {nameof(IntVector2)} format.");
+        if (cords.MoveNext())
+        {
+            throw new FormatException($"Invalid {nameof(IntVector2)} format.");
+        }
+
+        return new IntVector2(GetNumber<int>(span[x]), GetNumber<int>(span[y]));
+    }
+
     public static Vector2 ToVector2(this ReadOnlySpan<char> span)
     {
         var cords = span.Split(',');
 
-        var x = cords.MoveNext() ? cords.Current : throw new FormatException("Invalid Vector2 format.");
-        var y = cords.MoveNext() ? cords.Current : throw new FormatException("Invalid Vector2 format.");
+        var x = cords.MoveNext() ? cords.Current : throw new FormatException($"Invalid {nameof(Vector2)} format.");
+        var y = cords.MoveNext() ? cords.Current : throw new FormatException($"Invalid {nameof(Vector2)} format.");
+        if (cords.MoveNext())
+        {
+            throw new FormatException($"Invalid {nameof(Vector2)} format.");
+        }
 
         return new Vector2(GetNumber<float>(span[x]), GetNumber<float>(span[y]));
     }
@@ -24,9 +42,13 @@ public static class SpanExtensions
     {
         var cords = span.Split(',');
 
-        var x = cords.MoveNext() ? cords.Current : throw new FormatException("Invalid Vector3 format.");
-        var y = cords.MoveNext() ? cords.Current : throw new FormatException("Invalid Vector3 format.");
-        var z = cords.MoveNext() ? cords.Current : throw new FormatException("Invalid Vector3 format.");
+        var x = cords.MoveNext() ? cords.Current : throw new FormatException($"Invalid {nameof(Vector3)} format.");
+        var y = cords.MoveNext() ? cords.Current : throw new FormatException($"Invalid {nameof(Vector3)} format.");
+        var z = cords.MoveNext() ? cords.Current : throw new FormatException($"Invalid {nameof(Vector3)} format.");
+        if (cords.MoveNext())
+        {
+            throw new FormatException($"Invalid {nameof(Vector3)} format.");
+        }
 
         return new Vector3(GetNumber<float>(span[x]), GetNumber<float>(span[y]), GetNumber<float>(span[z]));
     }
@@ -82,5 +104,5 @@ public static class SpanExtensions
     private static TNumber GetNumber<TNumber>(ReadOnlySpan<char> span) where TNumber : struct, INumber<TNumber>
         => TNumber.TryParse(span, CultureInfo.InvariantCulture, out var result)
         ? result
-        : throw new FormatException("Invalid float format.");
+        : throw new FormatException("Invalid number format.");
 }

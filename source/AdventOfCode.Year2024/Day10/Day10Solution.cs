@@ -4,7 +4,6 @@
 namespace AdventOfCode.Year2024;
 
 using System.Collections.Generic;
-using System.Numerics;
 using AdventOfCode.Problem;
 using AdventOfCode.Shared;
 using CommunityToolkit.HighPerformance;
@@ -38,7 +37,7 @@ public sealed partial class Day10Solution : IProblemSolver
         return total;
     }
 
-    private static HashSet<Vector2> GetAllTrailHeads(ReadOnlySpan2D<int> map, int trailHeadToFind, int x, int y)
+    private static HashSet<IntVector2> GetAllTrailHeads(ReadOnlySpan2D<int> map, int trailHeadToFind, int x, int y)
     {
         if (trailHeadToFind != map[y, x])
         {
@@ -47,10 +46,10 @@ public sealed partial class Day10Solution : IProblemSolver
 
         if (trailHeadToFind == 9)
         {
-            return [new Vector2(x, y)];
+            return [new IntVector2(x, y)];
         }
 
-        var trailHeads = new HashSet<Vector2>();
+        var trailHeads = new HashSet<IntVector2>();
         var next = trailHeadToFind + 1;
         foreach (var (nx, ny) in (x, y).FourNeighbors())
         {

@@ -6,7 +6,6 @@ namespace AdventOfCode.Year2023;
 using System;
 using System.Collections.Generic;
 using System.Linq;
-using System.Numerics;
 using System.Text.RegularExpressions;
 using AdventOfCode.Problem;
 using AdventOfCode.Shared;
@@ -31,7 +30,7 @@ public sealed partial class Day3Solution : IProblemSolver
             {
                 for (int i = 0; i < match.Length; i++)
                 {
-                    var coord = new Vector2(match.Index + i, rowIndex);
+                    var coord = new IntVector2(match.Index + i, rowIndex);
                     if (coord
                         .EightNeighbors()
                         .Select(v => GetTile(grid, v))
@@ -51,15 +50,15 @@ public sealed partial class Day3Solution : IProblemSolver
     {
         var grid = input.Lines().ToArray();
 
-        Dictionary<Vector2, (Vector2 Start, int Value)> gridNumbers = [];
+        Dictionary<IntVector2, (IntVector2 Start, int Value)> gridNumbers = [];
         foreach (var (rowIndex, row) in grid.Index())
         {
             foreach (var match in NumberRegex.EnumerateMatches(row))
             {
-                var start = new Vector2(match.Index, rowIndex);
+                var start = new IntVector2(match.Index, rowIndex);
                 for (int i = 0; i < match.Length; i++)
                 {
-                    var coord = new Vector2(match.Index + i, rowIndex);
+                    var coord = new IntVector2(match.Index + i, rowIndex);
                     var value = int.Parse(row.AsSpan().Slice(match.Index, match.Length));
                     gridNumbers.Add(coord, (start, value));
                 }
@@ -71,7 +70,7 @@ public sealed partial class Day3Solution : IProblemSolver
         {
             foreach (var match in GearRegex.EnumerateMatches(row))
             {
-                var matchVector = new Vector2(match.Index, rowIndex);
+                var matchVector = new IntVector2(match.Index, rowIndex);
                 var adjacentNumbers = matchVector
                     .EightNeighbors()
                     .Where(gridNumbers.ContainsKey)
@@ -88,18 +87,18 @@ public sealed partial class Day3Solution : IProblemSolver
         return sum;
     }
 
-    private static char GetTile(string[] grid, Vector2 position)
+    private static char GetTile(string[] grid, IntVector2 position)
     {
         if (position.Y < 0 || position.Y >= grid.Length)
         {
             return '.';
         }
 
-        if (position.X < 0 || position.X >= grid[(int)position.Y].Length)
+        if (position.X < 0 || position.X >= grid[position.Y].Length)
         {
             return '.';
         }
 
-        return grid[(int)position.Y][(int)position.X];
+        return grid[position.Y][position.X];
     }
 }

@@ -6,7 +6,6 @@ namespace AdventOfCode.Year2024;
 using System;
 using System.Collections.Generic;
 using System.Linq;
-using System.Numerics;
 using System.Threading.Tasks;
 using AdventOfCode.Problem;
 using AdventOfCode.Shared;
@@ -36,14 +35,14 @@ public sealed partial class Day6Solution : IProblemSolver
         return Task.WhenAll(visitedLocations.Select(loc => Task.Run(() =>
         {
             var mapCopy = (char[,])map.Clone();
-            mapCopy[(int)loc.Y, (int)loc.X] = 'O';
+            mapCopy[loc.Y, loc.X] = 'O';
             return Simulate(mapCopy, guard).Completed;
         }))).Result.Count(result => !result);
     }
 
-    private static (bool Completed, IReadOnlySet<Vector2> VisitedLocations) Simulate(ReadOnlySpan2D<char> map, GuardInfo guard)
+    private static (bool Completed, IReadOnlySet<IntVector2> VisitedLocations) Simulate(ReadOnlySpan2D<char> map, GuardInfo guard)
     {
-        var visitedLocations = new HashSet<Vector2>();
+        var visitedLocations = new HashSet<IntVector2>();
         var visitedGuardInfo = new HashSet<GuardInfo>();
 
         while (true)
@@ -51,13 +50,13 @@ public sealed partial class Day6Solution : IProblemSolver
             visitedLocations.Add(guard.Position);
             visitedGuardInfo.Add(new(guard.Position, guard.Direction));
 
-            var next = guard.Position + guard.Direction.ToVector();
-            if (next.X < 0 || next.X >= map.Width || next.Y < 0 || next.Y >= map.Height)
+            var next = guard.Position + guard.Direction.ToIntVector();
+            if (!next.WithinBounds(map.Width, map.Height))
             {
                 break;
             }
 
-            if (map[(int)next.Y, (int)next.X] != '.')
+            if (map[next.Y, next.X] != '.')
             {
                 guard.Direction = guard.Direction.Rotate();
                 continue;
@@ -93,7 +92,7 @@ public sealed partial class Day6Solution : IProblemSolver
                 if (guardDirection.HasValue)
                 {
                     map[y, x] = '.';
-                    return new InputData(map, new GuardInfo(new Vector2(x, y), guardDirection.Value));
+                    return new InputData(map, new GuardInfo(new IntVector2(x, y), guardDirection.Value));
                 }
             }
         }
@@ -101,7 +100,7 @@ public sealed partial class Day6Solution : IProblemSolver
         throw new InvalidOperationException("No guard found");
     }
 
-    private record struct GuardInfo(Vector2 Position, Direction Direction);
+    private record struct GuardInfo(IntVector2 Position, Direction Direction);
 
     private record struct InputData(char[,] Map, GuardInfo Guard);
 }

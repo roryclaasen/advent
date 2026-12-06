@@ -28,7 +28,7 @@ public sealed class SpanExtensionsTests
     {
         var buffer = ReadOnlySpan<char>.Empty.GetWidthAndHeight(out var width, out var height);
 
-        Assert.AreEqual(0, buffer.Length);
+        Assert.HasCount(0, buffer);
         Assert.AreEqual(0, width);
         Assert.AreEqual(0, height);
         Assert.ThrowsExactly<ArgumentException>(static () => "ab\nc".AsSpan().GetWidthAndHeight(out _, out _));

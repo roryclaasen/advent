@@ -5,20 +5,20 @@ namespace AdventOfCode.Year2026;
 
 using System;
 using System.Collections.Generic;
-using System.Drawing;
 using System.Linq;
 using AdventOfCode.Problem;
+using AdventOfCode.Shared;
 
 [Problem(2026, 6, "Obscured Airfield")]
 public sealed partial class Day6Solution : IProblemSolver
 {
     public int LightIdToFind { get; internal set; } = 2026;
 
-    public Point Light1Position { get; internal set; } = new(47, 30);
+    public IntVector2 Light1Position { get; internal set; } = new(47, 30);
 
-    public Point Light2Position { get; internal set; } = new(29, 59);
+    public IntVector2 Light2Position { get; internal set; } = new(29, 59);
 
-    public Point Light3Position { get; internal set; } = new(56, 35);
+    public IntVector2 Light3Position { get; internal set; } = new(56, 35);
 
     public object? PartOne(string input)
     {
@@ -54,13 +54,13 @@ public sealed partial class Day6Solution : IProblemSolver
                     var target = Transform(this.LightIdToFind);
                     return $"{target.X},{target.Y}";
 
-                    Point Transform(int light)
+                    IntVector2 Transform(int light)
                     {
                         var position = GetPosition(light);
                         var x = position.X - origin.X;
                         var y = position.Y - origin.Y;
 
-                        return this.Light1Position + new Size(xDirection * (swapAxes ? y : x), yDirection * (swapAxes ? x : y));
+                        return this.Light1Position.Add(xDirection * (swapAxes ? y : x), yDirection * (swapAxes ? x : y));
                     }
                 }
             }
@@ -68,10 +68,10 @@ public sealed partial class Day6Solution : IProblemSolver
 
         throw new InvalidOperationException("No grid orientation matches the coordinates of lights 1, 2, and 3.");
 
-        Point GetPosition(int light)
+        IntVector2 GetPosition(int light)
         {
             var x = (firstDistances[light] - secondDistances[light] + sideLength) / 2;
-            return new Point(x, firstDistances[light] - x);
+            return new IntVector2(x, firstDistances[light] - x);
         }
     }
 

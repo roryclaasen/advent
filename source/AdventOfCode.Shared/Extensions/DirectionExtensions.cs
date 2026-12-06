@@ -39,12 +39,14 @@ public static class DirectionExtensions
         }
     }
 
-    public static Vector2 ToVector(this Direction self) => self switch
+    public static Vector2 ToVector(this Direction self) => self.ToIntVector();
+
+    public static IntVector2 ToIntVector(this Direction self) => self switch
     {
-        Direction.Up => new Vector2(0, -1),
-        Direction.Right => new Vector2(1, 0),
-        Direction.Down => new Vector2(0, 1),
-        Direction.Left => new Vector2(-1, 0),
+        Direction.Up => -IntVector2.UnitY,
+        Direction.Right => IntVector2.UnitX,
+        Direction.Down => IntVector2.UnitY,
+        Direction.Left => -IntVector2.UnitX,
         _ => throw new UnreachableException(),
     };
 }

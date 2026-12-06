@@ -14,7 +14,7 @@ public sealed partial class Day1Solution : IProblemSolver
     public object? PartOne(string input)
     {
         var instructions = ParseInput(input);
-        var position = (x: 0, y: 0);
+        var position = IntVector2.Zero;
         var direction = Direction.Up;
 
         foreach (var instruction in instructions)
@@ -26,26 +26,20 @@ public sealed partial class Day1Solution : IProblemSolver
                 _ => throw new FormatException("Invalid direction")
             };
 
-            position = direction switch
-            {
-                Direction.Up => (position.x, position.y + instruction.Distance),
-                Direction.Right => (position.x + instruction.Distance, position.y),
-                Direction.Down => (position.x, position.y - instruction.Distance),
-                Direction.Left => (position.x - instruction.Distance, position.y),
-                _ => throw new InvalidOperationException("Invalid direction")
-            };
+            var step = direction.ToIntVector().Multiply(1, -1);
+            position += step * instruction.Distance;
         }
 
-        return Math.Abs(position.x) + Math.Abs(position.y);
+        return Math.Abs(position.X) + Math.Abs(position.Y);
     }
 
     public object? PartTwo(string input)
     {
         var instructions = ParseInput(input);
-        var position = (x: 0, y: 0);
+        var position = IntVector2.Zero;
         var direction = Direction.Up;
 
-        var visited = new HashSet<(int X, int Y)> { position };
+        var visited = new HashSet<IntVector2> { position };
 
         foreach (var instruction in instructions)
         {
@@ -56,20 +50,14 @@ public sealed partial class Day1Solution : IProblemSolver
                 _ => throw new FormatException("Invalid direction")
             };
 
+            var step = direction.ToIntVector().Multiply(1, -1);
             for (var i = 0; i < instruction.Distance; i++)
             {
-                position = direction switch
-                {
-                    Direction.Up => (position.x, position.y + 1),
-                    Direction.Right => (position.x + 1, position.y),
-                    Direction.Down => (position.x, position.y - 1),
-                    Direction.Left => (position.x - 1, position.y),
-                    _ => throw new InvalidOperationException("Invalid direction")
-                };
+                position += step;
 
                 if (visited.Contains(position))
                 {
-                    return Math.Abs(position.x) + Math.Abs(position.y);
+                    return Math.Abs(position.X) + Math.Abs(position.Y);
                 }
 
                 visited.Add(position);

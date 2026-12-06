@@ -31,8 +31,8 @@ public sealed class MatrixExtensionsTests
         string[] shorterRow = ["12", "3"];
         string[] longerRow = ["1", "23"];
         int[][] ragged = [[1], [2, 3]];
-        Assert.AreEqual(0, Array.Empty<int[]>().ToMatrix().Length);
-        Assert.AreEqual(0, Array.Empty<string>().ToMatrix().Length);
+        Assert.IsEmpty(Array.Empty<int[]>().ToMatrix());
+        Assert.IsEmpty(Array.Empty<string>().ToMatrix());
         Assert.AreSequenceEqual([1, 2, 3, 4], rectangular.ToMatrixInt().Cast<int>());
         Assert.ThrowsExactly<ArgumentException>(() => shorterRow.ToMatrix());
         Assert.ThrowsExactly<ArgumentException>(() => longerRow.ToMatrix());
@@ -50,5 +50,13 @@ public sealed class MatrixExtensionsTests
         Assert.AreEqual(3, matrix.Count(value => value % 2 == 0));
         Assert.ThrowsExactly<ArgumentOutOfRangeException>(() => matrix.GetRow(2));
         Assert.ThrowsExactly<ArgumentOutOfRangeException>(() => matrix.GetColumn(-1));
+    }
+
+    [TestMethod]
+    public void CountProvidesIntegerCoordinatesInXYOrder()
+    {
+        int[,] matrix = { { 1, 2, 3 }, { 4, 5, 6 } };
+
+        Assert.AreEqual(2, matrix.Count((int value, IntVector2 position) => value == matrix[position.Y, position.X] && position.X == 2));
     }
 }
