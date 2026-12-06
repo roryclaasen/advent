@@ -69,4 +69,13 @@ public sealed class StringExtensionsTests
         Assert.ThrowsExactly<ArgumentOutOfRangeException>(static () => "a b".Spaces(0));
         Assert.ThrowsExactly<ArgumentOutOfRangeException>(static () => "a\nb".Lines(0));
     }
+
+    [TestMethod]
+    public void TabsPreservesDelimiterLengthsAndSplitOptions()
+    {
+        Assert.AreSequenceEqual(["a", "", "b"], "a\t\tb".Tabs());
+        Assert.AreSequenceEqual(["a", "b"], "\ta\t\tb\t".Tabs(StringSplitOptions.RemoveEmptyEntries));
+        Assert.AreSequenceEqual(["a\tb", "c"], "a\tb\t\tc".Tabs(2));
+        Assert.ThrowsExactly<ArgumentOutOfRangeException>(static () => "a\tb".Tabs(0));
+    }
 }

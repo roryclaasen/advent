@@ -134,6 +134,33 @@ public static partial class StringExtensions
     public static string[] Spaces(this string str, StringSplitOptions options = StringSplitOptions.None) => str.Spaces(1, options);
 
     /// <summary>
+    /// Splits a string into substrings using a delimiter of <paramref name="count"/> consecutive tabs.
+    /// </summary>
+    /// <param name="str">The input string</param>
+    /// <param name="count">The number of times to concatenate a tab.</param>
+    /// <param name="options">A bitwise combination of the enumeration values that specifies whether to trim substrings and include empty substrings.</param>
+    /// <returns>An array whose elements contain the substrings from this instance that are delimited by a tab.</returns>
+    public static string[] Tabs(this string str, int count, StringSplitOptions options = StringSplitOptions.None)
+    {
+        ArgumentNullException.ThrowIfNull(str, nameof(str));
+        ArgumentOutOfRangeException.ThrowIfNegativeOrZero(count, nameof(count));
+        if (count == 1)
+        {
+            return str.Split('\t', options);
+        }
+
+        return str.Split(new string('\t', count), options);
+    }
+
+    /// <summary>
+    /// Splits a string into substrings based on a tab delimiter.
+    /// </summary>
+    /// <param name="str">The input string</param>
+    /// <param name="options">A bitwise combination of the enumeration values that specifies whether to trim substrings and include empty substrings.</param>
+    /// <returns>An array whose elements contain the substrings from this instance that are delimited by a tab.</returns>
+    public static string[] Tabs(this string str, StringSplitOptions options = StringSplitOptions.None) => str.Tabs(1, options);
+
+    /// <summary>
     /// Reports the zero-based indexes of non-overlapping occurrences of a specified string within this instance.
     /// </summary>
     /// <param name="str">The input string</param>
