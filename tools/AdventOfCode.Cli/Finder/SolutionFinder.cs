@@ -12,7 +12,7 @@ using Microsoft.Extensions.DependencyInjection;
 
 internal sealed class SolutionFinder(IServiceProvider serviceProvider)
 {
-    private readonly Lazy<IProblemSolver[]> solvers = new(() => [..serviceProvider.GetServices<IProblemSolver>()], isThreadSafe: true);
+    private readonly Lazy<IProblemSolver[]> solvers = new(() => [.. serviceProvider.GetServices<IProblemSolver>()], isThreadSafe: true);
 
     public IEnumerable<IProblemSolver> GetSolvers() => this.GetSolversFor();
 

@@ -3,7 +3,6 @@
 
 namespace AdventOfCode.Year2017;
 
-using System;
 using System.Collections.Generic;
 using System.Linq;
 using AdventOfCode.Problem;
@@ -35,7 +34,7 @@ public sealed partial class Day4Solution : IProblemSolver
         foreach (var line in input.Lines())
         {
             words.Clear();
-            if (line.Spaces().All(word => words.Add(new string([..word.Order()]))))
+            if (line.Spaces().All(word => words.Add(new string([.. word.Order()]))))
             {
                 validCount++;
             }

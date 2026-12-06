@@ -85,13 +85,13 @@ public sealed partial class Day5Solution : IProblemSolver
                 return static value => value.SplitDigits(1).Quotient;
             }
 
-            if(button[0] == '*')
+            if (button[0] == '*')
             {
                 var factor = long.Parse(button.AsSpan(1));
                 return value => checked(value * factor);
             }
 
-            if(button[0] == '/')
+            if (button[0] == '/')
             {
                 var divisor = long.Parse(button.AsSpan(1));
                 return value => value / divisor;
