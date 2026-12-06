@@ -20,13 +20,17 @@ public class Day3SolutionTests : SolverBaseTests<Day3Solution>
         Assert.AreEqual(answer, solvedAnswer);
     }
 
-    // [TestMethod]
-    // [DataRow("", "")]
-    // public void SolvePart2(string input, string answer)
-    // {
-    //    Assert.IsNotNull(this.Solver);
-
-    // var solvedAnswer = this.Solver.PartTwo(input.NormalizeUnixLineEndings())?.ToString();
-    //    Assert.AreEqual(answer, solvedAnswer);
-    // }
+    [TestMethod]
+    [DataRow("1", "2")]
+    [DataRow("2", "4")]
+    [DataRow("4", "5")]
+    [DataRow("5", "10")]
+    [DataRow("23", "25")]
+    [DataRow("747", "806")]
+    [DataRow("800", "806")]
+    public void SolvePart2(string input, string answer)
+    {
+        var solvedAnswer = this.Solver.PartTwo(input.NormalizeUnixLineEndings())?.ToString();
+        Assert.AreEqual(answer, solvedAnswer);
+    }
 }
