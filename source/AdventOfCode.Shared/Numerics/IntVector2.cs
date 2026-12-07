@@ -5,6 +5,7 @@ namespace AdventOfCode.Shared;
 
 using System;
 using System.Numerics;
+using System.Runtime.CompilerServices;
 
 /// <summary>Represents an immutable pair of integer coordinates.</summary>
 public readonly struct IntVector2 : IEquatable<IntVector2>
@@ -42,33 +43,40 @@ public readonly struct IntVector2 : IEquatable<IntVector2>
     public IntVector2 Add(int x, int y) => new(this.X + x, this.Y + y);
 
     /// <summary>Adds the corresponding coordinates of another vector.</summary>
+    [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public IntVector2 Add(IntVector2 other) => this.Add(other.X, other.Y);
 
     /// <summary>Subtracts the supplied values from the corresponding coordinates.</summary>
     public IntVector2 Subtract(int x, int y) => new(this.X - x, this.Y - y);
 
     /// <summary>Subtracts the corresponding coordinates of another vector.</summary>
+    [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public IntVector2 Subtract(IntVector2 other) => this.Subtract(other.X, other.Y);
 
     /// <summary>Multiplies each coordinate by the corresponding supplied value.</summary>
     public IntVector2 Multiply(int x, int y) => new(this.X * x, this.Y * y);
 
     /// <summary>Multiplies the corresponding coordinates of two vectors.</summary>
+    [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public IntVector2 Multiply(IntVector2 other) => this.Multiply(other.X, other.Y);
 
     /// <summary>Multiplies both coordinates by the supplied value.</summary>
+    [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public IntVector2 Multiply(int scalar) => this.Multiply(scalar, scalar);
 
     /// <summary>Divides each coordinate, truncating the result toward zero.</summary>
     public IntVector2 Divide(int x, int y) => new(this.X / x, this.Y / y);
 
     /// <summary>Divides by the corresponding coordinates of another vector, truncating toward zero.</summary>
+    [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public IntVector2 Divide(IntVector2 other) => this.Divide(other.X, other.Y);
 
     /// <summary>Divides both coordinates by the supplied value, truncating toward zero.</summary>
+    [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public IntVector2 Divide(int scalar) => this.Divide(scalar, scalar);
 
     /// <summary>Returns whether the coordinates fall within inclusive minimums and exclusive maximums.</summary>
+    [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public bool WithinBounds(IntVector2 min, IntVector2 max)
         => this.WithinBounds(min.X, min.Y, max.X, max.Y);
 
@@ -82,6 +90,7 @@ public readonly struct IntVector2 : IEquatable<IntVector2>
         => this.X >= x1 && this.X < x2 && this.Y >= y1 && this.Y < y2;
 
     /// <summary>Returns whether the coordinates fall within the supplied dimensions, starting at zero.</summary>
+    [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public bool WithinBounds(int width, int height)
         => this.WithinBounds(0, 0, width, height);
 
@@ -115,35 +124,45 @@ public readonly struct IntVector2 : IEquatable<IntVector2>
     public static implicit operator IntVector2(ValueTuple<int, int> tuple) => new(tuple.Item1, tuple.Item2);
 
     /// <summary>Returns whether two vectors have the same coordinates.</summary>
+    [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public static bool operator ==(IntVector2 left, IntVector2 right) => left.Equals(right);
 
     /// <summary>Returns whether two vectors differ in at least one coordinate.</summary>
+    [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public static bool operator !=(IntVector2 left, IntVector2 right) => !left.Equals(right);
 
     /// <summary>Adds the corresponding coordinates of two vectors.</summary>
+    [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public static IntVector2 operator +(IntVector2 left, IntVector2 right) => left.Add(right);
 
     /// <summary>Subtracts the right vector's coordinates from the left vector's coordinates.</summary>
+    [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public static IntVector2 operator -(IntVector2 left, IntVector2 right) => left.Subtract(right);
 
     /// <summary>Returns the vector unchanged.</summary>
     public static IntVector2 operator +(IntVector2 vector) => vector;
 
     /// <summary>Negates both coordinates.</summary>
+    [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public static IntVector2 operator -(IntVector2 vector) => Zero.Subtract(vector);
 
     /// <summary>Multiplies the corresponding coordinates of two vectors.</summary>
+    [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public static IntVector2 operator *(IntVector2 left, IntVector2 right) => left.Multiply(right);
 
     /// <summary>Multiplies both coordinates by the supplied value.</summary>
+    [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public static IntVector2 operator *(IntVector2 vector, int scalar) => vector.Multiply(scalar);
 
     /// <summary>Multiplies both coordinates by the supplied value.</summary>
+    [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public static IntVector2 operator *(int scalar, IntVector2 vector) => vector.Multiply(scalar);
 
     /// <summary>Divides the left coordinates by the right coordinates, truncating toward zero.</summary>
+    [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public static IntVector2 operator /(IntVector2 left, IntVector2 right) => left.Divide(right);
 
     /// <summary>Divides both coordinates by the supplied value, truncating toward zero.</summary>
+    [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public static IntVector2 operator /(IntVector2 vector, int scalar) => vector.Divide(scalar);
 }
