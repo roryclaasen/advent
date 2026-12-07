@@ -3,7 +3,7 @@
 
 namespace AdventOfCode.Year2015;
 
-using System.Linq;
+using System;
 using AdventOfCode.Problem;
 using AdventOfCode.Shared;
 
@@ -13,32 +13,12 @@ public sealed partial class Day20Solution : IProblemSolver
     public object? PartOne(string input)
     {
         var target = int.Parse(input) / 10;
-
-        for (int i = 0; i < target; i++)
-        {
-            var factors = i.GetFactors();
-            if (factors.Sum() >= target)
-            {
-                return i;
-            }
-        }
-
-        return null;
+        return Array.FindIndex(target.GetFactorSums(), 1, sum => sum >= target);
     }
 
     public object? PartTwo(string input)
     {
         var target = int.Parse(input) / 11;
-
-        for (int i = 0; i < target; i++)
-        {
-            var factors = i.GetFactors().Where(d => i / d <= 50);
-            if (factors.Sum() >= target)
-            {
-                return i;
-            }
-        }
-
-        return null;
+        return Array.FindIndex(target.GetFactorSums(50), 1, sum => sum >= target);
     }
 }

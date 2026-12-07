@@ -86,4 +86,43 @@ public sealed class NumericExtensionsTests
         Assert.ThrowsExactly<ArgumentOutOfRangeException>(static () => long.MinValue.GetFactors().ToArray());
         Assert.ThrowsExactly<ArgumentOutOfRangeException>(static () => BigInteger.MinusOne.GetFactors().ToArray());
     }
+
+    [TestMethod]
+    public void GetFactorSumsMatchesTheFirstNineHouses()
+    {
+        Assert.AreSequenceEqual([0, 1, 3, 4, 7, 6, 12, 8, 15, 13], 9.GetFactorSums());
+    }
+
+    [TestMethod]
+    public void GetFactorSumsSupportsSmallWideAndArbitraryPrecisionIntegers()
+    {
+        Assert.AreSequenceEqual<byte>([0, 1, 3, 4, 7, 6, 12, 8, 15, 13], ((byte)9).GetFactorSums());
+        Assert.AreSequenceEqual<uint>([0, 1, 3, 4, 7, 6, 12, 8, 15, 13], 9U.GetFactorSums());
+        Assert.AreSequenceEqual<long>([0, 1, 3, 4, 7, 6, 12, 8, 15, 13], 9L.GetFactorSums());
+        Assert.AreSequenceEqual<UInt128>([0, 1, 3, 4, 7, 6, 12, 8, 15, 13], ((UInt128)9).GetFactorSums());
+        Assert.AreSequenceEqual<BigInteger>([0, 1, 3, 4, 7, 6, 12, 8, 15, 13], new BigInteger(9).GetFactorSums());
+    }
+
+    [TestMethod]
+    public void GetFactorSumsRejectsSumsThatOverflowTheNumberType()
+    {
+        Assert.ThrowsExactly<OverflowException>(static () => ((byte)130).GetFactorSums());
+    }
+
+    [TestMethod]
+    [DataRow(9, 1)]
+    [DataRow(9, 2)]
+    [DataRow(9, 3)]
+    [DataRow(130, 50)]
+    public void GetFactorSumsHonorsTheInclusiveMultipleLimit(int maximum, int maximumMultiple)
+    {
+        var sums = maximum.GetFactorSums(maximumMultiple);
+        for (var number = 1; number <= maximum; number++)
+        {
+            var expected = number.GetFactors().Where(factor => number / factor <= maximumMultiple).Sum();
+            Assert.AreEqual(expected, sums[number], $"Factor sum for {number}");
+        }
+
+        Assert.AreSequenceEqual(sums.Select(static sum => new BigInteger(sum)), new BigInteger(maximum).GetFactorSums(maximumMultiple));
+    }
 }
