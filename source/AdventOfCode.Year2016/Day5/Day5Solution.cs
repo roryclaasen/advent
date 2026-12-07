@@ -6,10 +6,11 @@ namespace AdventOfCode.Year2016;
 using System;
 using System.Collections.Generic;
 using System.Diagnostics.CodeAnalysis;
+using System.Runtime.CompilerServices;
 using System.Security.Cryptography;
 using System.Text;
-using System.Threading.Tasks;
 using AdventOfCode.Problem;
+using CommunityToolkit.HighPerformance.Helpers;
 
 [Problem(2016, 5, "How About a Nice Game of Chess?")]
 public sealed partial class Day5Solution : IProblemSolver
@@ -58,7 +59,7 @@ public sealed partial class Day5Solution : IProblemSolver
         var workerCount = Environment.ProcessorCount;
         var batchMatches = new List<(byte Position, byte Value)>[workerCount];
         var start = this.nextIndex;
-        Parallel.For(0, workerCount, worker => batchMatches[worker] = this.FindMatches(input, start + ((long)worker * BatchSize)));
+        ParallelHelper.For(0, workerCount, new FindMatchesAction(input, start, batchMatches));
 
         // Consume ranges in index order, not in the order that workers finish.
         foreach (var matches in batchMatches)
@@ -69,39 +70,48 @@ public sealed partial class Day5Solution : IProblemSolver
         this.nextIndex += (long)workerCount * BatchSize;
     }
 
-    [SuppressMessage("Security", "CA5351:Do Not Use Broken Cryptographic Algorithms", Justification = "MD5 is required by the puzzle and is not used for security.")]
-    [SuppressMessage("Performance", "CA1850:Prefer static HashData method over ComputeHash", Justification = "Reusing the MD5 instance is faster for millions of small hashes.")]
-    private List<(byte Position, byte Value)> FindMatches(string input, long start)
+    private readonly struct FindMatchesAction(string input, long start, List<(byte Position, byte Value)>[] matches) : IAction
     {
-        var matches = new List<(byte Position, byte Value)>();
-        var inputLength = Encoding.ASCII.GetByteCount(input);
-        var buffer = new byte[inputLength + 20];
-        Encoding.ASCII.GetBytes(input, buffer);
-        Span<byte> hash = stackalloc byte[16];
-
-        using var md5 = MD5.Create();
-        var end = start + BatchSize;
-        for (var index = start; index < end; index++)
+        [MethodImpl(MethodImplOptions.AggressiveInlining)]
+        public void Invoke(int worker)
         {
-            if (!index.TryFormat(buffer.AsSpan(inputLength), out var digitsWritten))
-            {
-                throw new InvalidOperationException("The hash input buffer is too small.");
-            }
-
-            if (!md5.TryComputeHash(buffer.AsSpan(0, inputLength + digitsWritten), hash, out _))
-            {
-                throw new CryptographicException("The MD5 hash buffer is too small.");
-            }
-
-            // Five leading hexadecimal zeroes occupy two bytes and the high nibble of the third.
-            if (hash[0] != 0 || hash[1] != 0 || hash[2] >= 16)
-            {
-                continue;
-            }
-
-            matches.Add((hash[2], (byte)(hash[3] >> 4)));
+            matches[worker] = FindMatches(input, start + ((long)worker * BatchSize));
         }
 
-        return matches;
+        [SuppressMessage("Security", "CA5351:Do Not Use Broken Cryptographic Algorithms", Justification = "MD5 is required by the puzzle and is not used for security.")]
+        [SuppressMessage("Performance", "CA1850:Prefer static HashData method over ComputeHash", Justification = "Reusing the MD5 instance is faster for millions of small hashes.")]
+        private static List<(byte Position, byte Value)> FindMatches(string input, long start)
+        {
+            var matches = new List<(byte Position, byte Value)>();
+            var inputLength = Encoding.ASCII.GetByteCount(input);
+            var buffer = new byte[inputLength + 20];
+            Encoding.ASCII.GetBytes(input, buffer);
+            Span<byte> hash = stackalloc byte[16];
+
+            using var md5 = MD5.Create();
+            var end = start + BatchSize;
+            for (var index = start; index < end; index++)
+            {
+                if (!index.TryFormat(buffer.AsSpan(inputLength), out var digitsWritten))
+                {
+                    throw new InvalidOperationException("The hash input buffer is too small.");
+                }
+
+                if (!md5.TryComputeHash(buffer.AsSpan(0, inputLength + digitsWritten), hash, out _))
+                {
+                    throw new CryptographicException("The MD5 hash buffer is too small.");
+                }
+
+                // Five leading hexadecimal zeroes occupy two bytes and the high nibble of the third.
+                if (hash[0] != 0 || hash[1] != 0 || hash[2] >= 16)
+                {
+                    continue;
+                }
+
+                matches.Add((hash[2], (byte)(hash[3] >> 4)));
+            }
+
+            return matches;
+        }
     }
 }
