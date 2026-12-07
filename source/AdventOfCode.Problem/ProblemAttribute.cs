@@ -8,9 +8,12 @@ using System;
 [AttributeUsage(AttributeTargets.Class, AllowMultiple = false)]
 public class ProblemAttribute(int year, int day, string? name = null) : Attribute
 {
+    /// <inheritdoc cref="IProblemDetails.Year"/>
     public int Year { get; } = year;
 
+    /// <inheritdoc cref="IProblemDetails.Day"/>
     public int Day { get; } = day;
 
+    /// <inheritdoc cref="IProblemDetails.Name"/>
     public string? Name { get; } = name;
 }

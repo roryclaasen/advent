@@ -5,5 +5,6 @@ namespace AdventOfCode.Problem;
 
 public interface IProblemInput
 {
+    /// <summary>The problem input.</summary>
     string Input { get; }
 }

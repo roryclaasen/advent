@@ -5,5 +5,6 @@ namespace AdventOfCode.Problem;
 
 public interface IProblemExpectedResultPart1
 {
+    /// <summary>The expected answer for part 1.</summary>
     string Expected1 { get; }
 }

@@ -5,9 +5,12 @@ namespace AdventOfCode.Problem;
 
 public interface IProblemDetails
 {
+    /// <summary>The year of the problem.</summary>
     int Year { get; }
 
+    /// <summary>The day of the problem.</summary>
     int Day { get; }
 
+    /// <summary>The name of the problem.</summary>
     string Name { get; }
 }
