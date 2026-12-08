@@ -9,6 +9,7 @@ using System.Linq;
 using System.Text.RegularExpressions;
 using AdventOfCode.Problem;
 using AdventOfCode.Shared;
+using CommunityToolkit.HighPerformance;
 
 [Problem(2026, 7, "Lava Flows")]
 public sealed partial class Day7Solution : IProblemSolver
@@ -22,116 +23,170 @@ public sealed partial class Day7Solution : IProblemSolver
     [GeneratedRegex(@"^(?<Label>[A-Z]+) is between (?<First>[A-Z]+) and (?<Second>[A-Z]+)$")]
     private static partial Regex LocationBetween { get; }
 
-    public object? PartOne(string input)
+    public object? PartOne(string input) => Solve(input, "SHOVEL");
+
+    public object? PartTwo(string input) => Solve(input, "X");
+
+    private static string Solve(string input, string target)
     {
-        var inputData = ParseInput(input);
-        var resolving = new HashSet<string>();
-        if (!TryResolveLocation("SHOVEL", out var shovel))
+        var (labels, equations) = ParseInput(input);
+        if (!labels.TryGetValue(target, out var targetColumn))
         {
-            throw new InvalidOperationException("Could not resolve SHOVEL from the available location definitions.");
+            throw new InvalidOperationException($"No location definition found for '{target}'.");
         }
 
-        return $"{shovel.X},{shovel.Y}";
-
-        bool TryResolveLocation(string label, out (int X, int Y) location)
+        var pivotColumns = ReduceEquations(equations);
+        var targetRow = pivotColumns.IndexOf(targetColumn);
+        var divisor = equations[targetRow, targetColumn];
+        var (x, remainderX) = Math.DivRem(equations[targetRow, labels.Count], divisor);
+        var (y, remainderY) = Math.DivRem(equations[targetRow, labels.Count + 1], divisor);
+        if (remainderX != 0 || remainderY != 0)
         {
-            if (inputData.KnownLocations.TryGetValue(label, out location))
+            throw new InvalidOperationException($"Location '{target}' does not have integer coordinates.");
+        }
+
+        return $"{x},{y}";
+    }
+
+    private static List<int> ReduceEquations(Span2D<int> equations)
+    {
+        var rowCount = equations.Height;
+        var columnCount = equations.Width - 2;
+
+        List<int> pivotColumns = [];
+        for (var column = 0; column < columnCount && pivotColumns.Count < rowCount; column++)
+        {
+            var pivotRow = pivotColumns.Count;
+            var bestRow = FindPivotRow(equations, pivotRow, column);
+            if (equations[bestRow, column] == 0)
             {
-                return true;
+                continue;
             }
 
-            if (!resolving.Add(label))
+            for (var entry = column; entry < columnCount + 2; entry++)
             {
-                return false;
+                (equations[pivotRow, entry], equations[bestRow, entry]) = (equations[bestRow, entry], equations[pivotRow, entry]);
             }
 
-            try
+            var pivot = equations.GetRowSpan(pivotRow);
+            for (var otherRow = 0; otherRow < rowCount; otherRow++)
             {
-                foreach (var relative in inputData.RelativeLocations[label])
+                if (otherRow == pivotRow)
                 {
-                    if (TryResolveLocation(relative.From, out var from))
-                    {
-                        location = (from.X + relative.X, from.Y + relative.Y);
-                        inputData.KnownLocations[label] = location;
-                        return true;
-                    }
+                    continue;
                 }
 
-                foreach (var between in inputData.BetweenLocations[label])
-                {
-                    if (TryResolveLocation(between.First, out var first) && TryResolveLocation(between.Second, out var second))
-                    {
-                        location = ((first.X + second.X) / 2, (first.Y + second.Y) / 2);
-                        inputData.KnownLocations[label] = location;
-                        return true;
-                    }
-                }
-
-                return false;
+                EliminateVariable(equations.GetRowSpan(otherRow), pivot, column);
             }
-            finally
+
+            pivotColumns.Add(column);
+        }
+
+        return pivotColumns;
+    }
+
+    private static int FindPivotRow(ReadOnlySpan2D<int> equations, int startRow, int column)
+    {
+        var bestRow = startRow;
+        for (var row = startRow + 1; row < equations.Height; row++)
+        {
+            if (equations[row, column] != 0 && (equations[bestRow, column] == 0 || Math.Abs(equations[row, column]) < Math.Abs(equations[bestRow, column])))
             {
-                resolving.Remove(label);
+                bestRow = row;
+            }
+        }
+
+        return bestRow;
+    }
+
+    private static void EliminateVariable(Span<int> row, ReadOnlySpan<int> pivot, int column)
+    {
+        var factor = row[column];
+        if (factor == 0)
+        {
+            return;
+        }
+
+        var divisor = MathUtils.Gcd(pivot[column], factor);
+        var rowMultiplier = pivot[column] / divisor;
+        var pivotMultiplier = factor / divisor;
+        var rowDivisor = 0;
+        for (var entry = 0; entry < row.Length; entry++)
+        {
+            var value = checked((rowMultiplier * row[entry]) - (pivotMultiplier * pivot[entry]));
+            row[entry] = value;
+            rowDivisor = MathUtils.Gcd(rowDivisor, value);
+        }
+
+        if (rowDivisor > 1)
+        {
+            for (var entry = 0; entry < row.Length; entry++)
+            {
+                row[entry] /= rowDivisor;
             }
         }
     }
 
-    public object? PartTwo(string input)
+    private static (Dictionary<string, int> Labels, int[,] Equations) ParseInput(string input)
     {
-        return null;
-    }
+        var parsedEquations = input.Lines().Select(ParseInputLine).ToArray();
+        var labels = parsedEquations
+            .SelectMany(static equation => equation.Terms)
+            .Select(static term => term.Label)
+            .Distinct()
+            .Select(static (label, index) => (Label: label, Index: index))
+            .ToDictionary(static entry => entry.Label, static entry => entry.Index);
 
-    private static InputData ParseInput(string input)
-    {
-        var knownLocations = new Dictionary<string, (int X, int Y)>();
-        var relativeLocations = new List<RelativeLocation>();
-        var betweenLocations = new List<BetweenLocation>();
-
-        foreach (var line in input.Lines())
+        var columnCount = labels.Count;
+        var rowCount = parsedEquations.Length;
+        var equations = new int[rowCount, columnCount + 2];
+        for (var row = 0; row < rowCount; row++)
         {
-            var locationKnownMatch = LocationKnown.Match(line);
-            if (locationKnownMatch.Success)
+            var equation = parsedEquations[row];
+            foreach (var (label, coefficient) in equation.Terms)
             {
-                var label = locationKnownMatch.Groups["Label"].Value;
-                var x = int.Parse(locationKnownMatch.Groups["X"].Value);
-                var y = int.Parse(locationKnownMatch.Groups["Y"].Value);
-                knownLocations[label] = (x, y);
-                continue;
+                equations[row, labels[label]] += coefficient;
             }
 
-            var locationRelativeMatch = LocationRelative.Match(line);
-            if (locationRelativeMatch.Success)
+            equations[row, columnCount] = equation.Offset.X;
+            equations[row, columnCount + 1] = equation.Offset.Y;
+        }
+
+        return (labels, equations);
+
+        static LocationEquation ParseInputLine(string line)
+        {
+            var knownMatch = LocationKnown.Match(line);
+            if (knownMatch.Success)
             {
-                var label = locationRelativeMatch.Groups["Label"].Value;
-                var x = int.Parse(locationRelativeMatch.Groups["X"].Value);
-                var y = int.Parse(locationRelativeMatch.Groups["Y"].Value);
-                var from = locationRelativeMatch.Groups["From"].Value;
-                relativeLocations.Add(new RelativeLocation(label, x, y, from));
-                continue;
+                var label = knownMatch.Groups["Label"].Value;
+                var x = int.Parse(knownMatch.Groups["X"].Value);
+                var y = int.Parse(knownMatch.Groups["Y"].Value);
+                return new LocationEquation([(label, 1)], new IntVector2(x, y));
             }
 
-            var locationBetweenMatch = LocationBetween.Match(line);
-            if (locationBetweenMatch.Success)
+            var relativeMatch = LocationRelative.Match(line);
+            if (relativeMatch.Success)
             {
-                var label = locationBetweenMatch.Groups["Label"].Value;
-                var first = locationBetweenMatch.Groups["First"].Value;
-                var second = locationBetweenMatch.Groups["Second"].Value;
-                betweenLocations.Add(new BetweenLocation(label, first, second));
-                continue;
+                var label = relativeMatch.Groups["Label"].Value;
+                var x = int.Parse(relativeMatch.Groups["X"].Value);
+                var y = int.Parse(relativeMatch.Groups["Y"].Value);
+                var from = relativeMatch.Groups["From"].Value;
+                return new LocationEquation([(label, 1), (from, -1)], new IntVector2(x, y));
+            }
+
+            var betweenMatch = LocationBetween.Match(line);
+            if (betweenMatch.Success)
+            {
+                var label = betweenMatch.Groups["Label"].Value;
+                var first = betweenMatch.Groups["First"].Value;
+                var second = betweenMatch.Groups["Second"].Value;
+                return new LocationEquation([(label, 2), (first, -1), (second, -1)], IntVector2.Zero);
             }
 
             throw new InvalidOperationException($"Could not parse line: {line}");
         }
-
-        return new InputData(knownLocations, relativeLocations.ToLookup(r => r.Label), betweenLocations.ToLookup(b => b.Label));
     }
 
-    private record InputData(
-        Dictionary<string, (int X, int Y)> KnownLocations,
-        ILookup<string, RelativeLocation> RelativeLocations,
-        ILookup<string, BetweenLocation> BetweenLocations);
-
-    private record struct RelativeLocation(string Label, int X, int Y, string From);
-
-    private record struct BetweenLocation(string Label, string First, string Second);
+    private record struct LocationEquation((string Label, int Coefficient)[] Terms, IntVector2 Offset);
 }

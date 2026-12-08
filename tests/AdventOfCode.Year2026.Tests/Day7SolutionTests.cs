@@ -23,12 +23,4 @@ D is between E and B", "10185,13797")]
         var solvedAnswer = this.Solver.PartOne(input.NormalizeUnixLineEndings())?.ToString();
         Assert.AreEqual(answer, solvedAnswer);
     }
-
-    [TestMethod]
-    [DataRow("", "")]
-    public void SolvePart2(string input, string answer)
-    {
-        var solvedAnswer = this.Solver.PartTwo(input.NormalizeUnixLineEndings())?.ToString();
-        Assert.AreEqual(answer, solvedAnswer);
-    }
 }
