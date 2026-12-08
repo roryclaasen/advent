@@ -47,6 +47,6 @@ public static class DigitExtensions
             divisor = checked(divisor * ten);
         }
 
-        return TNumber.DivRem(self, divisor);
+        return (remaining, self - (remaining * divisor));
     }
 }
