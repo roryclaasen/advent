@@ -4,7 +4,6 @@
 namespace AdventOfCode.Year2025;
 
 using System;
-using System.Collections.Generic;
 using AdventOfCode.Problem;
 using AdventOfCode.Shared;
 
@@ -15,12 +14,13 @@ public sealed partial class Day1Solution : IProblemSolver
     {
         var position = 50;
         var clicks = 0;
-        foreach (var ins in ParseInput(input))
+        foreach (var line in input.EnumerateLines())
         {
-            position = ins.Direction switch
+            var (direction, offset) = ParseInstruction(line);
+            position = direction switch
             {
-                Direction.Left => position - ins.Offset,
-                Direction.Right => position + ins.Offset,
+                Direction.Left => position - offset,
+                Direction.Right => position + offset,
                 _ => throw new InvalidOperationException("Invalid direction")
             };
 
@@ -49,8 +49,9 @@ public sealed partial class Day1Solution : IProblemSolver
     {
         var position = 50;
         var clicks = 0;
-        foreach (var (direction, offset) in ParseInput(input))
+        foreach (var line in input.EnumerateLines())
         {
+            var (direction, offset) = ParseInstruction(line);
             for (var i = 1; i <= offset; i++)
             {
                 position = direction switch
@@ -79,13 +80,5 @@ public sealed partial class Day1Solution : IProblemSolver
         return clicks;
     }
 
-    private static IEnumerable<Instruction> ParseInput(string input)
-    {
-        foreach (var line in input.Lines())
-        {
-            yield return new Instruction((Direction)line.AsSpan(0, 1)[0], int.Parse(line[1..]));
-        }
-    }
-
-    private record struct Instruction(Direction Direction, int Offset);
+    private static (Direction Direction, int Offset) ParseInstruction(ReadOnlySpan<char> line) => ((Direction)line[0], int.Parse(line[1..]));
 }
