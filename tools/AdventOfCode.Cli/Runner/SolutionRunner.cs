@@ -53,13 +53,13 @@ internal sealed class SolutionRunner(SolutionResultRenderer renderer)
     {
         cancellationToken.ThrowIfCancellationRequested();
 
-        string? actual = null;
+        object? actual = null;
         Exception? error = null;
         var stopwatch = Stopwatch.StartNew();
         try
         {
             ArgumentNullException.ThrowIfNullOrWhiteSpace(input);
-            actual = part.Invoke(input)?.ToString()?.NormalizeUnixLineEndings();
+            actual = part.Invoke(input);
         }
         catch (Exception e)
         {
@@ -73,6 +73,6 @@ internal sealed class SolutionRunner(SolutionResultRenderer renderer)
             stopwatch.Stop();
         }
 
-        return new PartResult(stopwatch.Elapsed, expected, actual, error);
+        return new PartResult(stopwatch.Elapsed, expected, actual?.ToString()?.NormalizeUnixLineEndings(), error);
     }
 }
