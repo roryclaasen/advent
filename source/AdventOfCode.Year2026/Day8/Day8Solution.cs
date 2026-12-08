@@ -4,30 +4,19 @@
 namespace AdventOfCode.Year2026;
 
 using System;
-using System.Collections;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
 using AdventOfCode.Problem;
-using AdventOfCode.Shared;
 using LinkDotNet.StringBuilder;
 
 [Problem(2026, 8, "Word Pass")]
 public sealed partial class Day8Solution : IProblemSolver
 {
-    public object? PartOne(string input) => Solve(input);
-
-    public object? PartTwo(string input) => Solve(input, 100000000000000);
-
-    private static string Solve(ReadOnlySpan<char> input, long startOffset = 0)
+    public object? PartOne(string input)
     {
-        var data = InputData.Parse(input);
-        var startIndex = startOffset + data.Start - 1;
+        var data = PasswordData.Parse(input);
+        var startIndex = data.Start - 1;
         var endIndex = startIndex + data.Length;
 
         using var sb = new ValueStringBuilder(data.Seed);
-        sb.EnsureCapacity(endIndex);
-
         for (var i = 1; sb.Length < endIndex; i++)
         {
             for (var p = (2 * i) - 2; p >= i - 1; p--)
@@ -39,15 +28,29 @@ public sealed partial class Day8Solution : IProblemSolver
         return sb.AsSpan()[startIndex..endIndex].ToString();
     }
 
-    private readonly ref struct InputData(ReadOnlySpan<char> Seed, int Start, int Length)
+    public object? PartTwo(string input)
+    {
+        var data = PasswordData.Parse(input);
+        var startIndex = 100000000000000 + data.Start - 1;
+
+        var password = new Span<char>(new char[data.Length]);
+        for (var i = 0; i < data.Length; i++)
+        {
+            password[i] = data.GetCharacter(startIndex + i);
+        }
+
+        return password.ToString();
+    }
+
+    private readonly ref struct PasswordData(ReadOnlySpan<char> Seed, int Start, int Length)
     {
         public ReadOnlySpan<char> Seed { get; } = Seed;
         public int Start { get; } = Start;
         public int Length { get; } = Length;
 
-        public static InputData Parse(ReadOnlySpan<char> input)
+        public static PasswordData Parse(ReadOnlySpan<char> input)
         {
-            var enumerator = input.EnumerateLines();
+            using var enumerator = input.EnumerateLines();
 
             // "seed: "
             enumerator.MoveNext();
@@ -60,7 +63,40 @@ public sealed partial class Day8Solution : IProblemSolver
             // "Password length: "
             enumerator.MoveNext();
             var length = int.Parse(enumerator.Current[16..]);
-            return new InputData(seed, start, length);
+            return new PasswordData(seed, start, length);
+        }
+
+        public char GetCharacter(long position)
+        {
+            while (position >= this.Seed.Length)
+            {
+                var relativePosition = position - this.Seed.Length;
+                long low = 1;
+                var high = position;
+
+                while (low < high)
+                {
+                    var middle = low + ((high - low) / 2);
+                    var appendedLength = (Int128)middle * (middle + 1) / 2;
+
+                    if (appendedLength > relativePosition)
+                    {
+                        high = middle;
+                    }
+                    else
+                    {
+                        low = middle + 1;
+                    }
+                }
+
+                var step = low;
+                var previousLength = (long)(this.Seed.Length + ((Int128)step * (step - 1) / 2));
+
+                var offsetInBlock = position - previousLength;
+                position = (2 * step) - 2 - offsetInBlock;
+            }
+
+            return this.Seed[(int)position];
         }
     }
 }
