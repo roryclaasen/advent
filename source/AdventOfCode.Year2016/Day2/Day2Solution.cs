@@ -6,9 +6,9 @@ namespace AdventOfCode.Year2016;
 using System;
 using System.Collections.Generic;
 using System.Linq;
-using System.Text;
 using AdventOfCode.Problem;
 using AdventOfCode.Shared;
+using LinkDotNet.StringBuilder;
 
 [Problem(2016, 2, "Bathroom Security")]
 public sealed partial class Day2Solution : IProblemSolver
@@ -22,7 +22,7 @@ public sealed partial class Day2Solution : IProblemSolver
             { '7', '8', '9' }
         };
 
-        var sb = new StringBuilder();
+        using var sb = new ValueStringBuilder();
 
         var x = 1;
         var y = 1;
@@ -52,7 +52,7 @@ public sealed partial class Day2Solution : IProblemSolver
             { null, null, 'D', null, null },
         };
 
-        var sb = new StringBuilder();
+        using var sb = new ValueStringBuilder();
 
         var x = 0;
         var y = 3;
@@ -71,7 +71,7 @@ public sealed partial class Day2Solution : IProblemSolver
                 }
             }
 
-            sb.Append(keypad[y, x]);
+            sb.Append(keypad[y, x]!.Value);
         }
 
         return sb.ToString();

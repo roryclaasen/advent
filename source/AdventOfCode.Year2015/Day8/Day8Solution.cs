@@ -6,9 +6,9 @@ namespace AdventOfCode.Year2015;
 using System;
 using System.Globalization;
 using System.Linq;
-using System.Text;
 using AdventOfCode.Problem;
 using AdventOfCode.Shared;
+using LinkDotNet.StringBuilder;
 
 [Problem(2015, 8, "Matchsticks")]
 public sealed partial class Day8Solution : IProblemSolver
@@ -27,7 +27,7 @@ public sealed partial class Day8Solution : IProblemSolver
         }
 
         var trimed = input[1..^1];
-        var sb = new StringBuilder();
+        using var sb = new ValueStringBuilder();
         for (var i = 0; i < trimed.Length;)
         {
             var currentHead = trimed[i];
@@ -69,7 +69,7 @@ public sealed partial class Day8Solution : IProblemSolver
 
     private static string Encode(string input)
     {
-        var sb = new StringBuilder();
+        using var sb = new ValueStringBuilder();
         sb.Append('"');
         foreach (var character in input)
         {

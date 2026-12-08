@@ -5,10 +5,10 @@ namespace AdventOfCode.Year2024;
 
 using System;
 using System.Linq;
-using System.Text;
 using AdventOfCode.Problem;
 using AdventOfCode.Shared;
 using CommunityToolkit.HighPerformance;
+using LinkDotNet.StringBuilder;
 
 [Problem(2024, 4, "Ceres Search")]
 public sealed partial class Day4Solution : IProblemSolver
@@ -70,7 +70,7 @@ public sealed partial class Day4Solution : IProblemSolver
 
     private static bool CheckWordMatch(ReadOnlySpan<char> word, ReadOnlySpan2D<char> grid, int x, int y, int dX, int dY)
     {
-        var sb = new StringBuilder();
+        using var sb = new ValueStringBuilder(word.Length);
         for (var i = 0; i < word.Length; i++)
         {
             if (y < 0 || y >= grid.Height || x < 0 || x >= grid.Width)

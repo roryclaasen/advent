@@ -3,8 +3,8 @@
 
 namespace AdventOfCode.Year2015;
 
-using System.Text;
 using AdventOfCode.Problem;
+using LinkDotNet.StringBuilder;
 
 [Problem(2015, 10, "Elves Look, Elves Say")]
 public sealed partial class Day10Solution : IProblemSolver
@@ -31,7 +31,7 @@ public sealed partial class Day10Solution : IProblemSolver
 
     internal static string LookAndSay(string input)
     {
-        var finalString = new StringBuilder();
+        using var finalString = new ValueStringBuilder();
 
         for (var i = 0; i < input.Length; i++)
         {
