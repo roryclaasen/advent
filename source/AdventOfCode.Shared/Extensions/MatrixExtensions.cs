@@ -5,8 +5,8 @@ namespace AdventOfCode.Shared;
 
 using System;
 using System.Collections.Generic;
-using System.Text;
 using CommunityToolkit.HighPerformance;
+using LinkDotNet.StringBuilder;
 
 public static class MatrixExtensions
 {
@@ -149,7 +149,7 @@ public static class MatrixExtensions
     {
         ArgumentNullException.ThrowIfNull(source, nameof(source));
 
-        var sb = new StringBuilder();
+        using var sb = new ValueStringBuilder();
         var lastY = source.GetLength(0) - 1;
         for (var y = 0; y < source.GetLength(0); y++)
         {
