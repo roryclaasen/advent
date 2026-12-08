@@ -78,7 +78,7 @@ public static class SpanExtensions
             height++;
         }
 
-        var buffer = new char[checked(width * height)];
+        var buffer = new char[width * height];
         var offset = 0;
         foreach (var line in span.EnumerateLines())
         {

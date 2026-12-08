@@ -26,11 +26,11 @@ public static class MathUtils
         {
             var (quotient, digit) = TNumber.DivRem(value, eight);
             value = quotient;
-            result = checked(result + (digit * place));
+            result += (digit * place);
 
             if (value > TNumber.Zero)
             {
-                place = checked(place * ten);
+                place *= ten;
             }
         }
 
@@ -71,7 +71,7 @@ public static class MathUtils
     public static TNumber Lcm<TNumber>(TNumber a, TNumber b) where TNumber : struct, IBinaryInteger<TNumber>
         => a == TNumber.Zero || b == TNumber.Zero
             ? TNumber.Zero
-            : TNumber.Abs(checked((a / Gcd(a, b)) * b));
+            : TNumber.Abs((a / Gcd(a, b)) * b);
 
     /// <summary>
     /// Returns the least common multiple of a collection of integers.
@@ -98,32 +98,29 @@ public static class MathUtils
             return b;
         }
 
-        checked
+        return b switch
         {
-            return b switch
-            {
-                < 10UL => (10UL * a) + b,
-                < 100UL => (100UL * a) + b,
-                < 1000UL => (1000UL * a) + b,
-                < 10000UL => (10000UL * a) + b,
-                < 100000UL => (100000UL * a) + b,
-                < 1000000UL => (1000000UL * a) + b,
-                < 10000000UL => (10000000UL * a) + b,
-                < 100000000UL => (100000000UL * a) + b,
-                < 1000000000UL => (1000000000UL * a) + b,
-                < 10000000000UL => (10000000000UL * a) + b,
-                < 100000000000UL => (100000000000UL * a) + b,
-                < 1000000000000UL => (1000000000000UL * a) + b,
-                < 10000000000000UL => (10000000000000UL * a) + b,
-                < 100000000000000UL => (100000000000000UL * a) + b,
-                < 1000000000000000UL => (1000000000000000UL * a) + b,
-                < 10000000000000000UL => (10000000000000000UL * a) + b,
-                < 100000000000000000UL => (100000000000000000UL * a) + b,
-                < 1000000000000000000UL => (1000000000000000000UL * a) + b,
-                < 10000000000000000000UL => (10000000000000000000UL * a) + b,
-                _ => throw new OverflowException("The concatenated number does not fit in UInt64."),
-            };
-        }
+            < 10UL => (10UL * a) + b,
+            < 100UL => (100UL * a) + b,
+            < 1000UL => (1000UL * a) + b,
+            < 10000UL => (10000UL * a) + b,
+            < 100000UL => (100000UL * a) + b,
+            < 1000000UL => (1000000UL * a) + b,
+            < 10000000UL => (10000000UL * a) + b,
+            < 100000000UL => (100000000UL * a) + b,
+            < 1000000000UL => (1000000000UL * a) + b,
+            < 10000000000UL => (10000000000UL * a) + b,
+            < 100000000000UL => (100000000000UL * a) + b,
+            < 1000000000000UL => (1000000000000UL * a) + b,
+            < 10000000000000UL => (10000000000000UL * a) + b,
+            < 100000000000000UL => (100000000000000UL * a) + b,
+            < 1000000000000000UL => (1000000000000000UL * a) + b,
+            < 10000000000000000UL => (10000000000000000UL * a) + b,
+            < 100000000000000000UL => (100000000000000000UL * a) + b,
+            < 1000000000000000000UL => (1000000000000000000UL * a) + b,
+            < 10000000000000000000UL => (10000000000000000000UL * a) + b,
+            _ => throw new OverflowException("The concatenated number does not fit in UInt64."),
+        };
     }
 
     /// <summary>

@@ -88,7 +88,7 @@ public sealed partial class Day5Solution : IProblemSolver
             if (button[0] == '*')
             {
                 var factor = long.Parse(button.AsSpan(1));
-                return value => checked(value * factor);
+                return value => value * factor;
             }
 
             if (button[0] == '/')
@@ -109,10 +109,10 @@ public sealed partial class Day5Solution : IProblemSolver
             var shift = 1L;
             for (var digit = 0; digit < number.CountDigits(); digit++)
             {
-                shift = checked(shift * 10);
+                shift *= 10;
             }
 
-            return value => checked((value * shift) + number);
+            return value => (value * shift) + number;
         }
     }
 }

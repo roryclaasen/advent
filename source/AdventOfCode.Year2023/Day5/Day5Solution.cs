@@ -105,7 +105,7 @@ public sealed partial class Day5Solution : IProblemSolver
 
     internal record class MapRange(long Destination, long Source, long Length) : IComparable<MapRange>
     {
-        public SimpleRange<long> SourceRange { get; } = new(Source, checked(Source + (Length - 1)));
+        public SimpleRange<long> SourceRange { get; } = new(Source, Source + (Length - 1));
 
         public int CompareTo(MapRange? other)
         {

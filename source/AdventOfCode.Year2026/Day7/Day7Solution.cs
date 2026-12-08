@@ -113,7 +113,7 @@ public sealed partial class Day7Solution : IProblemSolver
         var rowDivisor = 0;
         for (var entry = 0; entry < row.Length; entry++)
         {
-            var value = checked((rowMultiplier * row[entry]) - (pivotMultiplier * pivot[entry]));
+            var value = (rowMultiplier * row[entry]) - (pivotMultiplier * pivot[entry]);
             row[entry] = value;
             rowDivisor = MathUtils.Gcd(rowDivisor, value);
         }

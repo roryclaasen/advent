@@ -22,7 +22,7 @@ public readonly record struct SimpleRange<TNumber>
     public TNumber End { get; }
 
     /// <summary>Gets the inclusive length, or throws if it does not fit in the number type.</summary>
-    public TNumber Length => checked(this.End - this.Start + TNumber.One);
+    public TNumber Length => this.End - this.Start + TNumber.One;
 
     public bool Contains(TNumber value)
         => value >= this.Start && value <= this.End;

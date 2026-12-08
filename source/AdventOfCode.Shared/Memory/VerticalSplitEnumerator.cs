@@ -58,7 +58,7 @@ public ref struct VerticalSplitEnumerator : IEnumerator<ReadOnlySpan<char>>
         }
 
         var width = end - start;
-        var length = checked((width * this.buffer.Height) + (Environment.NewLine.Length * Math.Max(0, this.buffer.Height - 1)));
+        var length = (width * this.buffer.Height) + (Environment.NewLine.Length * Math.Max(0, this.buffer.Height - 1));
         var result = new char[length];
         var offset = 0;
         for (var row = 0; row < this.buffer.Height; row++)

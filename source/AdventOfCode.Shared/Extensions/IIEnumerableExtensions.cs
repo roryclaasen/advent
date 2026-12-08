@@ -14,7 +14,7 @@ public static partial class IIEnumerableExtensions
         where TNumber : struct, INumber<TNumber>
         => Product<TNumber, TNumber>(source);
 
-    /// <summary>Multiplies the elements of a sequence using checked arithmetic.</summary>
+    /// <summary>Multiplies the elements of a sequence.</summary>
     /// <typeparam name="TSource">The numeric element type.</typeparam>
     /// <typeparam name="TResult">The numeric type used for conversion, accumulation, and the result.</typeparam>
     /// <param name="source">The sequence of numbers to multiply.</param>
@@ -28,10 +28,7 @@ public static partial class IIEnumerableExtensions
         TResult result = TResult.One;
         foreach (var item in source)
         {
-            checked
-            {
-                result *= TResult.CreateChecked(item);
-            }
+            result *= TResult.CreateChecked(item);
         }
 
         return result;

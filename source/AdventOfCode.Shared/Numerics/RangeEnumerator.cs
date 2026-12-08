@@ -43,7 +43,7 @@ public ref struct RangeEnumerator<TNumber>(TNumber start, TNumber end) : IEnumer
             return false;
         }
 
-        var next = checked(this.current + TNumber.One);
+        var next = this.current + TNumber.One;
         if (next <= this.current)
         {
             throw new InvalidOperationException("The number type cannot advance this range by one.");

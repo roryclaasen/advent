@@ -109,7 +109,7 @@ public readonly struct IntVector2 : IEquatable<IntVector2>
 
     /// <summary>Converts floating-point coordinates to integers, truncating toward zero.</summary>
     /// <exception cref="OverflowException">A coordinate is non-finite or outside the integer range.</exception>
-    public static explicit operator IntVector2(Vector2 vector) => new(checked((int)vector.X), checked((int)vector.Y));
+    public static explicit operator IntVector2(Vector2 vector) => new((int)vector.X, (int)vector.Y);
 
     /// <summary>Creates a vector from a tuple of X and Y coordinates.</summary>
     public static implicit operator IntVector2(ValueTuple<int, int> tuple) => new(tuple.Item1, tuple.Item2);
