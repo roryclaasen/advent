@@ -5,6 +5,7 @@ namespace AdventOfCode.Year2026;
 
 using System;
 using AdventOfCode.Problem;
+using AdventOfCode.Shared;
 using LinkDotNet.StringBuilder;
 
 [Problem(2026, 8, "Word Pass")]
@@ -58,11 +59,11 @@ public sealed partial class Day8Solution : IProblemSolver
 
             // "Password start: "
             enumerator.MoveNext();
-            var start = int.Parse(enumerator.Current[15..]);
+            var start = enumerator.Current[15..].AsNumber<int>();
 
             // "Password length: "
             enumerator.MoveNext();
-            var length = int.Parse(enumerator.Current[16..]);
+            var length = enumerator.Current[16..].AsNumber<int>();
             return new PasswordData(seed, start, length);
         }
 

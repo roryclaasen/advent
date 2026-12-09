@@ -18,7 +18,7 @@ public sealed partial class Day7Solution : IProblemSolver
         var totalSplits = 0;
         var sourceSearch = SearchValues.Create(['S', '|']);
 
-        var grid = ParseInput(input);
+        var grid = input.AsSpan2D();
         for (var row = 1; row < grid.Height; row++)
         {
             var sourceSpan = grid.GetRowSpan(row - 1);
@@ -54,19 +54,11 @@ public sealed partial class Day7Solution : IProblemSolver
         }
 
         return totalSplits;
-
-        static Span2D<char> ParseInput(string input)
-        {
-            var readOnlySpan2d = input.GetWidthAndHeight(out var width, out var height);
-            Span<char> spanCopy = new char[readOnlySpan2d.Length];
-            readOnlySpan2d.CopyTo(spanCopy);
-            return spanCopy.AsSpan2D(height, width);
-        }
     }
 
     public object? PartTwo(string input)
     {
-        var grid = input.AsSpan2D();
+        var grid = input.AsReadOnlySpan2D();
         var timelineGrid = new Span2D<long>(Array.Create((int)grid.Length, 1L), grid.Height, grid.Width);
 
         for (var row = grid.Height - 2; row >= 0; row--)

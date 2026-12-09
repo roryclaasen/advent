@@ -15,12 +15,32 @@ public sealed class SpanExtensionsTests
     public void GetWidthAndHeightFlattensRectangularGrids(string input)
     {
         var buffer = input.AsSpan().GetWidthAndHeight(out var width, out var height);
-        var grid = input.AsSpan().AsSpan2D();
+        var grid = input.AsSpan().AsReadOnlySpan2D();
 
         Assert.AreEqual(2, width);
         Assert.AreEqual(2, height);
         Assert.AreEqual("abcd", buffer.ToString());
         Assert.AreEqual('c', grid[1, 0]);
+    }
+
+    [TestMethod]
+    [DataRow("abc\ndef")]
+    [DataRow("abc\r\ndef")]
+    [DataRow("abc\rdef")]
+    public void AsSpan2DCreatesIndependentWritableGrid(string input)
+    {
+        var readOnlyGrid = input.AsSpan().AsReadOnlySpan2D();
+        var grid = input.AsSpan().AsSpan2D();
+
+        Assert.AreEqual(3, grid.Width);
+        Assert.AreEqual(2, grid.Height);
+        Assert.AreEqual('f', grid[1, 2]);
+
+        grid[1, 2] = 'x';
+
+        Assert.AreEqual('x', grid[1, 2]);
+        Assert.AreEqual('f', readOnlyGrid[1, 2]);
+        Assert.EndsWith("def", input);
     }
 
     [TestMethod]
@@ -31,8 +51,12 @@ public sealed class SpanExtensionsTests
         Assert.HasCount(0, buffer);
         Assert.AreEqual(0, width);
         Assert.AreEqual(0, height);
+        Assert.IsTrue(ReadOnlySpan<char>.Empty.AsSpan2D().IsEmpty);
+        Assert.IsTrue(ReadOnlySpan<char>.Empty.AsReadOnlySpan2D().IsEmpty);
         Assert.ThrowsExactly<ArgumentException>(static () => "ab\nc".AsSpan().GetWidthAndHeight(out _, out _));
         Assert.ThrowsExactly<ArgumentException>(static () => "a\nbc".AsSpan().GetWidthAndHeight(out _, out _));
+        Assert.ThrowsExactly<ArgumentException>(static () => "ab\nc".AsSpan().AsSpan2D());
+        Assert.ThrowsExactly<ArgumentException>(static () => "a\nbc".AsSpan().AsReadOnlySpan2D());
     }
 
     [TestMethod]

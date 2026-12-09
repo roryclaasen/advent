@@ -43,7 +43,7 @@ public sealed partial class Day6Solution : IProblemSolver
         long sum = 0;
         foreach (var column in input.VerticalSplit(' '))
         {
-            var span = column.AsSpan2D();
+            var span = column.AsReadOnlySpan2D();
             var numbers = new List<long>();
             for (var col = 0; col < span.Width; col++)
             {
