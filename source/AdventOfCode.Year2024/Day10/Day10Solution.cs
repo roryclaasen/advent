@@ -16,9 +16,9 @@ public sealed partial class Day10Solution : IProblemSolver
         var map = ParseInput(input);
 
         var total = 0;
-        foreach (var (x, y) in map.FindAll(static height => height == 0))
+        foreach (var cord in map.FindAll(static height => height == 0))
         {
-            total += GetAllTrailHeads(map, 0, x, y).Count;
+            total += GetAllTrailHeads(map, 0, cord).Count;
         }
 
         return total;
@@ -29,42 +29,42 @@ public sealed partial class Day10Solution : IProblemSolver
         var map = ParseInput(input);
 
         var total = 0;
-        foreach (var (x, y) in map.FindAll(static height => height == 0))
+        foreach (var cord in map.FindAll(static height => height == 0))
         {
-            total += GetAllDistinctTrailHeads(map, 0, x, y);
+            total += GetAllDistinctTrailHeads(map, 0, cord);
         }
 
         return total;
     }
 
-    private static HashSet<IntVector2> GetAllTrailHeads(ReadOnlySpan2D<int> map, int trailHeadToFind, int x, int y)
+    private static HashSet<IntVector2> GetAllTrailHeads(ReadOnlySpan2D<int> map, int trailHeadToFind, IntVector2 cord)
     {
-        if (trailHeadToFind != map[y, x])
+        if (trailHeadToFind != map[cord.Y, cord.X])
         {
             return [];
         }
 
         if (trailHeadToFind == 9)
         {
-            return [new IntVector2(x, y)];
+            return [cord];
         }
 
         var trailHeads = new HashSet<IntVector2>();
         var next = trailHeadToFind + 1;
-        foreach (var (nx, ny) in (x, y).FourNeighbors())
+        foreach (var (nx, ny) in cord.FourNeighbors())
         {
             if (nx >= 0 && nx < map.Width && ny >= 0 && ny < map.Height)
             {
-                trailHeads.AddRange(GetAllTrailHeads(map, next, nx, ny));
+                trailHeads.AddRange(GetAllTrailHeads(map, next, new IntVector2(nx, ny)));
             }
         }
 
         return trailHeads;
     }
 
-    private static int GetAllDistinctTrailHeads(ReadOnlySpan2D<int> map, int trailHeadToFind, int x, int y)
+    private static int GetAllDistinctTrailHeads(ReadOnlySpan2D<int> map, int trailHeadToFind, IntVector2 cord)
     {
-        if (trailHeadToFind != map[y, x])
+        if (trailHeadToFind != map[cord.Y, cord.X])
         {
             return 0;
         }
@@ -76,11 +76,11 @@ public sealed partial class Day10Solution : IProblemSolver
 
         var trailHeads = 0;
         var next = trailHeadToFind + 1;
-        foreach (var (nx, ny) in (x, y).FourNeighbors())
+        foreach (var (nx, ny) in cord.FourNeighbors())
         {
             if (nx >= 0 && nx < map.Width && ny >= 0 && ny < map.Height)
             {
-                trailHeads += GetAllDistinctTrailHeads(map, next, nx, ny);
+                trailHeads += GetAllDistinctTrailHeads(map, next, new IntVector2(nx, ny));
             }
         }
 

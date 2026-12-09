@@ -208,20 +208,20 @@ public static class MatrixExtensions
         return count;
     }
 
-    public static List<(int X, int Y)> FindAll(this ReadOnlySpan2D<bool> source) => source.FindAll(static v => v);
+    public static List<IntVector2> FindAll(this ReadOnlySpan2D<bool> source) => source.FindAll(static v => v);
 
-    public static List<(int X, int Y)> FindAll<T>(this ReadOnlySpan2D<T> source, Predicate<T> predict)
+    public static List<IntVector2> FindAll<T>(this ReadOnlySpan2D<T> source, Predicate<T> predict)
     {
         ArgumentNullException.ThrowIfNull(predict, nameof(predict));
 
-        var results = new List<(int X, int Y)>();
+        var results = new List<IntVector2>();
         for (var y = 0; y < source.Height; y++)
         {
             for (var x = 0; x < source.Width; x++)
             {
                 if (predict.Invoke(source[y, x]))
                 {
-                    results.Add((x, y));
+                    results.Add(new IntVector2(x, y));
                 }
             }
         }
