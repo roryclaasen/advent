@@ -35,8 +35,27 @@ L...#...-.
         Assert.AreEqual(answer, solvedAnswer);
     }
 
+    [Ignore("Part 2 is not yet implemented.")]
     [TestMethod]
-    [DataRow("", "")]
+    [DataRow(@"F-7
+|#|
+L-J", "50104")]
+    [DataRow(@"F-7#F7
+L.....
+F..JF.
+L..7..
+F.....
+L-J#LJ", "662985")]
+    [DataRow(@"..........
+.|.F..|...
+..|....-..
+...L.F-..J
+L...#...-.
+.....-...|
+..7#L..|..
+|.........
+..||..-.-.
+..........", "2663193")]
     public void SolvePart2(string input, string answer)
     {
         var solvedAnswer = this.Solver.PartTwo(input.NormalizeUnixLineEndings())?.ToString();
