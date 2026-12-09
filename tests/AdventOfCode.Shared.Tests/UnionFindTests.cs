@@ -35,6 +35,25 @@ public sealed class UnionFindTests
     }
 
     [TestMethod]
+    public void TryUnionReportsWhetherComponentsWereMerged()
+    {
+        var sets = new UnionFind(5);
+
+        Assert.IsTrue(sets.TryUnion(0, 1));
+        Assert.IsTrue(sets.TryUnion(2, 3));
+        Assert.IsTrue(sets.TryUnion(1, 3));
+        Assert.AreEqual(sets.Find(0), sets.Find(3));
+
+        Assert.IsFalse(sets.TryUnion(0, 2));
+        Assert.IsFalse(sets.TryUnion(3, 1));
+        Assert.IsFalse(sets.TryUnion(4, 4));
+        Assert.AreNotEqual(sets.Find(0), sets.Find(4));
+
+        Assert.IsTrue(sets.TryUnion(3, 4));
+        Assert.AreEqual(sets.Find(0), sets.Find(4));
+    }
+
+    [TestMethod]
     public void UnionFindRejectsNegativeSizes()
     {
         Assert.ThrowsExactly<ArgumentOutOfRangeException>(static () => new UnionFind(-1));
